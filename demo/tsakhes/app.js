@@ -36,6 +36,18 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
 }, { rootMargin: '0px 0px -10% 0px' }) : null;
 document.querySelectorAll('.rv,.ladder,.arc').forEach(el => { if (io && !reduce) io.observe(el); else el.classList.add('in'); });
 
+/* section links scroll without putting #anchors into the address */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+});
+
 /* reading progress */
 const prog = $('.prog');
 let ticking = false;
