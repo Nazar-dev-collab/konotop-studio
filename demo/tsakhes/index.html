@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#C42F18">
+<title>Крихітка Цахес: інфографіка</title>
+<meta name="description" content="Інфографіка за казкою Е. Т. А. Гофмана «Крихітка Цахес на прізвисько Цинобер»: паспорт твору, механізм чарів, сюжет, герої, символи, ідея.">
+<script src="boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap">
+<style>
+/* VOICE   occasion: a satirical fairy tale turned into a printed broadsheet, playful but exact for a literature class
+   IDEA    an 1819 engraved broadsheet printed in two inks, black and cinnabar, the very pigment Zinnober is named after
+   PICTURE Prosper Alpanus's glass: everyone sees the handsome minister Zinnober, the lens shows little Zaches with his three fiery hairs
+   COLOUR  cinnabar #C42F18 fields, ink #17110D, paper #F4ECDF, gold #F2B52B for the magic hairs, tiger green #2F6B4F
+   TYPE    Playfair Display (a didone of Hoffmann's own decade) over Alegreya text
+   LAYOUT  red hero with the lens scene, then full-width bands: passport, the spell, the career, the plot arc, the cast, symbols, idea, author */
+:root{color-scheme:light;--red:#C42F18;--ink:#17110D;--ink2:#221A15;--paper:#F4ECDF;--paper2:#EADFCB;--card:#FBF5EA;--gold:#F2B52B;--green:#2F6B4F;--muted:#55473B;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 'Alegreya',Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.band{padding:clamp(52px,7vw,104px) 0}
+.red{background:var(--red);color:#FFF4E6}
+.dark{background:var(--ink);color:#F4ECDF}
+.p2{background:var(--paper2)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:40em;margin-top:16px}
+.sub{color:var(--muted)}
+.red .lead{color:#FFE9DC}
+.dark .lead{color:#E3D7C5}
+
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--red);color:#FFF4E6}
+.sparks{position:absolute;inset:0;pointer-events:none}
+.spark{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:spark var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes spark{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.85;transform:translateY(-28px) scale(1)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px);min-height:min(100svh,920px)}
+.kicker{font-size:17px;font-weight:700;color:#FFD9C7}
+.title{margin-top:14px;font-size:clamp(46px,6.4vw,98px);font-weight:900;line-height:.95;color:#FFF4E6}
+.title .l1{display:block}
+.title .l2{display:block;font-style:italic;font-weight:800;font-size:.5em;color:var(--gold);margin-top:12px;line-height:1.1}
+.title .w{display:inline-block;white-space:nowrap}
+.title .ch{display:inline-block}
+html.js .title .ch{animation:stamp .7s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+html.js .title .l2{animation:rise .9s var(--ease) .8s both}
+@keyframes stamp{0%{opacity:0;transform:translateY(-.35em) scale(1.35) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.byline{margin-top:22px;font-size:20px;font-weight:700}
+.hero .lead{max-width:30em}
+.jump{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:52px;padding:0 22px;border-radius:14px;background:#FFF4E6;color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .16s ease-out}
+.jump:active{transform:scale(.97)}
+.scene{margin:0}
+.scene svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:12px;font-size:16px;color:#FFE9DC}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:50%;flex:none}
+.hint{text-align:center;font-size:15px;color:#FFE1D2;margin-top:4px}
+.hint .h-mouse{display:none}
+@media (hover:hover) and (pointer:fine){.hint .h-mouse{display:inline}.hint .h-touch{display:none}}
+.hairs .glow{opacity:.35;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.25}50%{opacity:.6}}
+.tw{animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* section nav */
+.nav{position:sticky;top:0;z-index:40;background:var(--ink);color:#F4ECDF}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 13px;color:inherit;text-decoration:none;font-weight:700;font-size:16px;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--gold)}
+@media (max-width:899px){.nav{position:static}}
+
+/* reveal */
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+
+/* passport */
+.pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);margin-top:30px}
+.pass>div{background:var(--card);padding:18px 20px}
+.pass .k{font-size:15px;font-weight:800;color:var(--red)}
+.pass .v{margin-top:4px;font:700 21px/1.25 'Playfair Display',Georgia,serif}
+.pass .wide{grid-column:span 2}
+.pass .wide .v{font:500 19px/1.45 'Alegreya',Georgia,serif}
+
+/* the spell */
+.flows{display:grid;gap:14px;margin-top:32px}
+.flow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(72px,1fr) minmax(0,.95fr);align-items:center;gap:18px;background:var(--ink2);border-radius:20px;padding:18px 20px}
+.who,.to{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center}
+.ico{width:52px;height:52px;border-radius:50%;background:#34291F;color:var(--gold);display:grid;place-items:center;grid-row:span 2}
+.ico svg{width:26px;height:26px}
+.who b,.to b{font:700 20px/1.2 'Playfair Display',Georgia,serif;color:#FFF4E6}
+.who span,.to span{font-size:16px;line-height:1.4;color:#D9CCB9}
+.to .ico{background:var(--red);color:#FFF4E6;animation:get 2.8s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes get{0%,74%{transform:scale(1)}82%{transform:scale(1.18)}100%{transform:scale(1)}}
+.track{position:relative;height:30px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(242,181,43,.55)}
+.tok{position:absolute;left:0;top:50%;width:30px;height:30px;margin-top:-15px;color:var(--gold);animation:run 2.8s var(--ease) infinite;animation-delay:var(--dl,0s)}
+.tok svg{width:100%;height:100%}
+@keyframes run{0%{left:0;opacity:0;transform:scale(.7)}12%{opacity:1;transform:none}78%{left:calc(100% - 30px);opacity:1;transform:none}100%{left:calc(100% - 30px);opacity:0;transform:scale(1.4)}}
+@keyframes runv{0%{top:0;opacity:0;transform:scale(.7)}12%{opacity:1;transform:none}78%{top:calc(100% - 30px);opacity:1;transform:none}100%{top:calc(100% - 30px);opacity:0;transform:scale(1.4)}}
+.rev{margin-top:20px;padding:18px 22px;border-radius:18px;border:2px dashed rgba(242,181,43,.5);font-size:19px;color:#FFF4E6}
+
+/* career */
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:36px}
+.col{height:250px;display:flex;align-items:flex-end}
+.bar{position:relative;width:100%;height:var(--h);background:var(--ink);border-radius:12px 12px 0 0;transform-origin:50% 100%;transition:transform .9s var(--ease);transition-delay:calc(var(--i) * 120ms)}
+.bar .n{position:absolute;left:0;right:0;top:10px;text-align:center;font:800 22px/1 'Playfair Display',Georgia,serif;color:var(--gold)}
+.step.fall .bar{background:var(--red)}
+.step.fall .col{position:relative}
+.fallarrow{position:absolute;left:50%;top:22px;width:48px;height:150px;margin-left:-24px;color:var(--red)}
+html.js .ladder:not(.in) .bar{transform:scaleY(0)}
+.cap{margin-top:12px;font-size:16px;line-height:1.4}
+.cap b{display:block;font:700 18px/1.2 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.step.fall .cap b{color:var(--red)}
+
+/* plot */
+.arc{margin-top:28px}
+.arc svg{display:block;width:100%;height:auto}
+.arcp{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1100;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease)}
+html.js .arc:not(.in) .arcp{stroke-dashoffset:1100}
+.arc circle{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:center}
+html.js .arc:not(.in) circle{transform:scale(0)}
+.stages{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stages li{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px 16px 18px}
+.stages .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#FFF4E6;font:800 17px/1 'Playfair Display',Georgia,serif}
+.stages h3{margin:10px 0 6px;font-size:20px}
+.stages p{font-size:16px;line-height:1.45}
+.stages li.peak{background:var(--red);border-color:var(--red);color:#FFF4E6}
+.stages li.peak .num{background:var(--gold);color:var(--ink)}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.hero-card{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;background:var(--red);color:#FFF4E6;border-radius:22px;padding:20px 24px}
+.hero-card svg{width:120px;height:120px}
+.hero-card h3{font-size:clamp(24px,2.6vw,32px)}
+.hero-card p{margin-top:6px;font-size:18px;color:#FFE9DC}
+.group{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px 22px}
+.group h3{display:flex;align-items:center;gap:10px}
+.group h3 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.group .gl{margin-top:4px;font-size:16px;color:var(--muted)}
+.ppl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.ppl li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 'Playfair Display',Georgia,serif;color:#FFF4E6;background:var(--c)}
+.ppl b{display:block;font-size:19px;line-height:1.25}
+.ppl span{font-size:16px;line-height:1.45;color:var(--muted)}
+
+/* symbols */
+.syms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.sym{background:var(--ink2);border-radius:20px;padding:20px}
+.sym svg{width:76px;height:76px;display:block}
+.sym h3{margin-top:12px;color:#FFF4E6}
+.sym p{margin-top:6px;font-size:16px;line-height:1.45;color:#D9CCB9}
+.sym .m{display:block;margin-top:10px;font-weight:800;color:var(--gold)}
+
+/* romanticism */
+.worlds{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);gap:0;margin-top:30px;align-items:stretch}
+.world{border-radius:22px;padding:20px 22px}
+.world.a{background:var(--green);color:#F2F7EF}
+.world.b{background:var(--ink2);color:#F4ECDF}
+.world h3{font-size:22px}
+.world ul{margin:10px 0 0;padding-left:20px;font-size:17px;line-height:1.5}
+.bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.3;padding:8px 6px;color:var(--muted)}
+.bridge svg{width:110px;height:60px}
+.feats{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.feats li{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px}
+.feats b{display:block;font:700 19px/1.2 'Playfair Display',Georgia,serif;color:var(--red)}
+.feats span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
+
+/* idea */
+.idea{font:italic 800 clamp(28px,3.8vw,52px)/1.15 'Playfair Display',Georgia,serif;margin-top:18px;max-width:22em;color:#FFF4E6;text-wrap:balance}
+.idea-note{margin-top:22px;font-size:19px;max-width:38em;color:#FFE9DC}
+
+/* author */
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
+.years{font:900 clamp(40px,5vw,72px)/1 'Playfair Display',Georgia,serif;color:var(--red)}
+.talents{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.talents li{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.talents svg{width:44px;height:44px;color:var(--red)}
+.talents b{display:block;font-size:19px}
+.talents span{font-size:16px;line-height:1.45;color:var(--muted)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.fact{border-top:3px solid var(--gold);padding-top:14px;font-size:17px;line-height:1.5;color:#E8DCCB}
+.fact b{display:block;font:700 20px/1.2 'Playfair Display',Georgia,serif;color:#FFF4E6;margin-bottom:6px}
+
+footer{background:var(--ink);color:#CFC2B0;border-top:1px solid #3A2F26;padding:28px 0 40px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer b{color:#FFF4E6}
+
+@media (hover:hover) and (pointer:fine){.jump:hover{background:#fff}}
+@media (max-width:1000px){
+  .syms,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats li:last-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .pass{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc{display:none}
+  .stages{grid-template-columns:minmax(0,1fr)}
+  .stages li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px}
+  .stages li .num{grid-row:span 2}
+  .stages h3{margin:4px 0 4px}
+  .auth{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  .flow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .track{height:56px;width:30px;justify-self:center}
+  .track::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed rgba(242,181,43,.55)}
+  .tok{top:0;margin-top:0;animation-name:runv}
+  .ladder{grid-template-columns:minmax(0,1fr);gap:14px}
+  .step{display:grid;grid-template-columns:minmax(0,1fr)}
+  .col{height:auto}
+  .bar{height:20px;width:var(--h);border-radius:0 10px 10px 0;transform-origin:0 50%}
+  .bar .n,.fallarrow{display:none}
+  html.js .ladder:not(.in) .bar{transform:scaleX(0)}
+  .cap{margin-top:6px}
+  .cast{grid-template-columns:minmax(0,1fr)}
+  .hero-card{grid-template-columns:80px minmax(0,1fr);padding:16px 18px}
+  .hero-card svg{width:80px;height:80px}
+  .worlds{grid-template-columns:minmax(0,1fr)}
+  .bridge{flex-direction:row;gap:10px;padding:10px 0}
+  .bridge svg{transform:rotate(90deg);width:60px;height:40px}
+  .talents{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .pass,.syms,.facts,.feats{grid-template-columns:minmax(0,1fr)}
+  .pass .wide{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}.spark,.tok{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="sparks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Інфографіка з зарубіжної літератури</p>
+      <h1 class="title"><span class="l1">Крихітка Цахес</span><span class="l2">на прізвисько Цинобер</span></h1>
+      <p class="byline">Е. Т. А. Гофман, 1819</p>
+      <p class="lead">Казка про потворного карлика, якому фея подарувала три вогнисті волосини. Відтоді чужі таланти й заслуги чомусь дістаються саме йому.</p>
+      <a class="jump" href="#chary">Як працюють чари <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <figure class="scene">
+      <svg id="scene" viewBox="0 0 600 650" tabindex="0" role="img" aria-label="Скельце Проспера Альпануса: зовні видно красеня Цинобера, а крізь скельце — справжнього Крихітку Цахеса з трьома вогнистими волосинами. Скельце можна рухати мишкою, дотиком або стрілками.">
+        <defs>
+          <clipPath id="med"><ellipse cx="300" cy="330" rx="292" ry="306"/></clipPath>
+          <clipPath id="lensClip"><circle id="lensC" cx="300" cy="330" r="104"/></clipPath>
+          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#17110D" stroke-opacity=".07" stroke-width="2.4"/></pattern>
+          <radialGradient id="truthbg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFF6DF"/><stop offset="1" stop-color="#E7D3AE"/></radialGradient>
+        </defs>
+        <ellipse cx="300" cy="330" rx="292" ry="306" fill="#F4ECDF"/>
+        <g clip-path="url(#med)">
+          <rect width="600" height="650" fill="url(#hatch)"/>
+          <g id="illusion">
+            <ellipse cx="300" cy="604" rx="110" ry="12" fill="#17110D" opacity=".18"/>
+            <path d="M281 600L285 452H299L297 600Z" fill="#3A2F2A"/>
+            <path d="M303 600L301 452H315L319 600Z" fill="#2E2521"/>
+            <ellipse cx="286" cy="602" rx="17" ry="6" fill="#17110D"/><ellipse cx="316" cy="602" rx="17" ry="6" fill="#17110D"/>
+            <path d="M262 420L238 548L276 532L286 440Z" fill="#17110D"/>
+            <path d="M338 420L362 548L324 532L314 440Z" fill="#17110D"/>
+            <path d="M254 262Q300 238 346 262L352 430Q300 446 248 430Z" fill="#221A15"/>
+            <path d="M284 262H316L322 420Q300 432 278 420Z" fill="#C42F18"/>
+            <g fill="#F2B52B"><circle cx="300" cy="320" r="3"/><circle cx="300" cy="348" r="3"/><circle cx="300" cy="376" r="3"/><circle cx="300" cy="404" r="3"/></g>
+            <path d="M284 262L300 330L270 300Z" fill="#3A2F2A"/><path d="M316 262L300 330L330 300Z" fill="#3A2F2A"/>
+            <path d="M286 246Q300 262 314 246L310 290Q300 296 290 290Z" fill="#FBF6EC"/>
+            <path d="M254 268Q228 330 238 424L256 424Q252 346 270 292Z" fill="#221A15"/>
+            <path d="M346 268Q374 330 366 420L348 420Q350 346 330 292Z" fill="#221A15"/>
+            <circle cx="247" cy="430" r="9" fill="#F1D3B5"/><circle cx="357" cy="426" r="9" fill="#F1D3B5"/>
+            <path d="M360 424L384 600" stroke="#17110D" stroke-width="5" stroke-linecap="round"/><circle cx="359" cy="420" r="7" fill="#F2B52B"/>
+            <g transform="translate(330 318)"><path d="M0-16L4-5 16-6 7 2 11 14 0 7-11 14-7 2-16-6-4-5Z" fill="#F2B52B"/><circle r="5" fill="#2F6B4F"/></g>
+            <rect x="290" y="226" width="20" height="24" fill="#F1D3B5"/>
+            <ellipse cx="300" cy="200" rx="30" ry="36" fill="#F4DCC2"/>
+            <path d="M270 198Q266 156 300 154Q336 154 332 196Q326 176 304 176Q284 178 270 198Z" fill="#5A3A22"/>
+            <circle cx="290" cy="202" r="2.8" fill="#17110D"/><circle cx="310" cy="202" r="2.8" fill="#17110D"/>
+            <path d="M300 206v9" stroke="#C9A58A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M291 220Q300 226 309 220" stroke="#8A3A1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M280 248L290 232L300 248L310 232L320 248Z" fill="#FBF6EC"/>
+          </g>
+          <g clip-path="url(#lensClip)">
+            <rect width="600" height="650" fill="url(#truthbg)"/>
+            <g id="truth">
+              <ellipse cx="300" cy="604" rx="74" ry="10" fill="#17110D" opacity=".2"/>
+              <path d="M286 488Q278 548 264 600M314 488Q326 548 338 600" stroke="#2A211C" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M264 600h-15M338 600h15" stroke="#17110D" stroke-width="6" stroke-linecap="round"/>
+              <path d="M336 372Q384 352 386 404Q386 430 356 440Z" fill="#2E2521"/>
+              <path d="M244 486L250 400Q262 372 300 370Q340 372 352 400L358 486Q300 500 244 486Z" fill="#221A15"/>
+              <g transform="translate(272 440)"><path d="M0-14L3.5-4.5 14-5 6 2 9.5 12 0 6-9.5 12-6 2-14-5-3.5-4.5Z" fill="#F2B52B"/><circle r="4.5" fill="#2F6B4F"/></g>
+              <g id="btns" fill="#F2B52B"></g>
+              <path d="M254 410Q222 446 214 500M348 410Q382 446 390 500" stroke="#221A15" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path d="M214 500l-9 10M214 500l1 13M214 500l11 8M390 500l9 10M390 500l-1 13M390 500l-11 8" stroke="#D9AE87" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="236" cy="336" rx="12" ry="18" fill="#D9AE87"/><ellipse cx="364" cy="336" rx="12" ry="18" fill="#D9AE87"/>
+              <circle cx="300" cy="332" r="64" fill="#E6C29E"/>
+              <path d="M246 318Q252 276 290 270Q330 266 350 300Q356 314 354 328Q340 302 320 298Q300 292 278 302Q258 308 246 318Z" fill="#3A2A1E"/>
+              <path d="M270 312L292 318M310 320L330 312" stroke="#17110D" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="282" cy="328" r="5" fill="#17110D"/><circle cx="319" cy="331" r="3.6" fill="#17110D"/>
+              <path d="M300 330Q322 356 302 368Q288 366 292 352Z" fill="#C99470"/>
+              <path d="M278 384Q300 372 324 386" stroke="#6A2A14" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <g class="hairs" fill="none" stroke-linecap="round">
+                <g class="glow" stroke="#FFD86B" stroke-width="11"><path d="M292 270c-7-22 6-34-3-58"/><path d="M300 268c2-24 14-30 8-60"/><path d="M308 270c8-20 22-24 18-52"/></g>
+                <g stroke="#F2B52B" stroke-width="3.6"><path d="M292 270c-7-22 6-34-3-58"/><path d="M300 268c2-24 14-30 8-60"/><path d="M308 270c8-20 22-24 18-52"/></g>
+                <g fill="#FFF2C2" stroke="none"><circle class="tw" cx="289" cy="211" r="4"/><circle class="tw" cx="308" cy="207" r="4" style="animation-delay:-.6s"/><circle class="tw" cx="326" cy="217" r="4" style="animation-delay:-1.2s"/></g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <ellipse cx="300" cy="330" rx="292" ry="306" fill="none" stroke="#17110D" stroke-width="4"/>
+        <ellipse cx="300" cy="330" rx="280" ry="294" fill="none" stroke="#17110D" stroke-width="1.2"/>
+        <g id="lensRing" transform="translate(300 330)">
+          <path d="M80 80L150 150" stroke="#3A2416" stroke-width="20" stroke-linecap="round"/>
+          <path d="M80 80L96 96" stroke="#B8862B" stroke-width="24" stroke-linecap="round"/>
+          <circle r="110" fill="none" stroke="#B8862B" stroke-width="12"/>
+          <circle r="104" fill="none" stroke="#FFF4D6" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M-74-38A84 84 0 0 1-34-78" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <figcaption>
+        <div class="legend"><span><i class="sw" style="background:#17110D"></i>Що бачать усі: красень Цинобер</span><span><i class="sw" style="background:#F2B52B"></i>Що показує скельце: Крихітка Цахес</span></div>
+        <p class="hint"><span class="h-mouse">Наведіть мишку на малюнок, щоб рухати скельце</span><span class="h-touch">Торкніться малюнка, щоб навести скельце</span></p>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Розділи інфографіки">
+  <div class="wrap">
+    <a href="#pasport">Паспорт</a><a href="#chary">Чари</a><a href="#kariera">Кар’єра</a><a href="#siuzhet">Сюжет</a><a href="#heroi">Герої</a><a href="#symvoly">Символи</a><a href="#romantyzm">Романтизм</a><a href="#ideia">Ідея</a><a href="#avtor">Автор</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="pasport">
+  <div class="wrap">
+    <h2 class="rv">Паспорт твору</h2>
+    <div class="pass rv">
+      <div><p class="k">Автор</p><p class="v">Е. Т. А. Гофман</p></div>
+      <div><p class="k">Рік</p><p class="v">1819</p></div>
+      <div><p class="k">Країна</p><p class="v">Німеччина</p></div>
+      <div><p class="k">Напрям</p><p class="v">Романтизм, гротескна течія</p></div>
+      <div><p class="k">Жанр</p><p class="v">Повість-казка</p></div>
+      <div><p class="k">Будова</p><p class="v">9 розділів і «Останній розділ»</p></div>
+      <div class="wide"><p class="k">Місце дії</p><p class="v">Вигадане німецьке князівство й університетське містечко Керепес</p></div>
+      <div class="wide"><p class="k">Тема</p><p class="v">Злет і падіння потворного Цахеса, який завдяки чарам привласнює чужі таланти й заслуги</p></div>
+      <div class="wide"><p class="k">Ідея</p><p class="v">Людину варто цінувати за справжні вчинки, а не за блиск, чини й чужу славу</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="chary">
+  <div class="wrap">
+    <h2 class="rv">Як працюють три вогнисті волосини</h2>
+    <p class="lead rv">Фея Розабельверде пожаліла сина бідної селянки Лізи: малий не міг ходити на своїх павутинних ніжках і замість слів мурчав і пищав, як кіт. Вона розчесала йому три вогнисті волосини, і відтоді все добре, що роблять інші поруч із Цахесом, приписують йому.</p>
+    <div class="flows">
+      <div class="flow rv">
+        <div class="who"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C13 3 7 8 6 16l-2 5"/><path d="M6 16c5 0 10-3 12-9"/><path d="M9 12h5"/></svg></span><b>Студент Бальтазар</b><span>на літературному чаї в професора Моша Терпіна читає свою оповідь про кохання солов’я до пурпурової троянди</span></div>
+        <div class="track" aria-hidden="true"><i class="tok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.7 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z"/></svg></i></div>
+        <div class="to"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M5 18 3 8l5 4 4-7 4 7 5-4-2 10"/></svg></span><b>Цинобер</b><span>отримує оплески й захват слухачів</span></div>
+      </div>
+      <div class="flow rv" style="--dl:-.9s">
+        <div class="who"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><b>Скрипаль Вінченцо Сбйокка</b><span>грає концерт для публіки</span></div>
+        <div class="track" aria-hidden="true"><i class="tok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.7 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z"/></svg></i></div>
+        <div class="to"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M5 18 3 8l5 4 4-7 4 7 5-4-2 10"/></svg></span><b>Цинобер</b><span>чує: «Браво, божественний Цинобере!»</span></div>
+      </div>
+      <div class="flow rv" style="--dl:-1.8s">
+        <div class="who"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><b>Референдарій Пульхер</b><span>домагається посади таємного експедитора при міністрі закордонних справ</span></div>
+        <div class="track" aria-hidden="true"><i class="tok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.7 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z"/></svg></i></div>
+        <div class="to"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M5 18 3 8l5 4 4-7 4 7 5-4-2 10"/></svg></span><b>Цинобер</b><span>отримує цю посаду замість Пульхера</span></div>
+      </div>
+    </div>
+    <p class="rev rv">І навпаки: усе незграбне й бридке, що робить сам Цахес, люди приписують іншим.</p>
+  </div>
+</section>
+
+<section class="band p2" id="kariera">
+  <div class="wrap">
+    <h2 class="rv">Кар’єра Цинобера: злет і падіння</h2>
+    <p class="lead sub rv">Кожна сходинка збудована на чужих заслугах.</p>
+    <div class="ladder">
+      <div class="step" style="--i:0"><div class="col"><div class="bar" style="--h:20%"><span class="n">1</span></div></div><p class="cap"><b>Літературний чай</b>Чужа оповідь Бальтазара стає «його» тріумфом</p></div>
+      <div class="step" style="--i:1"><div class="col"><div class="bar" style="--h:38%"><span class="n">2</span></div></div><p class="cap"><b>Таємний експедитор</b>Посада, яку заслужив Пульхер</p></div>
+      <div class="step" style="--i:2"><div class="col"><div class="bar" style="--h:58%"><span class="n">3</span></div></div><p class="cap"><b>Міністр</b>«Маленька ексцеленція» при князі Барсануфі</p></div>
+      <div class="step" style="--i:3"><div class="col"><div class="bar" style="--h:78%"><span class="n">4</span></div></div><p class="cap"><b>Орден</b>Зеленоплямистого тигра з двадцятьма ґудзиками</p></div>
+      <div class="step" style="--i:4"><div class="col"><div class="bar" style="--h:100%"><span class="n">5</span></div></div><p class="cap"><b>Заручини</b>З Кандідою, дочкою професора Моша Терпіна</p></div>
+      <div class="step fall" style="--i:5"><div class="col"><svg class="fallarrow" viewBox="0 0 48 150" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v136M8 122l16 20 16-20"/></svg><div class="bar" style="--h:6%"></div></div><p class="cap"><b>Падіння</b>Бальтазар вириває три волосини й кидає їх у вогонь каміна</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="siuzhet">
+  <div class="wrap">
+    <h2 class="rv">Сюжет за п’ять кроків</h2>
+    <div class="arc" aria-hidden="true">
+      <svg viewBox="0 0 1000 210">
+        <path d="M30 190H970" stroke="#17110D" stroke-opacity=".2" stroke-width="2"/>
+        <path class="arcp" d="M100 172C180 168 230 156 300 150S430 122 500 110S630 34 700 34S830 170 900 178"/>
+        <g fill="#17110D"><circle cx="100" cy="172" r="10"/><circle cx="300" cy="150" r="10"/><circle cx="500" cy="110" r="10"/><circle cx="700" cy="34" r="15" fill="#C42F18"/><circle cx="900" cy="178" r="10"/></g>
+      </svg>
+    </div>
+    <ol class="stages">
+      <li class="rv"><span class="num">1</span><h3>Експозиція</h3><p>Князь Пафнутій «запроваджує освіту» й виганяє фей. Фея Розабельверде ховається в притулку для благородних дівчат під іменем фрейлейн фон Розеншен. Селянка Ліза нарікає на сина-потвору.</p></li>
+      <li class="rv"><span class="num">2</span><h3>Зав’язка</h3><p>Фея розчісує Цахеса й дарує йому три вогнисті волосини.</p></li>
+      <li class="rv"><span class="num">3</span><h3>Розвиток дії</h3><p>У Керепесі Цахес привласнює чужі успіхи, стає Цинобером, міністром і нареченим Кандіди.</p></li>
+      <li class="rv peak"><span class="num">4</span><h3>Кульмінація</h3><p>На заручинах у домі Моша Терпіна Бальтазар за порадою мага Проспера Альпануса вириває три волосини й кидає їх у вогонь. Чари зникають.</p></li>
+      <li class="rv"><span class="num">5</span><h3>Розв’язка</h3><p>Цахес гине, захлинувшись у срібній посудині у своїх покоях. Бальтазар одружується з Кандідою й отримує маєток Проспера Альпануса.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band p2" id="heroi">
+  <div class="wrap">
+    <h2 class="rv">Хто є хто</h2>
+    <div class="cast">
+      <div class="hero-card rv">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#F4ECDF"/><path d="M30 118Q32 84 60 82Q88 84 90 118Z" fill="#221A15"/><circle cx="60" cy="62" r="30" fill="#E6C29E"/><path d="M33 56Q38 34 60 33Q82 34 86 54Q76 42 60 42Q44 44 33 56Z" fill="#3A2A1E"/><circle cx="51" cy="62" r="3" fill="#17110D"/><circle cx="69" cy="64" r="2.2" fill="#17110D"/><path d="M60 64Q71 76 61 80Q54 79 56 72Z" fill="#C99470"/><path d="M50 86Q60 81 71 87" stroke="#6A2A14" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="none" stroke="#F2B52B" stroke-width="2.6" stroke-linecap="round"><path d="M55 34c-4-10 3-15-1-26"/><path d="M60 33c1-11 7-14 4-27"/><path d="M65 34c4-9 10-11 8-23"/></g></svg>
+        <div><h3>Крихітка Цахес, він же Цинобер</h3><p>Син бідної селянки Лізи: потворний карлик на павутинних ніжках. Завдяки трьом вогнистим волосинам усі бачать у ньому красеня й генія.</p></div>
+      </div>
+      <div class="group rv" style="--c:#2F6B4F">
+        <h3><i></i>Світ чарів</h3>
+        <ul class="ppl">
+          <li><span class="av">Р</span><div><b>Фея Розабельверде</b><span>Вона ж фрейлейн фон Розеншен. З жалю дарує Цахесу три чарівні волосини.</span></div></li>
+          <li><span class="av">П</span><div><b>Проспер Альпанус</b><span>Маг, що відкриває Бальтазарові таємницю волосин і дає скельце, крізь яке їх видно.</span></div></li>
+        </ul>
+      </div>
+      <div class="group rv" style="--c:#B07A00">
+        <h3><i></i>Ентузіасти</h3>
+        <ul class="ppl">
+          <li><span class="av">Б</span><div><b>Бальтазар</b><span>Студент Керепеського університету, поет і мрійник, закоханий у Кандіду. Він бачить Цахеса таким, яким той є насправді.</span></div></li>
+          <li><span class="av">Ф</span><div><b>Фабіан</b><span>Друг Бальтазара, веселий студент-реаліст.</span></div></li>
+        </ul>
+      </div>
+      <div class="group rv" style="--c:#C42F18">
+        <h3><i></i>Двір і філістери</h3>
+        <ul class="ppl">
+          <li><span class="av">Б</span><div><b>Князь Барсануф</b><span>Робить Цинобера міністром і нагороджує орденом зеленоплямистого тигра.</span></div></li>
+          <li><span class="av">М</span><div><b>Мош Терпін</b><span>Професор природничих наук, батько Кандіди, готовий віддати її за Цинобера.</span></div></li>
+          <li><span class="av">К</span><div><b>Кандіда</b><span>Весела й гарна дочка професора, кохана Бальтазара.</span></div></li>
+        </ul>
+      </div>
+      <div class="group rv" style="--c:#17110D">
+        <h3><i></i>Обкрадені</h3>
+        <ul class="ppl">
+          <li><span class="av">С</span><div><b>Вінченцо Сбйокка</b><span>Скрипаль, чиї оплески дістаються Циноберу.</span></div></li>
+          <li><span class="av">П</span><div><b>Пульхер</b><span>Референдарій, у якого Цинобер забрав посаду таємного експедитора.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="symvoly">
+  <div class="wrap">
+    <h2 class="rv">Символи</h2>
+    <div class="syms">
+      <div class="sym rv">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><g class="hairs" fill="none" stroke-linecap="round"><g class="glow" stroke="#FFD86B" stroke-width="9"><path d="M26 70c-6-18 6-28-2-50"/><path d="M38 70c2-20 12-26 6-52"/><path d="M50 70c7-16 18-20 15-44"/></g><g stroke="#F2B52B" stroke-width="3"><path d="M26 70c-6-18 6-28-2-50"/><path d="M38 70c2-20 12-26 6-52"/><path d="M50 70c7-16 18-20 15-44"/></g></g></svg>
+        <h3>Три вогнисті волосини</h3><p>Чари, що приписують Цахесу чужі заслуги.</p><span class="m">Незаслужена слава, влада й успіх</span>
+      </div>
+      <div class="sym rv">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 6L46 28 70 27 51 42 58 66 38 52 18 66 25 42 6 27 30 28Z" fill="#F2B52B"/><circle cx="38" cy="38" r="10" fill="#2F6B4F"/><g fill="#F4ECDF"><circle cx="35" cy="35" r="1.8"/><circle cx="41" cy="40" r="1.8"/><circle cx="36" cy="42" r="1.4"/></g></svg>
+        <h3>Орден зеленоплямистого тигра</h3><p>Кравець пришив до нього двадцять ґудзиків, бо стрічка не трималася на його тільці.</p><span class="m">Порожні чини й нагороди</span>
+      </div>
+      <div class="sym rv">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><path d="M8 62Q38 18 68 62Z" fill="#C42F18"/><path d="M8 62Q38 18 68 62" fill="none" stroke="#FF7A5C" stroke-width="2"/><path d="M28 48l5-9 5 9z M42 54l4-7 4 7z" fill="#FFB3A1"/><path d="M4 64h68" stroke="#F4ECDF" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Ім’я «Цинобер»</h3><p>Так німецькою називають кіновар: мінерал і яскраво-червону фарбу.</p><span class="m">Яскравий блиск без змісту</span>
+      </div>
+      <div class="sym rv">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><path d="M48 48L68 68" stroke="#B8862B" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="32" r="24" fill="#FFF6DF" fill-opacity=".12" stroke="#B8862B" stroke-width="5"/><path d="M18 26A16 16 0 0 1 28 16" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Скельце Проспера Альпануса</h3><p>Крізь нього Бальтазар бачить три волосини на голові Цахеса.</p><span class="m">Здатність бачити правду крізь ілюзії</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="romantyzm">
+  <div class="wrap">
+    <h2 class="rv">Романтизм у творі</h2>
+    <p class="lead sub rv">Головний конфлікт творчості Гофмана: ентузіасти, які вірять у поезію й диво, проти філістерів, яким важливі чини, кар’єра й показний блиск.</p>
+    <div class="worlds rv">
+      <div class="world a"><h3>Світ поезії й чарів</h3><ul><li>Бальтазар із його оповіддю про солов’я і троянду</li><li>Маг Проспер Альпанус</li><li>Фея Розабельверде</li></ul></div>
+      <div class="bridge"><svg viewBox="0 0 110 60" aria-hidden="true"><path d="M8 30H98M84 16l16 14-16 14M26 16L10 30l16 14" fill="none" stroke="#C42F18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Цахес<br>між світами</span></div>
+      <div class="world b"><h3>Світ філістерів</h3><ul><li>Князь Барсануф і його двір</li><li>Професор Мош Терпін</li><li>Натовп, що аплодує кому завгодно</li></ul></div>
+    </div>
+    <ul class="feats">
+      <li class="rv"><b>Двосвітовість</b><span>Поруч живуть звичайний світ і світ чарів.</span></li>
+      <li class="rv"><b>Гротеск</b><span>Смішне й потворне поєднуються: карлик стає міністром.</span></li>
+      <li class="rv"><b>Сатира</b><span>Князь «запроваджує освіту» наказом, а ордени дістаються найнікчемнішому.</span></li>
+      <li class="rv"><b>Романтична іронія</b><span>Автор кепкує з героїв, із двору й навіть із самої казки.</span></li>
+      <li class="rv"><b>Фантастика</b><span>Феї, маги й чарівні речі діють у звичайному місті.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band red" id="ideia">
+  <div class="wrap">
+    <h2 class="rv">Головна думка</h2>
+    <p class="idea rv">Людину варто цінувати за справжні вчинки й талант, а не за блиск, чини й чужу славу.</p>
+    <p class="idea-note rv">Чужі заслуги можна привласнити, але правда рано чи пізно стає видимою: досить поглянути крізь скельце.</p>
+  </div>
+</section>
+
+<section class="band p2" id="avtor">
+  <div class="wrap">
+    <h2 class="rv">Автор</h2>
+    <div class="auth">
+      <div class="rv">
+        <p class="years">1776–1822</p>
+        <p class="lead">Ернст Теодор Амадей Гофман, німецький письменник-романтик. Одне зі своїх імен, Вільгельм, він змінив на Амадей на честь Моцарта.</p>
+      </div>
+      <ul class="talents">
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C13 3 7 8 6 16l-2 5"/><path d="M6 16c5 0 10-3 12-9"/></svg><div><b>Письменник</b><span>Казки, новели й романи, де звичайне життя межує з чарами.</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><div><b>Композитор</b><span>Писав музику й працював капельмейстером.</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4 0 6-2 6-5l8-8a2.1 2.1 0 0 0-3-3l-8 8c-3 0-5 2-5 5"/></svg><div><b>Художник</b><span>Малював, зокрема карикатури.</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg><div><b>Юрист</b><span>Служив суддею в Берліні, тож добре знав світ чиновників.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="fakty">
+  <div class="wrap">
+    <h2 class="rv">Чи знали ви?</h2>
+    <div class="facts">
+      <p class="fact rv"><b>Смерть від ордена</b>Лейб-медик дійшов висновку, що перший зародок смерті Цинобера був в ордені зеленоплямистого тигра з двадцятьма ґудзиками.</p>
+      <p class="fact rv"><b>Красень після смерті</b>У труні Цинобер виглядав гарнішим, ніж будь-коли за життя.</p>
+      <p class="fact rv"><b>Цибуля для князя</b>Мати Цахеса, Ліза, наприкінці отримала право постачати цибулю до княжих сніданків.</p>
+      <p class="fact rv"><b>Подарунок нареченій</b>Кандіда отримала від феї Розабельверде чарівне намисто.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Інфографіка за казкою Е. Т. А. Гофмана «Крихітка Цахес на прізвисько Цинобер» (1819)</p>
+    <p>Підготував учень 10 класу <b>Владислав Латчук</b></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
