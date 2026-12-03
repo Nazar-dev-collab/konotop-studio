@@ -250,7 +250,6 @@ function activate(n){
   s.classList.add('on');
   s.querySelector('.fx-slot').appendChild(fxc);sizeFx();setMode(s.dataset.fx);
   enter(s);updateUI();
-  if(location.hash.slice(1)!==s.id){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
 }
 function go(n){
   n=Math.max(0,Math.min(slides.length-1,n));
@@ -291,9 +290,7 @@ let sx=0,sy=0;
 const deck=$('deck');
 deck.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY},{passive:true});
 deck.addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1)},{passive:true});
-addEventListener('hashchange',()=>{const i=ids.indexOf(location.hash.slice(1));if(i>=0)go(i)});
 let rz=0;
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeFx();if(reduce)setMode(mode);if(warpOn)sizeWarp()},120)});
-const start=ids.indexOf(location.hash.slice(1));
-activate(start>=0?start:0);
+activate(0);
 }
