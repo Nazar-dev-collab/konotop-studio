@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1C2233">
-<title>Байрон: біографія і вірш</title>
-<meta name="description" content="Біографія Джорджа Гордона Байрона та аналіз вірша «Хотів би жити знов у горах…»: паспорт, два світи, композиція, образи, художні засоби, ліричний герой, романтизм.">
+<title>Байрон: біографія і два вірші</title>
+<meta name="description" content="Біографія Джорджа Гордона Байрона та аналіз віршів «Хотів би жити знов у горах…» і «Мій дух як ніч…»: паспорт, композиція, образи, художні засоби, ліричний герой, романтизм.">
 <script src="boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,8 @@
    PICTURE an animated Scottish Highland scene with a lone cloaked figure on a crag and a dove flying home; later a slider between the two worlds of the poem
    COLOUR  slate night #1C2233, mist #EEF1F3 ground, heather #7C4D8E leads, sea #2E6B74 supports, sunset #E9A06B only in the sky
    TYPE    Cormorant Garamond for titles and verse, Lora for text
-   LAYOUT  full-bleed scene, then bands: life in numbers, the road of his life, the poem's passport, two worlds, stanzas, images, devices, hero, romanticism, idea */
+   LAYOUT  full-bleed scene, then bands: life in numbers, the road of his life, the poem's passport, two worlds, stanzas, images, devices, hero, romanticism, idea
+   PART 3  «Мій дух як ніч»: a night sky with a playable harp; each plucked string reveals a line and warms the night. Then passport, Saul and David, path of feeling, symbols, devices, hero, the two poems side by side */
 :root{color-scheme:light;--slate:#1C2233;--slate2:#262E44;--mist:#EEF1F3;--mist2:#DFE5EA;--card:#F8FAFB;--heather:#7C4D8E;--sea:#2E6B74;--sun:#E9A06B;--ink:#18202E;--muted:#4A5466;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -209,6 +210,96 @@ footer{background:var(--slate);color:#AEB8C8;border-top:1px solid #33405C;paddin
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer b{color:#fff}
 
+/* nav groups */
+.nav a.g{font:italic 700 19px/1 'Cormorant Garamond',Georgia,serif;color:#F3C9A6}
+.nav a.on{border-bottom-color:var(--sun)}
+.nav .wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+
+/* part 3: the night and the harp */
+.night{position:relative;overflow:hidden;background:#0E1323;color:#E9EDF3;--l:0}
+.night::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 65% at 28% 66%,rgba(233,160,107,.42),rgba(124,77,142,.22) 50%,transparent 78%);opacity:var(--l);transition:opacity 1.2s var(--ease);pointer-events:none}
+.night .sky{position:absolute;top:0;left:0;width:100%;height:760px;opacity:calc(1 - var(--l) * .7);transition:opacity 1.2s var(--ease);pointer-events:none}
+.night .wrap{position:relative}
+.night .lead{color:#C9D1DE}
+.night .part{color:#D7B6E4}
+.harpbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hb-l .stage{margin-top:22px}
+.stage{position:relative;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.stage:focus-visible{outline-offset:6px}
+.stage svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;overflow:visible}
+.stage .hglow{opacity:calc(.2 + var(--l) * .8);transition:opacity 1.2s var(--ease)}
+.strs .s{stroke:#EADFC6;stroke-width:2;transition:stroke .8s ease,stroke-width .8s ease}
+.strs .s.hot{stroke:#FFE3B3;stroke-width:3.4;transition-duration:0s}
+.sparks g{transform-box:fill-box;animation:spark 1.5s var(--ease) forwards}
+@keyframes spark{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-52px)}}
+.poem .st+.st{margin-top:18px}
+.poem .ln{display:block;font:italic 600 clamp(21px,2vw,26px)/1.36 'Cormorant Garamond',Georgia,serif;color:#F3E6D0}
+html.js .poem .ln{opacity:.16;transform:translateX(-8px);transition:opacity .8s var(--ease),transform .8s var(--ease),color 1.4s ease}
+html.js .poem .ln.on{opacity:1;transform:none}
+html.js .poem .ln.now{color:#FFC994;transition:opacity .8s var(--ease),transform .8s var(--ease),color 0s}
+.poem .src{margin-top:12px;font-size:14px;color:#AEB8C8}
+.harp-ctl{display:none;flex-wrap:wrap;gap:10px;margin-top:20px}
+html.js .harp-ctl{display:flex}
+.harp-ctl .btn{min-height:46px;font-size:15px;padding:0 16px;cursor:pointer;border:0;font-family:inherit}
+.harp-ctl .btn[disabled]{opacity:.55;cursor:default}
+.harp-ctl .btn[aria-pressed="false"]{opacity:.7}
+.hint{margin-top:12px;font-size:15px;color:#AEB8C8}
+html:not(.js) .hint{display:none}
+.hint b{color:#fff}
+.hint.done{color:#F3C9A6}
+
+/* passport extras */
+.vbox p.v.sec{margin-top:14px}
+.vbox .about{margin-top:10px;font-size:16px;line-height:1.6}
+.vbox.uk .about{color:#F6EEF9}
+
+/* Saul and David */
+.bible{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:30px}
+.bible svg{display:block;width:100%;height:auto}
+.gloom{animation:gloom 6s ease-in-out infinite}
+@keyframes gloom{0%,100%{opacity:.95}55%{opacity:.18}}
+.nt{opacity:0;transform-box:fill-box;animation:nt 6s ease-out infinite}
+.nt.n2{animation-delay:1.1s}
+.nt.n3{animation-delay:2.2s}
+@keyframes nt{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}70%,100%{opacity:0;transform:translate(-180px,-50px)}}
+.story{list-style:none;margin:0;padding:0;counter-reset:st}
+.story li{position:relative;padding:0 0 18px 50px;font-size:16px;line-height:1.55;color:var(--muted);counter-increment:st}
+.story li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font:700 18px/1 'Cormorant Garamond',Georgia,serif}
+.story li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:2px;background:#C9D2DB}
+.story b{display:block;font:700 23px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin-bottom:4px}
+.who{margin-top:6px;padding:16px 20px;border-radius:16px;background:var(--card);border:1.5px solid #CBD3DC;font-size:16px;line-height:1.55}
+.who b{color:var(--heather)}
+
+/* path of feeling */
+.way{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.way li{position:relative;background:var(--card);border:1.5px solid #CBD3DC;border-radius:18px;padding:0 18px 18px;overflow:hidden}
+.way .sw{display:block;height:10px;margin:0 -18px 16px;background:var(--c)}
+.way li:nth-child(1){--c:#0E1323}
+.way li:nth-child(2){--c:#3D3F66}
+.way li:nth-child(3){--c:#7C4D8E}
+.way li:nth-child(4){--c:#E9A06B}
+.way .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--slate);color:#fff;font:700 18px/1 'Cormorant Garamond',Georgia,serif}
+.way b{display:block;margin-top:10px;font:700 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--heather)}
+.way q{quotes:"«" "»";display:inline-block;margin-top:8px;background:#E9E2F0;color:#3E2448;border-radius:10px;padding:4px 10px;font:italic 600 18px/1.3 'Cormorant Garamond',Georgia,serif}
+.way p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--muted)}
+.why{margin-top:18px;padding:16px 20px;border-radius:16px;background:var(--slate);color:#DCE2EC;font-size:16px;line-height:1.6}
+.why b{color:#F3C9A6}
+
+/* two poems side by side */
+.vs{margin-top:30px;border-radius:20px;overflow:hidden;border:1.5px solid #CBD3DC;background:var(--card)}
+.vs-h,.vs-r{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1fr)}
+.vs-h b{padding:14px 20px;font:italic 700 23px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff}
+.vs-h .p1{background:var(--sea)}
+.vs-h .p2{background:var(--slate)}
+.vs-r{border-top:1.5px solid #DCE2E8}
+.vs-r .c{padding:14px 20px;font-weight:700;font-size:15px;color:var(--heather)}
+.vs-r p{padding:14px 20px;font-size:16px;line-height:1.5;border-left:1.5px solid #DCE2E8}
+.vs-c{padding:16px 20px;background:var(--heather);color:#fff;font-size:16px;line-height:1.55}
+.vs-c b{font:700 23px/1 'Cormorant Garamond',Georgia,serif}
+
+.idea-band.sea{background:var(--sea)}
+.idea-band.sea .idea-note{color:#DDEFF1}
+
 @media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.05)}}
 @media (max-width:1100px){
   .stz{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -223,6 +314,9 @@ footer b{color:#fff}
   .dev.wide{grid-column:span 2}
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pass{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .way{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bible{grid-template-columns:minmax(0,1fr)}
+  .bible svg{max-width:600px}
 }
 @media (max-width:760px){
   .hero{flex-direction:column;min-height:0;background:#18203A}
@@ -238,12 +332,23 @@ footer b{color:#fff}
   .lyr svg{max-width:300px;margin:0 auto}
   .bio{grid-template-columns:minmax(0,1fr)}
   .dev.wide{grid-template-columns:minmax(0,1fr)}
+  .harpbox{grid-template-columns:minmax(0,1fr);gap:10px}
+  .night .moon{display:none}
+  .stage svg{max-width:250px}
+  .vs-h{display:none}
+  .vs-r{grid-template-columns:minmax(0,1fr);padding:4px 0 12px}
+  .vs-r .c{padding:12px 18px 6px}
+  .vs-r p{margin:6px 18px 0;padding:2px 0 2px 12px;border-left:3px solid var(--sea)}
+  .vs-r p+p{border-left-color:var(--slate)}
+  .vs-r p::before{content:attr(data-p);display:block;font:italic 700 17px/1.25 'Cormorant Garamond',Georgia,serif;color:var(--sea)}
+  .vs-r p+p::before{color:var(--slate)}
 }
 @media (max-width:560px){
   .nums,.syms,.facts,.devs,.feats,.pass{grid-template-columns:minmax(0,1fr)}
   .dev.wide,.pass .wide{grid-column:auto}
+  .way{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}.nt{opacity:1;animation:none}.gloom{opacity:.6}}
 </style>
 </head>
 <body>
@@ -309,18 +414,19 @@ footer b{color:#fff}
   <div class="wrap">
     <p class="kick">Зарубіжна література, романтизм</p>
     <h1 class="title">Джордж Гордон Байрон</h1>
-    <p class="verse">«Хотів би жити знов у горах…»</p>
-    <p class="lead">Біографія поета, який став символом романтизму, і аналіз вірша, де юний Байрон сумує за шотландськими горами свого дитинства.</p>
+    <p class="verse">«Хотів би жити знов у горах…»<br>«Мій дух як ніч…»</p>
+    <p class="lead">Біографія поета, який став символом романтизму, і аналіз двох віршів: про шотландські гори дитинства і про музику, що рятує душу від темряви.</p>
     <div class="btns">
       <a class="btn" href="#zhyttia">Біографія</a>
-      <a class="btn ghost" href="#virsh">Аналіз вірша</a>
+      <a class="btn ghost" href="#virsh">«Хотів би жити…»</a>
+      <a class="btn ghost" href="#nich">«Мій дух як ніч»</a>
     </div>
   </div>
 </header>
 
 <nav class="nav" aria-label="Розділи">
   <div class="wrap">
-    <a href="#zhyttia">Життя в цифрах</a><a href="#shliakh">Шлях поета</a><span class="sep" aria-hidden="true"></span><a href="#virsh">Паспорт вірша</a><a href="#svity">Два світи</a><a href="#budova">Будова</a><a href="#obrazy">Образи</a><a href="#zasoby">Засоби</a><a href="#heroi">Ліричний герой</a><a href="#romantyzm">Романтизм</a><a href="#ideia">Ідея</a>
+    <a href="#zhyttia">Біографія</a><a href="#shliakh">Шлях поета</a><span class="sep" aria-hidden="true"></span><a class="g" href="#virsh">«Хотів би жити…»</a><a href="#svity">Два світи</a><a href="#budova">Будова</a><a href="#obrazy">Образи</a><a href="#zasoby">Засоби</a><a href="#heroi">Герой</a><a href="#romantyzm">Романтизм</a><a href="#ideia">Ідея</a><span class="sep" aria-hidden="true"></span><a class="g" href="#nich">«Мій дух як ніч»</a><a href="#nich-pasport">Паспорт</a><a href="#saul">Саул і Давид</a><a href="#nich-budova">Будова</a><a href="#nich-obrazy">Образи</a><a href="#nich-zasoby">Засоби</a><a href="#nich-heroi">Герой</a><a href="#dva-virshi">Два вірші</a><a href="#nich-ideia">Ідея</a>
   </div>
 </nav>
 
@@ -351,7 +457,7 @@ footer b{color:#fff}
       <li class="stop big rv"><span class="yr">1807</span><span class="dot"></span><div class="card"><p class="pl">Перша книжка</p><h3>«Години дозвілля»</h3><p>Перша збірка дев’ятнадцятирічного поета. У ній вірш «I would I were a careless child», відомий українською як «Хотів би жити знов у горах…».</p></div></li>
       <li class="stop rv"><span class="yr">1809–1811</span><span class="dot"></span><div class="card"><p class="pl">Португалія, Іспанія, Албанія, Греція, Туреччина</p><h3>Велика подорож</h3><p>Байрон займає місце в Палаті лордів і вирушає мандрувати. 1810 року він перепливає Геллеспонт, як міфічний Леандр.</p></div></li>
       <li class="stop big rv"><span class="yr">1812</span><span class="dot"></span><div class="card"><p class="pl">Лондон</p><h3>«Паломництво Чайльд-Гарольда»</h3><p>Перші дві пісні поеми приносять миттєву славу: за словами Байрона, він «прокинувся знаменитим». Того ж року в Палаті лордів виступає на захист луддитів, робітників, що ламали верстати.</p></div></li>
-      <li class="stop rv"><span class="yr">1815–1816</span><span class="dot"></span><div class="card"><p class="pl">Лондон, Женевське озеро</p><h3>Шлюб, скандал, вигнання</h3><p>Шлюб з Аннабеллою Мілбенк, народження доньки Ади. Через рік розрив, плітки й осуд суспільства: Байрон назавжди покидає Англію. У Швейцарії пише «Шильйонського в’язня».</p></div></li>
+      <li class="stop rv"><span class="yr">1815–1816</span><span class="dot"></span><div class="card"><p class="pl">Лондон, Женевське озеро</p><h3>Шлюб, скандал, вигнання</h3><p>Шлюб з Аннабеллою Мілбенк, народження доньки Ади. Виходять «Єврейські мелодії» з віршем «Мій дух як ніч…». Через рік розрив, плітки й осуд суспільства: Байрон назавжди покидає Англію. У Швейцарії пише «Шильйонського в’язня».</p></div></li>
       <li class="stop ua big rv"><span class="yr">1819</span><span class="dot"></span><div class="card"><p class="pl">Італія</p><h3>«Мазепа» і «Дон Жуан»</h3><p>Виходить поема «Мазепа» про українського гетьмана і починається «Дон Жуан», над яким поет працюватиме до смерті. В Італії Байрон допомагає карбонаріям, що борються проти австрійського панування.</p></div></li>
       <li class="stop end big rv"><span class="yr">1823–1824</span><span class="dot"></span><div class="card"><p class="pl">Месолонгі, Греція</p><h3>Боротьба за свободу Греції</h3><p>Поет вирушає допомагати грецькому повстанню проти Османської імперії. 19 квітня 1824 року помирає від лихоманки у 36 років. Греки шанують його як національного героя.</p></div></li>
     </ol>
@@ -522,6 +628,250 @@ footer b{color:#fff}
   </div>
 </section>
 
+<section class="band night" id="nich">
+  <svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g fill="#F4F6FA" fill-opacity=".8"><circle cx="673" cy="164" r="1.17"/><circle cx="1107" cy="106" r="0.91"/><circle cx="449" cy="48" r="0.65" class="star" style="animation-delay:-0.21s"/><circle cx="195" cy="444" r="0.65"/><circle cx="467" cy="73" r="1.43"/><circle cx="305" cy="130" r="1.43" class="star" style="animation-delay:-2.45s"/><circle cx="380" cy="115" r="1.43"/><circle cx="209" cy="74" r="1.43" class="star" style="animation-delay:-0.62s"/><circle cx="1098" cy="447" r="0.91"/><circle cx="750" cy="316" r="0.78"/><circle cx="509" cy="93" r="1.43" class="star" style="animation-delay:-1.49s"/><circle cx="713" cy="469" r="0.91"/><circle cx="1058" cy="438" r="0.78"/><circle cx="1152" cy="331" r="0.91"/><circle cx="944" cy="80" r="0.65"/><circle cx="143" cy="72" r="0.91"/><circle cx="922" cy="301" r="1.17"/><circle cx="955" cy="373" r="0.78"/><circle cx="456" cy="304" r="0.78"/><circle cx="1026" cy="92" r="0.78" class="star" style="animation-delay:-1.65s"/><circle cx="290" cy="450" r="1.43" class="star" style="animation-delay:-1.25s"/><circle cx="744" cy="399" r="0.78" class="star" style="animation-delay:-0.53s"/><circle cx="548" cy="298" r="0.65" class="star" style="animation-delay:-1.6s"/><circle cx="120" cy="477" r="1.43" class="star" style="animation-delay:-1.2s"/><circle cx="222" cy="503" r="1.17" class="star" style="animation-delay:-0.2s"/><circle cx="437" cy="461" r="0.78" class="star" style="animation-delay:-1.8s"/><circle cx="219" cy="10" r="1.43" class="star" style="animation-delay:-0.3s"/><circle cx="754" cy="36" r="0.65"/><circle cx="314" cy="268" r="0.91"/><circle cx="340" cy="538" r="0.65" class="star" style="animation-delay:-2.86s"/><circle cx="620" cy="103" r="0.91"/><circle cx="738" cy="238" r="1.43"/><circle cx="67" cy="296" r="1.17" class="star" style="animation-delay:-2.08s"/><circle cx="998" cy="11" r="1.17"/><circle cx="183" cy="132" r="1.17"/></g>
+    <path class="moon" d="M1080 120a52 52 0 1 0 34 92 44 44 0 1 1-34-92z" fill="#D9DEEA"/>
+  </svg>
+  <div class="wrap">
+    <div class="harpbox">
+      <div class="hb-l">
+      <p class="part rv">Частина третя. Аналіз вірша</p>
+      <h2 class="rv">«Мій дух як ніч…»</h2>
+      <p class="lead rv">Вірш-благання: у душі героя темно, і тільки музика ще може йому допомогти. Торкніться струн арфи або проведіть по них пальцем. Кожен звук відкриває рядок вірша й додає світла.</p>
+      <div class="stage rv" id="harp" tabindex="0" role="button" aria-label="Арфа. Натисніть Enter або пробіл, щоб торкнутися струни, стрілками оберіть струну." aria-describedby="harpHint">
+        <svg viewBox="0 0 360 440" aria-hidden="true">
+          <defs>
+            <linearGradient id="harpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C47E"/><stop offset="1" stop-color="#A9813C"/></linearGradient>
+            <radialGradient id="harpGlow"><stop offset="0" stop-color="#FFD9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="hglow" cx="190" cy="230" rx="190" ry="210" fill="url(#harpGlow)"/>
+          <path d="M74 412L300 102Q318 84 332 102L120 430Q92 440 74 412Z" fill="url(#harpG)"/>
+          <path d="M98 398L306 112" stroke="#8E6A2E" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+          <g fill="#5A4120" opacity=".7"><ellipse cx="160" cy="318" rx="5" ry="9" transform="rotate(37 160 318)"/><ellipse cx="214" cy="244" rx="5" ry="9" transform="rotate(37 214 244)"/><ellipse cx="266" cy="172" rx="4" ry="8" transform="rotate(37 266 172)"/></g>
+          <g class="strs" fill="none" stroke-linecap="round">
+            <path class="s" d="M98 64.8Q98 221 98 377.3"/>
+            <path class="s" d="M124 56.2Q124 199.6 124 343"/>
+            <path class="s" d="M150 50.9Q150 179.8 150 308.7"/>
+            <path class="s" d="M176 48.8Q176 161.6 176 274.4"/>
+            <path class="s" d="M202 50Q202 145 202 240.1"/>
+            <path class="s" d="M228 54.4Q228 130.1 228 205.8"/>
+            <path class="s" d="M254 62Q254 116.8 254 171.6"/>
+            <path class="s" d="M280 73Q280 105.2 280 137.3"/>
+          </g>
+          <path d="M60 74Q190 0 318 86" fill="none" stroke="url(#harpG)" stroke-width="17" stroke-linecap="round"/>
+          <g fill="#7A5A26"><circle cx="98" cy="58" r="3"/><circle cx="124" cy="50" r="3"/><circle cx="150" cy="45" r="3"/><circle cx="176" cy="43" r="3"/><circle cx="202" cy="44" r="3"/><circle cx="228" cy="48" r="3"/><circle cx="254" cy="55" r="3"/><circle cx="280" cy="65" r="3"/></g>
+          <path d="M48 84Q42 250 56 418H80Q68 250 74 84Z" fill="url(#harpG)"/>
+          <path d="M62 96Q58 250 66 410" stroke="#8E6A2E" stroke-width="2.5" fill="none" opacity=".55"/>
+          <circle cx="60" cy="72" r="17" fill="url(#harpG)"/>
+          <path d="M60 64a8 8 0 1 1-7 11" fill="none" stroke="#7A5A26" stroke-width="3" stroke-linecap="round"/>
+          <rect x="40" y="414" width="92" height="16" rx="8" fill="#8E6A2E"/>
+          <g class="sparks"></g>
+        </svg>
+      </div>
+      </div>
+      <div class="poem">
+        <div class="st">
+          <span class="ln">Мій дух як ніч. О, грай скоріш!</span>
+          <span class="ln">Я ще вчуваю арфи глас,</span>
+          <span class="ln">Нехай воркує жалібніш</span>
+          <span class="ln">І тішить слух в останній час.</span>
+          <span class="ln">Як ще надія в серці спить,</span>
+          <span class="ln">Її розбудить віщий спів.</span>
+          <span class="ln">Як є сльоза, вона збіжить,</span>
+          <span class="ln">Поки мій мозок не згорів.</span>
+        </div>
+        <div class="st">
+          <span class="ln">Але суворо й смутно грай,</span>
+          <span class="ln">Додай жалю в свій перший звук.</span>
+          <span class="ln">Молю тебе, заплакать дай,</span>
+          <span class="ln">Бо розпадеться серце з мук.</span>
+          <span class="ln">Воно в собі терпить давно,</span>
+          <span class="ln">Вже в йому вщерть тяжких образ;</span>
+          <span class="ln">Як не поможе спів, воно</span>
+          <span class="ln">Від мук страшних порветься враз.</span>
+        </div>
+        <p class="src">Переклад Володимира Самійленка</p>
+        <div class="harp-ctl">
+          <button class="btn" type="button" id="harpPlay">Зіграти мелодію</button>
+          <button class="btn ghost" type="button" id="harpReset">Почати знову</button>
+          <button class="btn ghost" type="button" id="harpSound" aria-pressed="true">Звук увімкнено</button>
+        </div>
+        <p class="hint" id="harpHint">Торкніться струни або проведіть по струнах. Відкрито рядків: <b id="harpCount">0</b> з 16.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band m2" id="nich-pasport">
+  <div class="wrap">
+    <h2 class="rv">«Мій дух як ніч…»: паспорт</h2>
+    <div class="pass rv">
+      <div><p class="k">Автор</p><p class="v">Дж. Г. Байрон</p></div>
+      <div><p class="k">Рік</p><p class="v">1815</p></div>
+      <div><p class="k">Збірка</p><p class="v">«Єврейські мелодії»</p></div>
+      <div><p class="k">Напрям</p><p class="v">Романтизм</p></div>
+      <div><p class="k">Рід</p><p class="v">Лірика</p></div>
+      <div><p class="k">Жанр</p><p class="v">Елегія, ліричний монолог</p></div>
+      <div><p class="k">Віршовий розмір</p><p class="v">Чотиристопний ямб</p></div>
+      <div><p class="k">Будова</p><p class="v">2 строфи по 8 рядків, рима перехресна</p></div>
+      <div class="wide"><p class="k">Тема</p><p class="v">Душевний біль ліричного героя, який шукає розради й порятунку в музиці</p></div>
+      <div class="wide"><p class="k">Ідея</p><p class="v">Мистецтво має цілющу силу: щира пісня здатна повернути надію і врятувати людину від відчаю</p></div>
+      <div class="wide"><p class="k">Провідні мотиви</p><p class="v">Відчай, самотність, надія, очищення сльозами, рятівна сила мистецтва</p></div>
+      <div class="wide"><p class="k">Переклад</p><p class="v">Володимир Самійленко. Оригінальна назва: «My Soul is Dark»</p></div>
+    </div>
+    <div class="duo">
+      <div class="vbox rv"><p class="lb">Оригінал, 1815</p><p class="v">My soul is dark — Oh! quickly string<br>The harp I yet can brook to hear;<br>And let thy gentle fingers fling<br>Its melting murmurs o’er mine ear.<br>If in this heart a hope be dear,<br>That sound shall charm it forth again:<br>If in these eyes there lurk a tear,<br>’Twill flow, and cease to burn my brain.</p><p class="v sec">But bid the strain be wild and deep,<br>Nor let thy notes of joy be first:<br>I tell thee, minstrel, I must weep,<br>Or else this heavy heart will burst;<br>For it hath been by sorrow nursed,<br>And ach’d in sleepless silence long;<br>And now ’tis doom’d to know the worst,<br>And break at once — or yield to song.</p></div>
+      <div class="vbox uk rv"><p class="lb">Про збірку</p><p class="about">«Єврейські мелодії» Байрон написав для композитора Ісаака Натана, який поклав вірші на старовинні мелодії, що звучали в синагогах. Багато віршів циклу переказують сюжети Старого Заповіту. Відкриває збірку відомий вірш «Вона іде у красі» (She Walks in Beauty).</p><p class="about">Вірші писали як пісні, тому вони такі мелодійні, з чітким ритмом і простою будовою.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="saul">
+  <div class="wrap">
+    <h2 class="rv">Біблійна основа: Саул і Давид</h2>
+    <p class="lead rv">Вірш зазвичай пов’язують з історією з Першої книги Самуїла (16:14–23): музика пастуха Давида лікує царя Саула від туги.</p>
+    <div class="bible">
+      <svg class="rv" viewBox="0 0 560 320" aria-hidden="true">
+        <rect width="560" height="320" rx="22" fill="#262E44"/>
+        <path d="M244 250V112a36 36 0 0 1 72 0V250Z" fill="#3D3F66"/>
+        <path d="M252 250V114a28 28 0 0 1 56 0V250Z" fill="#8C6A8E"/>
+        <circle cx="280" cy="200" r="18" fill="#E9A06B" opacity=".8"/>
+        <g fill="#2F3753"><rect x="36" y="40" width="22" height="210"/><rect x="502" y="40" width="22" height="210"/><rect x="28" y="30" width="38" height="12"/><rect x="494" y="30" width="38" height="12"/></g>
+        <rect y="250" width="560" height="70" fill="#1A1F31"/>
+        <path d="M0 250H560" stroke="#C9A45A" stroke-opacity=".35" stroke-width="2"/>
+        <g class="gloom" fill="#0B0E18">
+          <circle cx="150" cy="74" r="26"/><circle cx="178" cy="66" r="20"/><circle cx="124" cy="80" r="18"/><circle cx="160" cy="92" r="22"/><circle cx="132" cy="98" r="14"/>
+          <path d="M118 112q8 10 0 20M150 118q8 10 0 20M180 110q8 10 0 20" stroke="#0B0E18" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g>
+          <path d="M98 250V128q0-12 12-12h70q12 0 12 12V250Z" fill="#121626"/>
+          <path d="M98 128q0-12 12-12h70q12 0 12 12" fill="none" stroke="#C9A45A" stroke-width="4"/>
+          <path d="M120 250l6-68q2-18 20-22l18-4q18 2 22 22l6 72Z" fill="#4A1F2E"/>
+          <circle cx="162" cy="152" r="15" fill="#E9C7A1"/>
+          <path d="M149 158q13 15 26 0q-3 13-13 15q-10-2-13-15Z" fill="#3A2A1E"/>
+          <path d="M156 151q3 3 6 0M165 151q3 3 6 0" stroke="#5A3B22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M147 141l4-12 6 8 5-11 5 11 6-8 4 12Z" fill="#C9A45A"/>
+          <path d="M188 206q8-38-8-60" stroke="#5A2637" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="177" cy="143" r="6" fill="#E9C7A1"/>
+        </g>
+        <g>
+          <rect x="368" y="214" width="76" height="36" rx="8" fill="#3D4460"/>
+          <path d="M386 214l4-52q2-16 18-18h10q16 2 18 18l4 52Z" fill="#2E6B74"/>
+          <circle cx="412" cy="128" r="14" fill="#E9C7A1"/>
+          <path d="M398 124q2-16 16-16t14 14q-8-6-16-4t-14 6Z" fill="#5A3B22"/>
+          <path d="M360 196q-6-44 14-62M390 196q6-44-14-62" stroke="#C9A45A" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M360 196h30" stroke="#C9A45A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M368 146V194M375 140V194M382 146V194" stroke="#F3E6D0" stroke-width="1.6"/>
+          <path d="M398 170q-10 6-18 14" stroke="#E9C7A1" stroke-width="7" stroke-linecap="round" fill="none"/>
+        </g>
+        <g fill="#F3C9A6">
+          <g class="nt"><ellipse cx="360" cy="140" rx="6" ry="4.5"/><path d="M365.5 140V120" stroke="#F3C9A6" stroke-width="2"/></g>
+          <g class="nt n2"><ellipse cx="350" cy="128" rx="6" ry="4.5"/><path d="M355.5 128V108l10 4" stroke="#F3C9A6" stroke-width="2" fill="none"/></g>
+          <g class="nt n3"><ellipse cx="364" cy="118" rx="5" ry="4"/><path d="M368.5 118V100" stroke="#F3C9A6" stroke-width="2"/></g>
+        </g>
+      </svg>
+      <div>
+        <ol class="story">
+          <li class="rv"><b>Цар у темряві</b>Від царя Саула відступив Господній Дух, і його почав мучити злий дух, що наганяв страх і тугу.</li>
+          <li class="rv"><b>Пошук музиканта</b>Слуги порадили знайти того, хто вміє гарно грати. Привели юного пастуха Давида, майбутнього царя.</li>
+          <li class="rv"><b>Цілюща музика</b>Коли Давид грав, Саулові ставало легше, і злий дух відступав від нього. В українському перекладі Біблії інструмент названо гуслами, у Байрона це арфа.</li>
+        </ol>
+        <p class="who rv"><b>Хто говорить у вірші?</b> Імен у тексті немає, тож благання можна почути як слова Саула до Давида. Водночас це сповідь самого Байрона і будь-якої людини, якій дуже тяжко на душі.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band m2" id="nich-budova">
+  <div class="wrap">
+    <h2 class="rv">Будова вірша: від ночі до пісні</h2>
+    <p class="lead rv">Дві строфи, чотири кроки почуття: від темряви в душі до межі, де все вирішить пісня.</p>
+    <ol class="way">
+      <li class="rv"><span class="sw" aria-hidden="true"></span><span class="n">1</span><b>Ніч у душі</b><q>Мій дух як ніч</q><p>Перший рядок одразу показує стан героя: глибокий відчай, у якому немає світла.</p></li>
+      <li class="rv"><span class="sw" aria-hidden="true"></span><span class="n">2</span><b>Прохання</b><q>О, грай скоріш!</q><p>Лише звук арфи ще може втішити: розбудити приспану надію й викликати сльози.</p></li>
+      <li class="rv"><span class="sw" aria-hidden="true"></span><span class="n">3</span><b>Сумна пісня</b><q>Але суворо й смутно грай</q><p>Герою потрібна не весела, а сумна мелодія, щоб нарешті заплакати.</p></li>
+      <li class="rv"><span class="sw" aria-hidden="true"></span><span class="n">4</span><b>Межа</b><q>Як не поможе спів…</q><p>Серце надто довго терпіло: або пісня його врятує, або воно розірветься.</p></li>
+    </ol>
+    <p class="why rv"><b>Чому пісня сумна, а не весела?</b> Радісна мелодія лише підкреслила б біль. Сумна співзвучна душі й допомагає виплакати горе, а після сліз приходить полегшення. Таке очищення почуттів через мистецтво називають катарсисом.</p>
+  </div>
+</section>
+
+<section class="band dark" id="nich-obrazy">
+  <div class="wrap">
+    <h2 class="rv">Образи-символи</h2>
+    <div class="syms">
+      <div class="sym rv"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M42 10a26 26 0 1 0 22 40A22 22 0 1 1 42 10Z" fill="#D7B6E4"/><g fill="#F4F6FA"><circle cx="58" cy="16" r="2"/><circle cx="64" cy="30" r="1.4"/><circle cx="50" cy="24" r="1.2"/></g></svg><h3>Ніч</h3><p>Відчай, душевна темрява, безнадія. З неї починається вірш.</p></div>
+      <div class="sym rv"><svg viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#E2C47E" stroke-width="4" stroke-linecap="round"><path d="M16 14V64M16 16Q38 2 58 18M20 62L58 18"/></g><g stroke="#F3E6D0" stroke-width="1.6"><path d="M25 12V52M33 10V43M41 11V34M49 13V25"/></g></svg><h3>Арфа і спів</h3><p>Мистецтво, яке лікує. Тільки «віщий спів» може розбудити надію.</p></div>
+      <div class="sym rv"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 8S16 34 16 46a20 20 0 0 0 40 0C56 34 36 8 36 8Z" fill="#5FA6B2"/><path d="M26 46a10 10 0 0 0 8 10" stroke="#DDEFF1" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Сльоза</h3><p>Очищення й полегшення. Поки сльози не течуть, біль «палить» героя.</p></div>
+      <div class="sym rv"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 62S8 45 8 27a14 14 0 0 1 28-5 14 14 0 0 1 28 5c0 18-28 35-28 35Z" fill="#E9A06B"/><path d="M37 22l-6 11 8 6-7 12" stroke="#1C2233" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Серце</h3><p>Осередок страждань. Воно «терпить давно» і може не витримати.</p></div>
+    </div>
+    <p class="note rv"><b>Надія, що спить.</b> Герой не каже, що надії немає: вона жива, але приспана. Розбудити її може тільки музика. Тому вірш не безнадійний, а тривожний: усе вирішить пісня.</p>
+  </div>
+</section>
+
+<section class="band" id="nich-zasoby">
+  <div class="wrap">
+    <h2 class="rv">Художні засоби</h2>
+    <p class="lead rv">Приклади з перекладу Володимира Самійленка.</p>
+    <div class="devs">
+      <div class="dev rv"><h3>Порівняння</h3><div class="ex"><q>Мій дух як ніч</q></div><p>Перший рядок задає настрій усього вірша: в душі темно, як уночі.</p></div>
+      <div class="dev rv"><h3>Метафори й уособлення</h3><div class="ex"><q>надія в серці спить</q><q>арфи глас… воркує</q><q>вщерть тяжких образ</q></div><p>Почуття оживають і діють, як живі істоти.</p></div>
+      <div class="dev rv"><h3>Епітети</h3><div class="ex"><q>віщий спів</q><q>тяжких образ</q><q>мук страшних</q></div><p>Підкреслюють силу музики й глибину страждання.</p></div>
+      <div class="dev rv"><h3>Гіпербола</h3><div class="ex"><q>поки мій мозок не згорів</q><q>порветься враз</q></div><p>Перебільшення показує, наскільки нестерпний біль.</p></div>
+      <div class="dev rv"><h3>Звертання й оклики</h3><div class="ex"><q>О, грай скоріш!</q><q>Молю тебе, заплакать дай</q></div><p>Схвильоване благання до музиканта робить вірш монологом-сповіддю.</p></div>
+      <div class="dev rv"><h3>Антитеза</h3><div class="ex"><q>ніч ↔ спів</q><q>надія ↔ відчай</q><q>порятунок ↔ загибель</q></div><p>На протиставленні тримається напруга вірша.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band m2" id="nich-heroi">
+  <div class="wrap">
+    <h2 class="rv">Ліричний герой і романтизм</h2>
+    <div class="lyr">
+      <svg class="rv" viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="lyrc2"><circle cx="150" cy="150" r="146"/></clipPath><radialGradient id="lyrGlow"><stop offset="0" stop-color="#FFD9A8" stop-opacity=".7"/><stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#lyrc2)"><circle cx="150" cy="150" r="146" fill="#0E1323"/><path d="M212 52a30 30 0 1 0 22 50 25 25 0 1 1-22-50Z" fill="#D9DEEA"/><g fill="#F4F6FA"><circle cx="60" cy="70" r="1.6"/><circle cx="110" cy="40" r="1.2"/><circle cx="160" cy="80" r="1.4"/><circle cx="90" cy="110" r="1"/></g><circle cx="180" cy="196" r="96" fill="url(#lyrGlow)"/><rect y="240" width="300" height="60" fill="#1A1F31"/><g fill="#05070D"><path d="M84 240q-4-40 14-58q10-8 26-6q14 4 20 18l10 46Z"/><circle cx="128" cy="152" r="14"/><path d="M118 170q8 10 20 8l4-12" stroke="#05070D" stroke-width="9" fill="none" stroke-linecap="round"/></g><g fill="none" stroke="#E2C47E" stroke-width="4" stroke-linecap="round"><path d="M190 168V240M190 170Q216 152 240 172M194 238L240 172"/></g><g stroke="#F3E6D0" stroke-width="1.3"><path d="M200 164V226M210 160V212M220 160V198M230 164V186"/></g></g></svg>
+      <div>
+        <p class="lead rv" style="margin-top:0">Людина в стані глибокого відчаю: біль копичився «давно», серце переповнене образами. Але герой не здається. Він сам просить музики, вірить у її силу й не соромиться сліз. Це сильна натура, яка чесно визнає свою слабкість.</p>
+        <div class="traits rv"><span>стражденний</span><span>самотній</span><span>щирий</span><span>вразливий</span><span>сильний духом</span><span>вірить у мистецтво</span></div>
+        <div class="quote rv"><p class="en">“I tell thee, minstrel, I must weep, / Or else this heavy heart will burst”</p><p class="ua">Дослівно: «Кажу тобі, співцю: я мушу заплакати, інакше це важке серце розірветься».</p></div>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:40px;font-size:30px">Ознаки романтизму</h3>
+    <ul class="feats">
+      <li class="rv"><b>Виняткові почуття</b><span>Герой на межі: його біль такий сильний, що може розірвати серце.</span></li>
+      <li class="rv"><b>Культ мистецтва</b><span>Музика вища за розум і здатна врятувати душу.</span></li>
+      <li class="rv"><b>Інтерес до давнини</b><span>Біблійний сюжет переносить читача в часи давнього Ізраїлю.</span></li>
+      <li class="rv"><b>Сповідальність</b><span>Монолог від першої особи, щирий і схвильований.</span></li>
+      <li class="rv"><b>Самотній герой</b><span>Зі своїм болем він сам на сам, поруч лише музикант.</span></li>
+      <li class="rv"><b>Музичність</b><span>Вірш написано як пісню для мелодії Ісаака Натана.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="dva-virshi">
+  <div class="wrap">
+    <h2 class="rv">Два вірші, один герой</h2>
+    <p class="lead rv">Між віршами вісім років, але в обох звучить голос самотньої душі, що шукає розради.</p>
+    <div class="vs rv">
+      <div class="vs-h"><span></span><b class="p1">«Хотів би жити знов у горах…»</b><b class="p2">«Мій дух як ніч…»</b></div>
+      <div class="vs-r"><span class="c">Рік і збірка</span><p data-p="«Хотів би жити…»">1807, «Години дозвілля»</p><p data-p="«Мій дух як ніч…»">1815, «Єврейські мелодії»</p></div>
+      <div class="vs-r"><span class="c">Біль героя</span><p data-p="«Хотів би жити…»">Розчарування в лицемірному світському суспільстві</p><p data-p="«Мій дух як ніч…»">Глибокий відчай, «ніч» у душі</p></div>
+      <div class="vs-r"><span class="c">Де шукає порятунку</span><p data-p="«Хотів би жити…»">У природі, спогадах про дитинство, втечі від людей</p><p data-p="«Мій дух як ніч…»">У музиці, пісні й сльозах</p></div>
+      <div class="vs-r"><span class="c">Головні образи</span><p data-p="«Хотів би жити…»">Гори, море, голуб, що летить до гнізда</p><p data-p="«Мій дух як ніч…»">Ніч, арфа, сльоза, серце</p></div>
+      <div class="vs-r"><span class="c">Настрій</span><p data-p="«Хотів би жити…»">Туга, мрія про волю</p><p data-p="«Мій дух як ніч…»">Відчай, благання, тривожна надія</p></div>
+      <div class="vs-c"><b>Спільне.</b> Самотній романтичний герой, щирість почуттів і пошук розради там, де немає фальші. Обидва вірші — елегії, написані чотиристопним ямбом.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band idea-band sea" id="nich-ideia">
+  <div class="wrap">
+    <h2 class="rv">Головна думка «Мій дух як ніч»</h2>
+    <p class="idea rv">Мистецтво має цілющу силу: щира пісня може повернути надію і врятувати людину від відчаю.</p>
+    <p class="idea-note rv">Байрона називали співцем «світової скорботи», але навіть у найтемнішу ніч він залишав місце для надії, яку пробуджує музика.</p>
+  </div>
+</section>
+
 <section class="band dark" id="fakty">
   <div class="wrap">
     <h2 class="rv">Чи знали ви?</h2>
@@ -537,7 +887,7 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p>Біографія Дж. Г. Байрона та аналіз вірша «Хотів би жити знов у горах…» (1807), переклад Д. Паламарчука</p>
+    <p>Біографія Дж. Г. Байрона, аналіз віршів «Хотів би жити знов у горах…» (1807, пер. Д. Паламарчука) і «Мій дух як ніч…» (1815, пер. В. Самійленка)</p>
     <p>Підготував учень 9-2 класу <b>Назар Грановський</b></p>
   </div>
 </footer>
