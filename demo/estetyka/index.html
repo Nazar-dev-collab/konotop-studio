@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E5E3DE">
+<title>Естетика слова: красива мова як «тихий люкс»</title>
+<meta name="description" content="Чому красива мова — це новий «тихий люкс»: тренд на освіченість і вміння говорити влучно, спокійно й аргументовано, без крику та лайки.">
+<script src="boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200..700&family=Unbounded:wght@700;900&display=swap">
+<style>
+/* VOICE   occasion: a school talk on speech as the new "quiet luxury"; calm, precise, a little witty
+   IDEA    the page gets quieter as you read: it opens as a wall of shouting and settles into calm type
+   PICTURE no illustrations; typography carries volume: loud = Unbounded, heavy, red; quiet = Commissioner, light
+   COLOUR  stone #E5E3DE ground, ink #1D1D1B, taupe #756E63 for secondary text, olive #46503D as the quiet accent,
+           noise red #E0241B only where something shouts or is wrong
+   TYPE    Commissioner (light weights) for everything calm, Unbounded only for noise
+   LAYOUT  pinned noisy hero that calms on scroll, then wide quiet bands: what quiet luxury is, a volume knob,
+           why now, a care label for speech, swaps, the ПОПС formula, phrases, a final quiet line */
+:root{color-scheme:light;--stone:#E5E3DE;--paper:#F2F1ED;--ink:#1D1D1B;--ink2:#2A2A27;--taupe:#756E63;--olive:#46503D;--noise:#E0241B;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font:380 18px/1.62 'Commissioner',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px)}
+h3{font-size:24px;font-weight:450;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(6vw,20px);padding-right:max(6vw,20px)}
+.band{padding:clamp(80px,11vw,168px) 0}
+.lead{margin-top:20px;max-width:34em;font-size:clamp(18px,1.6vw,21px);color:var(--taupe)}
+.loud{font-family:'Unbounded','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+
+/* hero: noise that calms down as you scroll */
+.hero{position:relative}
+html.js .hero{height:230vh}
+.pin{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center}
+html.js .pin{position:sticky;top:0}
+.noise{position:absolute;inset:0;z-index:2;pointer-events:none}
+.nw{position:absolute;font-family:'Unbounded','Arial Black',sans-serif;font-weight:900;font-size:calc(var(--s) * clamp(15px,1.9vw,28px));line-height:1;white-space:nowrap;color:var(--ink);will-change:transform,opacity}
+.nw.r{color:var(--noise)}
+.nw i{display:block;font-style:normal;transform:rotate(var(--r))}
+html.js .nw:not(.gone) i{animation:jit .16s steps(2) infinite}
+.nw:nth-child(3n) i{animation-duration:.22s!important}
+.nw:nth-child(4n+1) i{animation-delay:-.07s!important}
+@keyframes jit{0%{transform:rotate(var(--r)) translate(0,0)}50%{transform:rotate(var(--r)) translate(1.5px,-1px)}100%{transform:rotate(var(--r)) translate(-1px,1.5px)}}
+html:not(.js) .noise{opacity:.18}
+.calm{position:relative;z-index:1;text-align:center;padding:0 20px;max-width:980px}
+.calm h1{font-size:clamp(52px,11vw,152px);font-weight:250;letter-spacing:-.045em;line-height:.95}
+.calm .sub{margin-top:18px;font-size:clamp(21px,2.4vw,32px);font-weight:300;letter-spacing:-.01em}
+.calm .lead{margin:18px auto 0;max-width:30em}
+.hush{position:absolute;z-index:3;left:50%;bottom:max(28px,4vh);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:500 16px/1 'Commissioner',sans-serif;cursor:pointer;transition:transform .16s ease-out,opacity .3s ease}
+.hush:active{transform:translateX(-50%) scale(.97)}
+.hush svg{width:22px;height:22px}
+html:not(.js) .hush{display:none}
+
+/* volume meter on the side: the page gets quieter as you read */
+.vol{position:fixed;right:22px;top:50%;z-index:30;display:flex;flex-direction:column-reverse;gap:4px;transform:translateY(-50%);pointer-events:none}
+.vol i{display:block;width:14px;height:5px;border-radius:2px;background:var(--ink);opacity:.14;transition:opacity .3s ease,background .3s ease}
+.vol i.on{opacity:.8}
+.vol.hot i.on{background:var(--noise);opacity:1}
+@media (max-width:899px){.vol{display:none}}
+
+/* what quiet luxury is */
+.ql{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.ql .lead+.lead{margin-top:14px}
+.vs{border-top:1px solid #C9C5BC}
+.vh,.vr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;border-bottom:1px solid #C9C5BC}
+.vh span{padding:16px 0 12px;font-size:14px;font-weight:600;color:var(--taupe)}
+.vr span{padding:14px 0;font-size:16px;line-height:1.45}
+.vr .lo{color:var(--taupe);text-decoration:line-through;text-decoration-color:rgba(224,36,27,.6);text-decoration-thickness:1.5px}
+.vr .sp{color:var(--olive);font-weight:500}
+.pull{margin-top:clamp(48px,7vw,96px);font-size:clamp(28px,3.6vw,48px);font-weight:300;letter-spacing:-.02em;line-height:1.15;max-width:22em}
+.pull b{font-weight:550}
+
+/* the volume knob */
+.dark{background:var(--ink);color:#EDEBE6}
+.dark .lead{color:#A9A398}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.scen button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4A4842;background:transparent;color:#D9D5CD;font:450 15px/1 'Commissioner',sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .16s ease-out}
+.scen button:active{transform:scale(.97)}
+.scen button[aria-pressed="true"]{background:#EDEBE6;color:var(--ink);border-color:#EDEBE6}
+.say{min-height:clamp(220px,24vw,300px);display:flex;align-items:center;margin-top:26px;padding:28px 0;border-top:1px solid #34332F;border-bottom:1px solid #34332F}
+.phrase{max-width:24em;transition:opacity .22s var(--ease),transform .22s var(--ease),filter .22s ease}
+.phrase.swap{opacity:0;transform:translateY(8px);filter:blur(2px);transition-duration:.12s}
+.say[data-l="4"] .phrase{font-family:'Unbounded','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;color:var(--noise);font-size:clamp(26px,4vw,56px);line-height:1.08;letter-spacing:-.01em;max-width:18em}
+.say[data-l="4"] .phrase:not(.swap){animation:jit2 .14s steps(2) infinite}
+@keyframes jit2{50%{transform:translate(2px,-1px)}100%{transform:translate(-1px,1px)}}
+.say[data-l="3"] .phrase{font-family:'Unbounded','Arial Black',sans-serif;font-weight:700;text-transform:uppercase;color:#EDEBE6;font-size:clamp(24px,3.4vw,46px);line-height:1.12;max-width:18em}
+.say[data-l="2"] .phrase{font-style:oblique 9deg;font-weight:350;color:#B8B1A5;font-size:clamp(24px,2.9vw,40px);line-height:1.25}
+.say[data-l="1"] .phrase{font-weight:300;color:#F2F1ED;font-size:clamp(24px,2.7vw,38px);line-height:1.3;letter-spacing:-.01em}
+.knob{margin-top:30px}
+.knob input{width:100%;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--f:100%;--c:#E0241B}
+.knob input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--f),#3A3934 var(--f))}
+.knob input::-moz-range-track{height:4px;border-radius:2px;background:#3A3934}
+.knob input::-moz-range-progress{height:4px;border-radius:2px;background:var(--c)}
+.knob input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#F2F1ED;border:0;box-shadow:0 0 0 6px rgba(242,241,237,.12);transition:transform .16s ease-out}
+.knob input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#F2F1ED;border:0}
+.knob input:active::-webkit-slider-thumb{transform:scale(1.1)}
+.knob input:focus-visible{outline:2px solid #D6A24B;outline-offset:6px;border-radius:8px}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;font-size:14px;color:#8C867C}
+.ticks span:nth-child(2){text-align:center;transform:translateX(-17%)}
+.ticks span:nth-child(3){text-align:center;transform:translateX(17%)}
+.ticks span:last-child{text-align:right}
+.ticks span.on{color:#F2F1ED}
+.effect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin:34px 0 0}
+.effect dt{font-size:14px;color:#8C867C}
+.effect dd{margin:6px 0 0;font-size:20px;font-weight:350;color:#F2F1ED}
+.bar{display:inline-flex;gap:4px;margin-right:12px;vertical-align:middle}
+.bar i{width:22px;height:8px;border-radius:2px;background:#3A3934;transition:background .3s ease}
+.bar i.on{background:#8E9B80}
+
+/* why now */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(28px,6vw,96px);margin-top:clamp(40px,6vw,72px)}
+.why h3{font-size:clamp(26px,2.6vw,34px);font-weight:350}
+.why p{margin-top:10px;color:var(--taupe);max-width:28em}
+
+/* care label */
+.care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,96px);align-items:center}
+.label{position:relative;background:#FBFBF8;color:#2B2A27;border-radius:4px 4px 10px 10px;padding:42px 30px 30px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(29,29,27,.35)}
+.label::before{content:"";position:absolute;left:14px;right:14px;top:18px;border-top:1.5px dashed #BDB8AE}
+.label .tt{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--taupe)}
+.label ul{list-style:none;margin:12px 0 0;padding:0;font-size:17px;line-height:1.7}
+.label li b{display:inline-block;width:3.2em;font-weight:600}
+.rules{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #E3E0D9;font-size:15px;line-height:1.4}
+.rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.rules svg{width:36px;height:36px;display:block}
+.label .made{margin-top:18px;font-size:13px;color:var(--taupe)}
+
+/* swaps */
+.swaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(40px,6vw,72px)}
+.swaps h3{padding-bottom:12px;border-bottom:1px solid #C9C5BC}
+.swaps ul{list-style:none;margin:0;padding:0}
+.swaps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;padding:12px 0;border-bottom:1px solid #D6D2CA;font-size:17px;line-height:1.35}
+.swaps s{color:var(--taupe);text-decoration-color:var(--noise);text-decoration-thickness:1.5px}
+.swaps li span{color:var(--olive);font-weight:500}
+
+/* ПОПС formula */
+.pops{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.pops li{border-top:2px solid var(--ink);padding-top:16px}
+.pops .ltr{display:block;font-size:clamp(64px,7vw,104px);font-weight:200;line-height:.9;letter-spacing:-.04em}
+.pops b{display:block;margin-top:10px;font-weight:550;font-size:17px}
+.pops .start{display:block;margin-top:2px;font-size:15px;color:var(--taupe)}
+.pops p{margin-top:12px;font-size:17px;line-height:1.5}
+
+/* phrases */
+.phr{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,6vw,96px)}
+.phr li{padding:22px 0;border-bottom:1px solid #C9C5BC;font-size:clamp(22px,2.3vw,30px);font-weight:300;letter-spacing:-.01em;line-height:1.25}
+.phr li span{display:block;margin-top:6px;font-size:15px;font-weight:380;letter-spacing:0;color:var(--taupe)}
+
+/* the end */
+.end{padding:clamp(110px,16vw,240px) 0}
+.end p.big{font-size:clamp(32px,4.6vw,64px);font-weight:250;letter-spacing:-.03em;line-height:1.1;max-width:18em}
+.end .lead{margin-top:28px}
+footer{border-top:1px solid #C9C5BC;padding:24px 0 40px;font-size:15px;color:var(--taupe)}
+
+@media (max-width:900px){
+  .ql,.care{grid-template-columns:minmax(0,1fr)}
+  .swaps{grid-template-columns:minmax(0,1fr)}
+  .pops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .label{max-width:440px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .vh{display:none}
+  .vr{grid-template-columns:minmax(0,1fr);padding:12px 0}
+  .vr span{padding:3px 0}
+  .vr span::before{content:attr(data-k);display:block;font-size:13px;font-weight:600;color:var(--taupe);text-decoration:none}
+  .vr .lo::before{display:none}
+  .vr .lo{font-size:15px}
+  .why,.phr{grid-template-columns:minmax(0,1fr)}
+  .effect{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ticks{font-size:12px;line-height:1.3}
+  .ticks span:nth-child(2),.ticks span:nth-child(3){transform:none}
+  .pops{grid-template-columns:minmax(0,1fr)}
+  .label{padding:40px 20px 24px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="vol" id="vol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="hero" id="hero">
+  <div class="pin">
+    <div class="noise" aria-hidden="true">
+    <span class="nw" style="left:63.0%;top:44.8%;--s:0.8;--r:-14deg" data-t="0.48" data-dx="166" data-dy="-2"><i>КОРОЧЕ</i></span>
+    <span class="nw" style="left:64.2%;top:77.3%;--s:1;--r:-3deg" data-t="0.27" data-dx="134" data-dy="226"><i>ТА ТИ ЩО?!</i></span>
+    <span class="nw r" style="left:23.7%;top:76.9%;--s:1.6;--r:-9deg" data-t="0.17" data-dx="-152" data-dy="227"><i>ТИПУ</i></span>
+    <span class="nw r" style="left:60.3%;top:3.5%;--s:2.6;--r:-9deg" data-t="0.47" data-dx="78" data-dy="-210"><i>#@%!</i></span>
+    <span class="nw r" style="left:80.1%;top:63.7%;--s:2.6;--r:-14deg" data-t="0.51" data-dx="171" data-dy="91"><i>ЧУЄШ?!</i></span>
+    <span class="nw r" style="left:61.0%;top:26.0%;--s:1.5;--r:-9deg" data-t="0.11" data-dx="161" data-dy="-192"><i>ЗАДОВБАЛО!!!</i></span>
+    <span class="nw" style="left:6.4%;top:5.4%;--s:1;--r:5deg" data-t="0.23" data-dx="-113" data-dy="-116"><i>КАПЕЦЬ</i></span>
+    <span class="nw" style="left:21.1%;top:43.9%;--s:0.8;--r:-14deg" data-t="0.27" data-dx="-234" data-dy="-11"><i>ВАЩЕ</i></span>
+    <span class="nw" style="left:78.5%;top:6.6%;--s:2.1;--r:-6deg" data-t="0.21" data-dx="149" data-dy="-171"><i>НУ ЦЕ…</i></span>
+    <span class="nw r" style="left:46.9%;top:21.0%;--s:2.6;--r:3deg" data-t="0.01" data-dx="25" data-dy="-319"><i>ЩО-О-О?!</i></span>
+    <span class="nw" style="left:28.0%;top:7.2%;--s:1.6;--r:-9deg" data-t="0.08" data-dx="-68" data-dy="-152"><i>КРІНЖ</i></span>
+    <span class="nw r" style="left:39.1%;top:7.3%;--s:2.6;--r:3deg" data-t="0.04" data-dx="-34" data-dy="-219"><i>ТА ПОФІГ</i></span>
+    <span class="nw r" style="left:44.1%;top:39.1%;--s:1;--r:5deg" data-t="0.07" data-dx="-39" data-dy="-257"><i>#@%!</i></span>
+    <span class="nw" style="left:81.7%;top:26.8%;--s:1;--r:8deg" data-t="0.08" data-dx="170" data-dy="-84"><i>БЛІН</i></span>
+    <span class="nw r" style="left:7.5%;top:40.7%;--s:1;--r:-6deg" data-t="0.52" data-dx="-276" data-dy="-32"><i>ШО?</i></span>
+    <span class="nw" style="left:8.6%;top:63.2%;--s:0.8;--r:8deg" data-t="0.06" data-dx="-150" data-dy="75"><i>ТА ЗАМОВКНИ!</i></span>
+    <span class="nw" style="left:3.0%;top:80.2%;--s:1.5;--r:3deg" data-t="0.5" data-dx="-174" data-dy="146"><i>СЛУХАЙ СЮДИ!</i></span>
+    <span class="nw r" style="left:5.2%;top:27.5%;--s:0.8;--r:-6deg" data-t="0.31" data-dx="-180" data-dy="-79"><i>!!!</i></span>
+    <span class="nw r" style="left:26.8%;top:25.3%;--s:1.2;--r:-3deg" data-t="0.11" data-dx="-208" data-dy="-225"><i>АГА, ЗВІСНО</i></span>
+    <span class="nw" style="left:60.2%;top:60.1%;--s:0.8;--r:-14deg" data-t="0.2" data-dx="134" data-dy="133"><i>ТИ ВАЩЕ НОРМ?!</i></span>
+    <span class="nw" style="left:21.1%;top:59.5%;--s:1.3;--r:5deg" data-t="0.38" data-dx="-227" data-dy="138"><i>ЛОЛ</i></span>
+    <span class="nw r" style="left:40.1%;top:75.2%;--s:0.8;--r:12deg" data-t="0.39" data-dx="-49" data-dy="302"><i>#@%!</i></span>
+    </div>
+    <div class="calm" id="calm">
+      <h1>Естетика слова</h1>
+      <p class="sub">Чому красива мова — це новий «тихий люкс»</p>
+      <p class="lead">Тренд на освіченість і вміння говорити влучно, спокійно й аргументовано. Без крику та лайки.</p>
+    </div>
+    <button class="hush" type="button" id="hush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 12h5"/></svg>Зробити тихіше</button>
+  </div>
+</header>
+
+<main>
+<section class="band" id="shcho">
+  <div class="wrap ql">
+    <div>
+      <h2>Розкіш, яка не кричить</h2>
+      <p class="lead">«Тихий люкс» (quiet luxury) — це стиль, у якому дорогі речі не хизуються логотипами. Тренд став вірусним у 2023 році, коли соцмережі масово обговорювали стриманий одяг героїв серіалу «Спадкоємці»: спокійні кольори, жодних написів, бездоганна якість.</p>
+      <p class="lead">З мовою відбувається те саме. Гучність і лайка вже не вражають. Вражає людина, яка говорить спокійно, точно й по суті.</p>
+    </div>
+    <div class="vs">
+      <div class="vh"><span>Гучна розкіш</span><span>Тиха розкіш</span><span>У мові</span></div>
+      <div class="vr"><span class="lo" data-k="Гучна розкіш">Логотип на всю футболку</span><span data-k="Тиха розкіш">Жодного логотипа</span><span class="sp" data-k="У мові">Без крику, лайки й показухи</span></div>
+      <div class="vr"><span class="lo" data-k="Гучна розкіш">Щоб помітили всі</span><span data-k="Тиха розкіш">Помітно тим, хто розуміється</span><span class="sp" data-k="У мові">Чути тим, хто слухає</span></div>
+      <div class="vr"><span class="lo" data-k="Гучна розкіш">Ціна на ярлику</span><span data-k="Тиха розкіш">Цінність у деталях: тканина, крій, шви</span><span class="sp" data-k="У мові">Цінність у деталях: точне слово, пауза, інтонація</span></div>
+      <div class="vr"><span class="lo" data-k="Гучна розкіш">Тренд на один сезон</span><span data-k="Тиха розкіш">Речі на роки</span><span class="sp" data-k="У мові">Словник на все життя</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="pull">Тихий люкс в одязі можна купити. Тихий люкс у мові — <b>тільки виховати.</b></p>
+  </div>
+</section>
+
+<section class="band dark" id="guchnist">
+  <div class="wrap">
+    <h2>Регулятор гучності</h2>
+    <p class="lead">Одна ситуація, чотири способи відреагувати. Оберіть ситуацію і поступово зменшуйте гучність.</p>
+    <div class="scen" role="group" aria-label="Ситуація">
+      <button type="button" data-s="0" aria-pressed="true">Друг запізнився на 40 хвилин</button>
+      <button type="button" data-s="1" aria-pressed="false">Не згоден з оцінкою</button>
+      <button type="button" data-s="2" aria-pressed="false">Суперечка в коментарях</button>
+    </div>
+    <div class="say" id="say" data-l="4">
+      <p class="phrase" id="phrase" aria-live="polite">Ти #@%! знущаєшся?! Сорок хвилин!!! Задовбав!</p>
+    </div>
+    <div class="knob">
+      <input type="range" id="volume" min="1" max="4" step="1" value="4" aria-label="Гучність: від спокійної розмови до крику з лайкою" aria-valuetext="Крик і лайка">
+      <div class="ticks" aria-hidden="true"><span>Спокійно й аргументовано</span><span>Пасивна агресія</span><span>Крик</span><span class="on">Крик і лайка</span></div>
+    </div>
+    <dl class="effect">
+      <div><dt>Що чує співрозмовник</dt><dd id="hears">«Мене принижують, треба захищатися»</dd></div>
+      <div><dt>Шанс порозумітися</dt><dd><span class="bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="chance">Майже нуль</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="chomu">
+  <div class="wrap">
+    <h2>Чому це тренд саме зараз</h2>
+    <div class="why">
+      <div><h3>Втома від шуму</h3><p>Стрічки соцмереж кричать заголовками, хейтом і клікбейтом. На цьому тлі спокійний голос звучить дорожче.</p></div>
+      <div><h3>Мода на розум</h3><p>Читати книжки, слухати подкасти й лекції, розбиратися в темі стало стильно. Освіченість перетворилася на статус.</p></div>
+      <div><h3>Мова як вибір</h3><p>Для багатьох українців мова стала питанням гідності. Люди свідомо переходять на українську й вчаться говорити нею гарно.</p></div>
+      <div><h3>Навичка на майбутнє</h3><p>Уміння ясно пояснити думку й переконати без тиску знадобиться в навчанні, на роботі й у дружбі.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="yarlyk" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="wrap care">
+    <div>
+      <h2>Ярлик догляду за мовою</h2>
+      <p class="lead">Річ тихої розкоші не має логотипа, зате має ярлик із чесним складом і правилами догляду. Якби такий ярлик був у мовлення, він виглядав би так.</p>
+    </div>
+    <div class="label">
+      <p class="tt">СКЛАД</p>
+      <ul>
+        <li><b>50%</b>зміст</li>
+        <li><b>20%</b>ввічливість</li>
+        <li><b>15%</b>аргументи</li>
+        <li><b>10%</b>багатий словник</li>
+        <li><b>5%</b>пауза</li>
+      </ul>
+      <ul class="rules">
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#2B2A27" stroke-width="2" stroke-linejoin="round"><path d="M4 13l4 19h24l4-19"/><path d="M4 13q4-3.5 8 0t8 0 8 0 8 0"/><text x="20" y="27.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2B2A27" stroke="none" font-family="Commissioner,sans-serif">30</text></svg><span>Прати при низькому тоні: не підвищувати голос</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#2B2A27" stroke-width="2" stroke-linejoin="round"><path d="M20 6l15 27H5z"/><path d="M7 7l26 26M33 7L7 33"/></svg><span>Не відбілювати лайкою</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#2B2A27" stroke-width="2" stroke-linejoin="round"><path d="M5 30h30v-5q0-10-10-10H14q-6 0-9 15z"/><path d="M15 15q2-6 12-6"/><circle cx="21" cy="23" r="1.8" fill="#2B2A27" stroke="none"/></svg><span>Прасувати аргументами, без тиску</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#2B2A27" stroke-width="2" stroke-linejoin="round"><rect x="6" y="6" width="28" height="28"/><circle cx="20" cy="20" r="9"/><path d="M4 4l32 32M36 4L4 36"/></svg><span>Не викручувати слова й не перекручувати чужі</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#2B2A27" stroke-width="2"><circle cx="20" cy="20" r="14"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2A27" stroke="none" font-family="Commissioner,sans-serif">П</text></svg><span>Регулярно чистити від слів-паразитів</span></li>
+      </ul>
+      <p class="made">Зроблено в Україні. Виховується роками.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="zaminy" style="background:var(--paper)">
+  <div class="wrap">
+    <h2>Не так, а так</h2>
+    <p class="lead">Красива мова починається з дрібниць: замінити одне слово часто достатньо, щоб речення зазвучало інакше.</p>
+    <div class="swaps">
+      <div>
+        <h3>Слова-паразити</h3>
+        <ul>
+          <li><s>короче</s><span>отже, одним словом</span></li>
+          <li><s>типу</s><span>ніби, наприклад</span></li>
+          <li><s>ну це, як його</s><span>коротка пауза</span></li>
+          <li><s>ваще</s><span>взагалі, зовсім</span></li>
+          <li><s>капець</s><span>жах, неймовірно (за змістом)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Суржик і кальки</h3>
+        <ul>
+          <li><s>вибачаюсь</s><span>перепрошую, вибачте</span></li>
+          <li><s>приймати участь</s><span>брати участь</span></li>
+          <li><s>на протязі року</s><span>протягом року</span></li>
+          <li><s>получається</s><span>виходить</span></li>
+          <li><s>міроприємство</s><span>захід</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Грубість</h3>
+        <ul>
+          <li><s>заткнись</s><span>дай мені, будь ласка, договорити</span></li>
+          <li><s>ти що, тупий?</s><span>здається, ми не зрозуміли одне одного</span></li>
+          <li><s>відвали</s><span>мені зараз треба побути на самоті</span></li>
+          <li><s>мені пофіг</s><span>для мене це не головне</span></li>
+          <li><s>ну ти й…</s><span>мені неприємно, коли так роблять</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pops">
+  <div class="wrap">
+    <h2>Як сперечатися без крику: формула ПОПС</h2>
+    <p class="lead">Аргументована думка складається з чотирьох кроків. Ось приклад на тему цього проєкту.</p>
+    <ol class="pops">
+      <li><span class="ltr">П</span><b>Позиція</b><span class="start">«Я вважаю, що…»</span><p>Я вважаю, що красива мова — справжня розкіш.</p></li>
+      <li><span class="ltr">О</span><b>Обґрунтування</b><span class="start">«Тому що…»</span><p>Тому що її неможливо купити: її виховують роками читання, спілкування й роботи над собою.</p></li>
+      <li><span class="ltr">П</span><b>Приклад</b><span class="start">«Наприклад…»</span><p>Наприклад, людині, яка спокійно й чітко пояснює свою думку, довіряють більше, ніж тій, що кричить.</p></li>
+      <li><span class="ltr">С</span><b>Судження</b><span class="start">«Отже…»</span><p>Отже, вміння гарно говорити — це «тихий люкс», доступний кожному, хто готовий над собою працювати.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="frazy" style="padding-top:0">
+  <div class="wrap">
+    <h2>Фрази тихої сили</h2>
+    <ul class="phr">
+      <li>«Давай розберемося спокійно.»<span>Знижує напругу й переводить сварку в розмову.</span></li>
+      <li>«Можна, я поясню свою думку?»<span>Ввічливо повертає право голосу.</span></li>
+      <li>«Ти маєш рацію в тому, що…»<span>Показує, що ти слухаєш, а не лише чекаєш своєї черги.</span></li>
+      <li>«Мені неприємно, коли зі мною так говорять.»<span>Ставить межу без образ.</span></li>
+      <li>«Я помилився. Вибач.»<span>Найкоротша фраза сильної людини.</span></li>
+      <li>«Дякую, що сказав це прямо.»<span>Цінує чесність, навіть коли вона незручна.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <p class="big">Тихий люкс у мові — це коли тебе слухають не тому, що ти гучний, а тому, що тобі є що сказати.</p>
+    <p class="lead">Красиву мову не купиш. Її можна тільки виховати: читанням, увагою до слова й повагою до співрозмовника.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Естетика слова: чому красива мова — це новий «тихий люкс»</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
