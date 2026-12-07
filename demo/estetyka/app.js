@@ -86,31 +86,44 @@ if ('IntersectionObserver' in window) {
 /* hero: the scraps fly off as you scroll, the ransom title slams in */
 const hero = $('#hero'), calm = $('#calm'), hush = $('#hush'), eq = $('#eq');
 const words = $$('.nw').map(el => ({ el, t: +el.dataset.t, dx: +el.dataset.dx, dy: +el.dataset.dy, gone: false }));
-let ticking = false, calmOn = false;
+let ticking = false, calmOn = false, lastP = -1, maxScroll = 1;
+const measure = () => { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
 const frame = () => {
   ticking = false;
+  /* read everything first, then write: no forced layout while scrolling */
   const r = hero.getBoundingClientRect();
   const span = Math.max(1, r.height - innerHeight);
   const p = clamp(-r.top / span);
-  words.forEach(w => {
-    const k = clamp((p - w.t) / .24);
-    w.el.style.opacity = (1 - k).toFixed(3);
-    w.el.style.transform = k ? 'translate(' + (w.dx * k).toFixed(1) + 'px,' + (w.dy * k).toFixed(1) + 'px) rotate(' + (k * (w.dx > 0 ? 50 : -50)).toFixed(1) + 'deg)' : '';
-    const g = k >= 1;
-    if (g !== w.gone) { w.gone = g; w.el.classList.toggle('gone', g); }
-  });
-  const on = p > .42;
-  if (on !== calmOn) { calmOn = on; calm.classList.toggle('on', on); on ? typeStart() : typeStop(); }
-  hush.style.opacity = (1 - clamp(p / .25)).toFixed(3);
-  hush.style.pointerEvents = p > .2 ? 'none' : '';
-  const d = document.documentElement, max = d.scrollHeight - d.clientHeight;
-  const page = max > 0 ? d.scrollTop / max : 0;
+  const page = clamp(scrollY / maxScroll);
+  if (p !== lastP) {
+    lastP = p;
+    words.forEach(w => {
+      const k = clamp((p - w.t) / .24);
+      const g = k >= 1;
+      if (g && w.gone) return;
+      w.el.style.opacity = (1 - k).toFixed(3);
+      w.el.style.transform = k ? 'translate3d(' + (w.dx * k).toFixed(1) + 'px,' + (w.dy * k).toFixed(1) + 'px,0) rotate(' + (k * (w.dx > 0 ? 50 : -50)).toFixed(1) + 'deg)' : '';
+      if (g !== w.gone) { w.gone = g; w.el.classList.toggle('gone', g); }
+    });
+    const on = p > .42;
+    if (on !== calmOn) { calmOn = on; calm.classList.toggle('on', on); on ? typeStart() : typeStop(); }
+    hush.style.opacity = (1 - clamp(p / .25)).toFixed(3);
+    hush.style.pointerEvents = p > .2 ? 'none' : '';
+  }
   eq.style.setProperty('--a', (1 - clamp(p * .5 + page * .95)).toFixed(3));
 };
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
+addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
+if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); onScroll(); }).observe(document.body);
+measure();
 frame();
+
+/* pause looping animations in sections that are off screen */
+if ('IntersectionObserver' in window) {
+  const idle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)), { rootMargin: '150px 0px' });
+  $$('.hero, .mq, main > section').forEach(el => idle.observe(el));
+}
 hush.addEventListener('click', () => {
   const r = hero.getBoundingClientRect();
   scrollTo({ top: scrollY + r.top + r.height - innerHeight, behavior: reduce ? 'auto' : 'smooth' });
