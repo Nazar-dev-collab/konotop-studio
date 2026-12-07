@@ -10,15 +10,15 @@
 <script src="boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;700&family=Rubik+Dirt&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;700&family=PT+Serif:ital,wght@0,700;1,700&family=Rubik+Dirt&display=swap">
 <style>
 /* VOICE   occasion: a school talk on speech as the new "quiet luxury", told as a photocopied grunge zine
    IDEA    noise is a wall of cut-up ransom scraps; calm is a typed line on masking tape
    PICTURE xerox grain, torn paper, gaffer and masking tape, red pen corrections, a cracked phone screen that cracks more the louder you get
-   COLOUR  newsprint #D9D4C7, ink #121211, charcoal #1C1C1A, marker red #D21F1A, masking tape, highlighter yellow #F2C230
+   COLOUR  newsprint #D9D4C7, ink #121211, charcoal #1C1C1A, marker red #B3140E, masking tape, highlighter yellow #F2C230
    TYPE    Rubik Dirt for distressed headlines, Oswald for poster labels, IBM Plex Mono for typed text, Caveat for the red pen
    MOTION  stop-motion: film grain, scratches, slapped tape, slammed stamps, drawn marker, typewriter, torn-off tabs */
-:root{color-scheme:light;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);--paper:#D9D4C7;--paper2:#ECE8DD;--news:#C9C3B3;--ink:#121211;--char:#1C1C1A;--red:#D21F1A;--tape:rgba(231,214,158,.9);--yellow:#F2C230;--muted:#4D4A43}
+:root{color-scheme:light;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);--paper:#D9D4C7;--paper2:#ECE8DD;--news:#C9C3B3;--ink:#121211;--char:#1C1C1A;--red:#B3140E;--tape:rgba(231,214,158,.9);--yellow:#F2C230;--muted:#4D4A43}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.68 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -26,6 +26,12 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 h2{font:400 clamp(34px,5.4vw,78px)/.98 'Rubik Dirt','Oswald','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.01em}
 h3{font:700 22px/1.1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em}
 p{margin:0}
+::selection{background:var(--red);color:#fff}
+html{scrollbar-color:var(--ink) var(--paper)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--paper)}
+input{caret-color:var(--red);accent-color:var(--red)}
 button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px dashed var(--red);outline-offset:4px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
@@ -82,9 +88,9 @@ html.js .nw:not(.gone) i{animation:jit .2s steps(2) infinite}
 html.js .nw .scrap{animation:slap .5s var(--spring) both;animation-delay:var(--pd,0ms)}
 @keyframes slap{from{opacity:0;transform:scale(2) rotate(14deg)}to{opacity:1;transform:none}}
 .s-black{background:var(--ink);color:var(--paper2);font-family:'Rubik Dirt','Oswald',sans-serif;font-weight:400}
-.s-paper{box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.s-paper{box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .s-red{background:var(--red);color:#fff;font-family:'Rubik Dirt','Oswald',sans-serif;font-weight:400}
-.s-news{background:var(--news);font-family:Georgia,'Times New Roman',serif;font-style:italic;text-transform:none;letter-spacing:-.01em}
+.s-news{background:var(--news);font-family:'PT Serif',serif;font-style:italic;text-transform:none;letter-spacing:-.01em}
 .s-hand{background:transparent;color:var(--red);font:700 calc(var(--s,1) * clamp(22px,2.5vw,36px))/1 'Caveat',cursive;text-transform:none;clip-path:none!important}
 .s-tape{background:var(--tape);font:700 calc(var(--s,1) * clamp(20px,2.2vw,32px))/1 'Caveat',cursive;text-transform:none}
 html:not(.js) .noise{opacity:.2}
@@ -93,11 +99,11 @@ html:not(.js) .noise{opacity:.2}
 .calm h1 .w{display:inline-block;white-space:nowrap}
 .rl{display:inline-block;margin:0 .015em;padding:.02em .1em .04em;line-height:1;vertical-align:middle;transform:rotate(var(--rr))}
 .rA{background:var(--ink);color:var(--paper2);font-family:'Rubik Dirt','Oswald',sans-serif}
-.rB{background:var(--paper2);color:var(--ink);font-family:Georgia,serif;font-weight:700;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.rB{background:var(--paper2);color:var(--ink);font-family:'PT Serif',serif;font-weight:700;box-shadow:0 3px 5px rgba(0,0,0,.25)}
 .rC{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-weight:700}
 .rD{background:var(--news);color:var(--ink);font-family:'Rubik Dirt','Oswald',sans-serif}
 .rE{background:var(--yellow);color:var(--ink);font-family:'Oswald',sans-serif;font-weight:500}
-.rF{background:transparent;color:var(--ink);font-family:Georgia,serif;font-style:italic;font-weight:700}
+.rF{background:transparent;color:var(--ink);font-family:'PT Serif',serif;font-style:italic;font-weight:700}
 html.js .calm .rl{opacity:0}
 html.js .calm.on .rl{animation:slam .55s var(--spring) both;animation-delay:calc(var(--i) * 55ms)}
 @keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(calc(var(--rr) - 24deg))}100%{opacity:1;transform:rotate(var(--rr))}}
@@ -145,8 +151,8 @@ html:not(.js) .hush{display:none}
 .flip .front::after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.3;filter:invert(1);pointer-events:none}
 .flip:nth-child(2) .front{background:var(--red)}
 .flip:nth-child(3) .front{background:#3A3833}
-.flip .back{background:var(--paper2);color:var(--ink);transform:rotateY(180deg);box-shadow:3px 4px 0 rgba(0,0,0,.18)}
-.flip small{font:700 12px/1.2 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.flip .back{background:var(--paper2);color:var(--ink);transform:rotateY(180deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.12)}
+.flip small{font:700 12px/1.2 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.92}
 .flip .front b{position:relative;align-self:flex-start;font:400 clamp(19px,1.9vw,26px)/1.12 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase}
 .flip .front b::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--yellow);transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .6s var(--out) .7s}
 .flip.in .front b::after{transform:rotate(-3deg) scaleX(1)}
@@ -197,7 +203,7 @@ html.js .pull.in .wd{opacity:1;transform:none}
 .tally{display:inline-flex;gap:5px;margin-right:10px;vertical-align:middle}
 .tally i{width:6px;height:22px;background:#3E3C37;transform:rotate(8deg)}
 .tally i.on{background:var(--yellow)}
-.phone{position:relative;width:100%;max-width:380px;margin:0 auto;border-radius:40px;padding:12px;background:#0B0B0A;box-shadow:10px 12px 0 rgba(0,0,0,.35);transform:rotate(2deg)}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;border-radius:40px;padding:12px;background:#0B0B0A;box-shadow:0 34px 50px -24px rgba(0,0,0,.85);transform:rotate(2deg)}
 .ph-in{position:relative;border-radius:30px;background:var(--paper2);color:var(--ink);overflow:hidden;height:490px;display:flex;flex-direction:column}
 .ph-in::after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.14;pointer-events:none}
 .ph-top{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:2px dashed #BDB7AA}
@@ -207,7 +213,7 @@ html.js .pull.in .wd{opacity:1;transform:none}
 .msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px;overflow:hidden;contain:layout paint}
 .sys{align-self:center;padding:4px 10px;background:var(--tape);font:700 18px/1.1 'Caveat',cursive;transform:rotate(-1deg);text-align:center}
 .bub{max-width:86%;padding:10px 14px;font-size:14px;line-height:1.45;animation:bub .42s var(--spring) both}
-.bub.them{align-self:flex-start;background:#fff;box-shadow:2px 3px 0 rgba(0,0,0,.15);transform-origin:bottom left}
+.bub.them{align-self:flex-start;background:#fff;box-shadow:0 3px 8px -2px rgba(0,0,0,.22);transform-origin:bottom left}
 .bub.me{align-self:flex-end;background:var(--ink);color:var(--paper2);transform-origin:bottom right}
 .bub.me.l4{background:var(--red);color:#fff;font:400 15px/1.2 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase;animation:bub .42s var(--spring) both,shake .3s ease-in-out .42s 3}
 .bub.me.l3{background:#7A2F14;font-weight:600;text-transform:uppercase}
@@ -230,7 +236,7 @@ html.js .pull.in .wd{opacity:1;transform:none}
 
 /* why now: flyers */
 .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-top:clamp(40px,5vw,70px)}
-.why .card{position:relative;padding:30px 20px 24px;background:var(--paper2);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.why .card{position:relative;padding:30px 20px 24px;background:var(--paper2);box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.12)}
 .why .card .tape{left:50%;top:-14px;margin-left:-55px}
 .why .card:nth-child(1){--rest:-2deg}
 .why .card:nth-child(2){background:var(--ink);color:var(--paper2);--rest:1.5deg}
@@ -242,7 +248,7 @@ html.js .pull.in .wd{opacity:1;transform:none}
 
 /* care label */
 .care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(32px,6vw,96px);align-items:center}
-.label{position:relative;background:var(--paper2);padding:46px 26px 26px;box-shadow:5px 7px 0 rgba(0,0,0,.2);transform-origin:50% 0}
+.label{position:relative;background:var(--paper2);padding:46px 26px 26px;box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.12);transform-origin:50% 0}
 .label::before{content:"";position:absolute;left:14px;right:14px;top:18px;border-top:2px dashed #A8A194}
 .label::after{content:"";position:absolute;right:-30px;bottom:40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,transparent 78%,rgba(120,78,30,.28) 82%,rgba(120,78,30,.12) 88%,transparent 92%);pointer-events:none}
 html.js .label{transform:rotate(-14deg) translateY(-40px);opacity:0;transition:transform 1.3s var(--spring),opacity .5s ease}
@@ -270,7 +276,7 @@ html.js .label:not(.in) .comp .bar::before{transform:scaleX(0)}
 @keyframes stampit{0%{transform:rotate(-3deg) scale(1.15)}100%{transform:rotate(-3deg) scale(1)}}
 .btn.ink{border-color:var(--ink);color:var(--ink);transform:rotate(2deg)}
 .swaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
-.page{position:relative;padding:22px 20px 22px 46px;background-color:#F4F1E8;background-image:linear-gradient(90deg,transparent 30px,rgba(210,31,26,.45) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,#C9D3DE 31px 32px);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.page{position:relative;padding:22px 20px 22px 46px;background-color:#F4F1E8;background-image:linear-gradient(90deg,transparent 30px,rgba(210,31,26,.45) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,#C9D3DE 31px 32px);box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.12)}
 .page .tape{left:50%;top:-14px;margin-left:-55px}
 .swaps .page:nth-child(1){--rest:-1.5deg}
 .swaps .page:nth-child(2){--rest:1deg}
@@ -289,7 +295,7 @@ html:not(.js) .game{display:none}
 
 /* ПОПС: notebook pages */
 .pops{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
-.pops li{position:relative;padding:26px 18px 22px 40px;background-color:#F4F1E8;background-image:radial-gradient(circle at 16px 30px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 90px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 150px,var(--paper) 6px,transparent 7px),repeating-linear-gradient(transparent 0 27px,#C9D3DE 27px 28px);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.pops li{position:relative;padding:26px 18px 22px 40px;background-color:#F4F1E8;background-image:radial-gradient(circle at 16px 30px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 90px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 150px,var(--paper) 6px,transparent 7px),repeating-linear-gradient(transparent 0 27px,#C9D3DE 27px 28px);box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.12)}
 .pops li:nth-child(odd){--rest:-1.5deg}
 .pops li:nth-child(even){--rest:1.5deg}
 .pops .tape{right:-20px;top:-10px;width:90px;--tr:30deg}
@@ -305,7 +311,7 @@ html:not(.js) .game{display:none}
 .rail-nav .btn{width:56px;padding:0;border-color:var(--paper2);color:var(--paper2)}
 .rail{display:flex;gap:26px;margin-top:40px;padding:22px calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2)) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2));scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
-.fly{position:relative;flex:none;width:min(76vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper2);color:var(--ink);box-shadow:4px 6px 0 rgba(0,0,0,.4)}
+.fly{position:relative;flex:none;width:min(76vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper2);color:var(--ink);box-shadow:0 22px 34px -16px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.3)}
 .fly:nth-child(odd){transform:rotate(-1.5deg)}
 .fly:nth-child(even){transform:rotate(1.2deg)}
 .fly:nth-child(3n+2){background:var(--yellow)}
@@ -338,6 +344,80 @@ html.js .end .big.in .wd{opacity:1;transform:none;transition:opacity .4s ease ca
 .end .hand{display:block;margin-top:12px;font-size:32px}
 footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color:var(--muted)}
 
+
+/* photocopier intro */
+.xerox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#121211;color:var(--paper2);pointer-events:none;will-change:transform;animation:scan 1.25s cubic-bezier(.7,0,.3,1) .45s forwards}
+.xerox i{position:absolute;left:0;right:0;top:-110px;height:110px;background:linear-gradient(to bottom,rgba(255,250,225,0),rgba(255,250,225,.45) 60%,#FFFDF2)}
+.xerox b{font:700 30px/1 'Caveat',cursive;animation:xfade .3s ease .35s forwards}
+@keyframes scan{to{transform:translateY(calc(100% + 120px))}}
+@keyframes xfade{to{opacity:0}}
+html:not(.js) .xerox,html.seen .xerox{display:none}
+html.js:not(.ready) .nw .scrap{animation-play-state:paused}
+
+/* scroll progress on a strip of tape */
+.ptape{position:fixed;left:0;top:0;z-index:70;width:100%;height:7px;background:var(--tape);transform-origin:left;transform:scaleX(0);pointer-events:none;will-change:transform;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* marker cursor (mouse only) */
+.cring{position:fixed;left:0;top:0;z-index:85;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.cring.on{opacity:1}
+.cring i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:2px solid var(--red);border-radius:50%;transition:transform .35s var(--spring),background-color .2s ease}
+.cring.hot i{transform:scale(1.8);background-color:rgba(210,31,26,.12)}
+.cring.down i{transform:scale(.75)}
+.cring.hot.down i{transform:scale(1.5)}
+.cring b{position:absolute;left:26px;top:14px;font:700 24px/1 'Caveat',cursive;color:var(--red);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .35s var(--out)}
+.cring.hot b{opacity:1;transform:none}
+.cring.dk b{color:var(--yellow)}
+.cring.dk i{border-color:var(--yellow)}
+
+/* sound switch */
+.snd{position:fixed;top:18px;right:16px;z-index:75;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:0;background:var(--paper2);color:var(--ink);font:700 13px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transform:rotate(2deg);box-shadow:0 8px 16px -10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.15);transition:background-color .2s ease,color .2s ease,transform .2s var(--out)}
+.snd:active{transform:rotate(2deg) scale(.95)}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed="true"]{background:var(--red);color:#fff}
+.snd .w,.snd[aria-pressed="true"] .x{display:none}
+.snd[aria-pressed="true"] .w{display:inline}
+html:not(.js) .snd{display:none}
+
+/* halftone xerox prints */
+.print{position:relative;margin:0;padding:12px 12px 8px;background:var(--paper2);box-shadow:0 18px 30px -18px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.12)}
+.print svg{display:block;width:100%;height:auto;background:#E7E2D6}
+.print::after{content:"";position:absolute;left:12px;right:12px;top:12px;bottom:44px;background:url(grain.svg);opacity:.3;pointer-events:none}
+.print figcaption{margin-top:6px;font:700 23px/1.1 'Caveat',cursive;color:var(--red);text-align:center}
+.print .tape{left:50%;top:-14px;margin-left:-55px}
+.mega{position:absolute;z-index:-1;left:50%;top:50%;width:min(96vw,1000px);opacity:.14;pointer-events:none;transform:translate(-50%,-50%) rotate(-8deg);will-change:transform,opacity}
+.mega svg{display:block;width:100%;height:auto}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:clamp(24px,5vw,80px);align-items:end}
+.care .print{max-width:290px;margin-top:36px}
+
+/* the quiz */
+.quiz{position:relative;max-width:780px;margin-top:40px}
+.qbar{height:10px;margin-bottom:26px;background:rgba(18,18,17,.12)}
+.qbar i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--out)}
+.qcard{position:relative;padding:30px clamp(20px,4vw,44px) 32px;background-color:#F4F1E8;background-image:repeating-linear-gradient(transparent 0 31px,#C9D3DE 31px 32px);box-shadow:0 18px 30px -18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.12);transition:transform .45s var(--out),opacity .3s ease}
+.qcard.out{transform:translateX(-50px) rotate(-4deg);opacity:0}
+.qcard.pre{transform:translateX(50px) rotate(3deg);opacity:0;transition:none}
+.qn{font-size:28px}
+.qq{margin-top:8px;font:700 clamp(22px,2.6vw,32px)/1.2 'Oswald',sans-serif;text-transform:none;letter-spacing:0;outline:none}
+.qa{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.qa button{min-height:54px;padding:12px 16px;border:2px solid var(--ink);background:var(--paper2);text-align:left;font:500 15px/1.45 'IBM Plex Mono',monospace;cursor:pointer;transition:transform .25s var(--out),background-color .2s ease}
+.qa button.pick{background:var(--yellow)}
+.qa button:disabled{cursor:default}
+@media (hover:hover){.qa button:not(:disabled):hover{transform:translateX(6px) rotate(-.4deg)}}
+.qres{padding:44px clamp(20px,4vw,44px) 40px;background:var(--paper2);text-align:center;box-shadow:0 18px 30px -18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.12)}
+.qres .stamp{font-size:clamp(28px,5vw,54px);padding:14px 24px 10px;border-width:5px}
+.qres.show .stamp{animation:stampin .55s var(--spring) both}
+@keyframes stampin{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}100%{opacity:.9;transform:rotate(-8deg) scale(1)}}
+.qres .score2{margin-top:22px;font:700 30px/1 'Caveat',cursive;color:var(--red)}
+.qres p.txt{margin:14px auto 0;max-width:32em;font-size:16px}
+.qres .btn{margin-top:24px}
+.qnote{display:none;margin-top:24px}
+html:not(.js) .qnote{display:block}
+html:not(.js) .quiz{display:none}
+
+/* colophon */
+.colo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.colo .hand{font-size:24px}
+
 /* sections off screen keep still */
 .idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}
 
@@ -353,6 +433,8 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
   .phone{order:2}
   .knob{order:3;margin-top:8px}
   .effect{order:4;margin-top:0}
+  .chead{grid-template-columns:minmax(0,1fr)}
+  .chead .print{max-width:250px;justify-self:end;margin-top:-6px}
 }
 @media (max-width:640px){
   body{font-size:15px}
@@ -367,21 +449,33 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
   html.js .hero{height:200vh}
   .grain{animation:none;opacity:.1}
   .scratch{display:none}
+  .snd{top:auto;bottom:14px;right:12px;width:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%;transform:none}
+  .snd span{display:none}
+  .snd svg{width:20px;height:20px}
+  .mega{width:150vw}
+  .care .print{max-width:240px}
 }
+@media (pointer:coarse){.cring{display:none}}
 @media (prefers-reduced-motion:reduce){
+  .xerox,.cring{display:none}
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter><pattern id="h1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1" fill="#121211"/></pattern><pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.75" fill="#121211"/></pattern><pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="2.35" fill="#121211"/></pattern><pattern id="h4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="2.95" fill="#121211"/></pattern></svg>
 <div class="grain" aria-hidden="true"></div>
 <div class="scratch" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="xerox" id="xerox" aria-hidden="true"><i></i><b>копіюємо зін…</b></div>
+<div class="ptape" id="ptape" aria-hidden="true"></div>
+<div class="cring" id="cring" aria-hidden="true"><i></i><b>тисни</b></div>
+<button class="snd" type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Звук</span></button>
 <div class="eq" id="eq" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 
 <header class="hero" id="hero">
   <div class="pin">
     <span class="smudge" aria-hidden="true"></span>
+    <div class="mega" id="mega" aria-hidden="true"><svg viewBox="0 0 470 300"><g stroke="#121211" stroke-width="4" stroke-linejoin="round"><path d="M118 120L300 38Q326 150 300 262L118 180Z" fill="url(#h2)"/><path d="M118 122L298 44Q308 68 311 98L118 142Z" fill="url(#h1)" stroke="none"/><path d="M118 164L312 196Q310 232 300 262L118 180Z" fill="url(#h4)" stroke="none"/><ellipse cx="300" cy="150" rx="26" ry="112" fill="#E7E2D6"/><ellipse cx="303" cy="150" rx="16" ry="96" fill="url(#h4)"/><rect x="62" y="124" width="58" height="52" fill="url(#h3)"/><rect x="34" y="134" width="30" height="32" fill="url(#h4)"/><path d="M86 176l8 64h26l-6-64" fill="url(#h2)"/></g><g fill="none" stroke="#121211" stroke-width="7" stroke-linecap="round"><path d="M350 96q22 54 0 108"/><path d="M378 70q34 80 0 160"/><path d="M406 44q46 106 0 212"/></g></svg></div>
     <div class="noise" aria-hidden="true">
       <span class="nw" style="left:61.4%;top:44.8%;--s:0.8;--r:-14deg;--pd:0ms" data-t="0.44" data-dx="186" data-dy="-2"><i><b class="scrap s-black k1">КОРОЧЕ</b></i></span>
       <span class="nw" style="left:61.2%;top:80.4%;--s:1;--r:12deg;--pd:60ms" data-t="0.1" data-dx="114" data-dy="250"><i><b class="scrap s-paper k2">ТА ТИ ЩО?!</b></i></span>
@@ -424,13 +518,13 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
       <h2 class="rv">Розкіш, яка не кричить</h2>
       <p class="lead rv">«Тихий люкс» (quiet luxury) — стиль, у якому дорогі речі не хизуються логотипами. Тренд став вірусним у 2023 році, коли соцмережі масово обговорювали стриманий одяг героїв серіалу «Спадкоємці»: спокійні кольори, жодних написів, бездоганна якість.</p>
       <p class="lead rv">З мовою те саме. Крик і лайка вже не вражають. Вражає людина, яка говорить спокійно, точно й по суті.</p>
-      <p class="hand rv" style="margin-top:22px;--rot:-6deg;--rest:-3deg">тисни на флаєри, щоб перевернути ↘</p>
+      <p class="hand rv" style="margin-top:22px;--rot:-6deg;--rest:-3deg">тисни на флаєри, щоб перевернути <svg viewBox="0 0 60 40" width="46" height="31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-10px"><path d="M4 8c16 2 32 10 46 26"/><path d="M38 33l13 2-2-13"/></svg></p>
     </div>
     <div class="flips">
-      <button class="flip rv drop" type="button" aria-pressed="false" style="--rot:-9deg;--rest:-2deg"><span class="tape tapecut" style="--tr:-6deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Логотип на всю футболку</b></span><span class="f back"><span class="hand">у мові:</span><b>Без крику, лайки й показухи</b><em>Тиха розкіш: жодного логотипа</em><span class="stamp">тихо</span></span></span></button>
-      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.1s;--rot:8deg;--rest:1.5deg"><span class="tape tapecut" style="--tr:4deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Щоб помітили всі</b></span><span class="f back"><span class="hand">у мові:</span><b>Чути тим, хто слухає</b><em>Тиха розкіш: помітно тим, хто розуміється</em><span class="stamp">тихо</span></span></span></button>
-      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.2s;--rot:-6deg;--rest:1deg"><span class="tape tapecut" style="--tr:-3deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Ціна на ярлику</b></span><span class="f back"><span class="hand">у мові:</span><b>Точне слово, пауза, інтонація</b><em>Тиха розкіш: цінність у деталях</em><span class="stamp">тихо</span></span></span></button>
-      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.3s;--rot:10deg;--rest:-1.5deg"><span class="tape tapecut" style="--tr:5deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Тренд на один сезон</b></span><span class="f back"><span class="hand">у мові:</span><b>Словник на все життя</b><em>Тиха розкіш: речі на роки</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" data-cur="переверни" aria-pressed="false" style="--rot:-9deg;--rest:-2deg"><span class="tape tapecut" style="--tr:-6deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Логотип на всю футболку</b></span><span class="f back"><span class="hand">у мові:</span><b>Без крику, лайки й показухи</b><em>Тиха розкіш: жодного логотипа</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" data-cur="переверни" aria-pressed="false" style="--d:.1s;--rot:8deg;--rest:1.5deg"><span class="tape tapecut" style="--tr:4deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Щоб помітили всі</b></span><span class="f back"><span class="hand">у мові:</span><b>Чути тим, хто слухає</b><em>Тиха розкіш: помітно тим, хто розуміється</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" data-cur="переверни" aria-pressed="false" style="--d:.2s;--rot:-6deg;--rest:1deg"><span class="tape tapecut" style="--tr:-3deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Ціна на ярлику</b></span><span class="f back"><span class="hand">у мові:</span><b>Точне слово, пауза, інтонація</b><em>Тиха розкіш: цінність у деталях</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" data-cur="переверни" aria-pressed="false" style="--d:.3s;--rot:10deg;--rest:-1.5deg"><span class="tape tapecut" style="--tr:5deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Тренд на один сезон</b></span><span class="f back"><span class="hand">у мові:</span><b>Словник на все життя</b><em>Тиха розкіш: речі на роки</em><span class="stamp">тихо</span></span></span></button>
     </div>
   </div>
   <div class="wrap">
@@ -476,7 +570,10 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
 
 <section class="band torn2" id="chomu" style="margin-top:-22px">
   <div class="wrap">
-    <h2 class="rv">Чому це тренд саме зараз</h2>
+    <div class="chead">
+      <h2 class="rv">Чому це тренд саме зараз</h2>
+      <figure class="print rv drop" style="--rot:10deg;--rest:3deg;--d:.15s"><span class="tape tapecut" style="--tr:-4deg"></span><svg viewBox="0 0 360 300" role="img" aria-label="Стопка книжок"><g filter="url(#rough)" stroke="#121211" stroke-width="3.5" stroke-linejoin="round"><g transform="rotate(-2 180 240)"><rect x="34" y="214" width="292" height="50" fill="url(#h2)"/><rect x="34" y="214" width="26" height="50" fill="url(#h4)"/><rect x="300" y="214" width="26" height="50" fill="url(#h4)"/><rect x="120" y="230" width="120" height="16" fill="#E7E2D6"/></g><g transform="rotate(3 180 190)"><rect x="56" y="168" width="256" height="44" fill="url(#h1)"/><rect x="56" y="168" width="256" height="9" fill="url(#h3)"/><rect x="56" y="203" width="256" height="9" fill="url(#h3)"/><rect x="140" y="182" width="90" height="14" fill="#E7E2D6"/></g><g transform="rotate(-4 170 145)"><rect x="40" y="126" width="270" height="42" fill="url(#h3)"/><rect x="58" y="138" width="150" height="16" fill="#E7E2D6"/><rect x="270" y="126" width="14" height="42" fill="#E7E2D6"/></g><g transform="rotate(5 190 104)"><rect x="80" y="86" width="226" height="38" fill="url(#h2)"/><rect x="96" y="86" width="20" height="38" fill="url(#h4)"/><rect x="150" y="98" width="110" height="14" fill="#E7E2D6"/></g></g><path transform="rotate(5 190 104)" d="M238 120l2 70 9-11 10 12 1-72" fill="#B3140E"/></svg><figcaption>книжки — новий статус</figcaption></figure>
+    </div>
     <div class="why">
       <div class="card rv drop" style="--rot:-10deg"><span class="tape tapecut" style="--tr:-5deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M6 27h5l4-11 6 23 6-27 6 21 4-7h10"/></g></svg><h3>Втома від шуму</h3><p>Стрічки соцмереж кричать заголовками, хейтом і клікбейтом. На цьому тлі спокійний голос звучить дорожче.</p></div>
       <div class="card rv drop" style="--d:.12s;--rot:9deg"><span class="tape tapecut" style="--tr:3deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M27 14q-8-5-19-4v29q11-1 19 4 8-5 19-4V10q-11-1-19 4z"/><path d="M27 14v29"/></g></svg><h3>Мода на розум</h3><p>Читати книжки, слухати подкасти й лекції, розбиратися в темі стало стильно. Освіченість — новий статус.</p></div>
@@ -491,6 +588,7 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
     <div>
       <h2 class="rv">Ярлик догляду за мовою</h2>
       <p class="lead rv">Річ тихої розкоші не має логотипа, зате має ярлик із чесним складом і правилами догляду. Якби такий ярлик був у мовлення, він виглядав би так.</p>
+      <figure class="print rv drop" style="--rot:-10deg;--rest:-3deg;--d:.2s"><span class="tape tapecut" style="--tr:5deg"></span><svg viewBox="0 0 320 340" role="img" aria-label="Футболка на вішаку без жодного логотипа"><g fill="none" stroke="#121211" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="M160 66V54c14-4 18-14 14-22-4-9-16-10-22-4"/><path d="M160 66L58 110h204Z"/></g><g filter="url(#rough)" stroke="#121211" stroke-width="3.5" stroke-linejoin="round"><path d="M114 98L62 118 32 178l44 16 14-30v158h140V164l14 30 44-16-30-60-52-20q-46 34-92 0z" fill="url(#h1)"/><path d="M90 164v158h30V182z" fill="url(#h2)" stroke="none"/><path d="M230 164v158h-24V186z" fill="url(#h3)" stroke="none"/><path d="M62 118L32 178l14 5 26-52z" fill="url(#h2)" stroke="none"/><path d="M114 98q46 34 92 0" fill="none"/><rect x="149" y="113" width="22" height="13" fill="#E7E2D6" stroke-width="2"/></g><path d="M232 62c-20 6-40 22-52 48" fill="none" stroke="#B3140E" stroke-width="3" stroke-linecap="round"/><path d="M176 98l3 13 11-7" fill="none" stroke="#B3140E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="312" y="50" text-anchor="end" font-family="Caveat,cursive" font-size="25" font-weight="700" fill="#B3140E">без логотипа</text></svg><figcaption>тихий люкс: якість без напису</figcaption></figure>
     </div>
     <div class="label" id="label">
       <p class="tt">СКЛАД</p>
@@ -524,31 +622,31 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
       <div class="page rv drop" style="--rot:-6deg"><span class="tape tapecut" style="--tr:-4deg"></span>
         <h3>Слова-паразити</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">короче</span><span class="good">отже, одним словом</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">типу</span><span class="good">ніби, наприклад</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ну це, як його</span><span class="good">коротка пауза</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ваще</span><span class="good">взагалі, зовсім</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">капець</span><span class="good">жах, неймовірно (за змістом)</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">короче</span><span class="good">отже, одним словом</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">типу</span><span class="good">ніби, наприклад</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">ну це, як його</span><span class="good">коротка пауза</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">ваще</span><span class="good">взагалі, зовсім</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">капець</span><span class="good">жах, неймовірно (за змістом)</span></button></li>
         </ul>
       </div>
       <div class="page rv drop" style="--d:.12s;--rot:7deg"><span class="tape tapecut" style="--tr:3deg"></span>
         <h3>Суржик і кальки</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">вибачаюсь</span><span class="good">перепрошую, вибачте</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">приймати участь</span><span class="good">брати участь</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">на протязі року</span><span class="good">протягом року</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">получається</span><span class="good">виходить</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">міроприємство</span><span class="good">захід</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">вибачаюсь</span><span class="good">перепрошую, вибачте</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">приймати участь</span><span class="good">брати участь</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">на протязі року</span><span class="good">протягом року</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">получається</span><span class="good">виходить</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">міроприємство</span><span class="good">захід</span></button></li>
         </ul>
       </div>
       <div class="page rv drop" style="--d:.24s;--rot:-5deg"><span class="tape tapecut" style="--tr:-6deg"></span>
         <h3>Грубість</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">заткнись</span><span class="good">дай мені, будь ласка, договорити</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ти що, тупий?</span><span class="good">здається, ми не зрозуміли одне одного</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">відвали</span><span class="good">мені зараз треба побути на самоті</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">мені пофіг</span><span class="good">для мене це не головне</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ну ти й…</span><span class="good">мені неприємно, коли так роблять</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">заткнись</span><span class="good">дай мені, будь ласка, договорити</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">ти що, тупий?</span><span class="good">здається, ми не зрозуміли одне одного</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">відвали</span><span class="good">мені зараз треба побути на самоті</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">мені пофіг</span><span class="good">для мене це не головне</span></button></li>
+          <li><button class="fx" type="button" data-cur="виправ"><span class="bad">ну ти й…</span><span class="good">мені неприємно, коли так роблять</span></button></li>
         </ul>
       </div>
     </div>
@@ -574,9 +672,9 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
       <h2 class="rv">Фрази тихої сили</h2>
       <p class="lead rv">Оголошення на стіні: гортай і відривай корінці. Ці фрази звучать спокійно, але працюють сильніше за крик.</p>
     </div>
-    <div class="rail-nav"><button class="btn" type="button" id="prev" aria-label="Попереднє оголошення">←</button><button class="btn" type="button" id="next" aria-label="Наступне оголошення">→</button></div>
+    <div class="rail-nav"><button class="btn" type="button" id="prev" aria-label="Попереднє оголошення"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn" type="button" id="next" aria-label="Наступне оголошення"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="rail" id="rail">
+  <div class="rail" id="rail" data-cur="гортай">
     <div class="fly"><span class="tape tapecut" style="--tr:-5deg"></span><div class="body"><q>Давай розберемося спокійно.</q><span>Знижує напругу й перетворює сварку на розмову.</span></div><div class="tabs"></div></div>
     <div class="fly"><span class="tape tapecut" style="--tr:4deg"></span><div class="body"><q>Можна, я поясню свою думку?</q><span>Ввічливо повертає тобі право голосу.</span></div><div class="tabs"></div></div>
     <div class="fly"><span class="tape tapecut" style="--tr:-3deg"></span><div class="body"><q>Ти маєш рацію в тому, що…</q><span>Показує, що ти слухаєш, а не лише чекаєш своєї черги.</span></div><div class="tabs"></div></div>
@@ -586,7 +684,29 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
   </div>
 </section>
 
-<section class="end torn2" id="kinets" style="margin-top:-22px;background:var(--paper);position:relative">
+<section class="band torn2" id="test" style="margin-top:-22px">
+  <div class="wrap">
+    <h2 class="rv">Тест: наскільки тихий твій люкс?</h2>
+    <p class="lead rv">П’ять життєвих ситуацій. Обирай чесно: в кінці отримаєш свій штамп.</p>
+    <div class="quiz rv" id="quiz">
+      <div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+      <div class="qcard" id="qcard">
+        <p class="qn hand" id="qn">1 / 5</p>
+        <h3 class="qq" id="qq" tabindex="-1">…</h3>
+        <div class="qa" id="qa"></div>
+      </div>
+      <div class="qres" id="qres" hidden>
+        <span class="stamp" id="qstamp">тихий люкс</span>
+        <p class="score2" id="qscore"></p>
+        <p class="txt" id="qtext"></p>
+        <button class="btn" type="button" id="qagain">Пройти ще раз</button>
+      </div>
+    </div>
+    <p class="qnote lead">Тест працює, коли в браузері увімкнено JavaScript.</p>
+  </div>
+</section>
+
+<section class="end" id="kinets" style="background:var(--paper);position:relative">
   <div class="wrap">
     <p class="big" id="endline">Тихий люкс у мові — це коли тебе слухають не тому, що ти гучний, а тому, що тобі <span class="ul">є що сказати.</span></p>
     <p class="lead rv">Красиву мову не купиш. Її можна тільки виховати: читанням, увагою до слова й повагою до співрозмовника.</p>
@@ -597,8 +717,9 @@ footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>Естетика слова: чому красива мова — це новий «тихий люкс»</p>
+  <div class="wrap colo">
+    <p>Естетика слова: чому красива мова — це новий «тихий люкс». Зін про культуру мовлення, грудень 2026.</p>
+    <p class="hand">говори так, щоб хотілося слухати</p>
   </div>
 </footer>
 <script src="app.js"></script>
