@@ -4,355 +4,412 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F2EFFF">
+<meta name="theme-color" content="#D9D4C7">
 <title>Естетика слова: красива мова як «тихий люкс»</title>
 <meta name="description" content="Чому красива мова — це новий «тихий люкс»: тренд на освіченість і вміння говорити влучно, спокійно й аргументовано, без крику та лайки.">
 <script src="boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Unbounded:wght@500..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;700&family=Rubik+Dirt&display=swap">
 <style>
-/* VOICE   occasion: a school talk on speech as the new "quiet luxury", told the way teenagers talk online
-   IDEA    noise vs calm, in the language of chats, stickers and spellcheck
-   PICTURE sticker noise that flies off on scroll, a phone chat that changes with a volume knob, a spellcheck game
-   COLOUR  lilac ground #F2EFFF, ink #17131F, pink #FF5DA2, blue #3B5BFF, sun #FFD43B, mint #4FE0B0, red #FF3B30 for noise
-   TYPE    Unbounded for headings and stickers, Commissioner for text
-   LAYOUT  pinned noisy hero, marquee, flip cards, dark chat section, sticker reasons, care label, spellcheck game,
-           ПОПС steps, swipeable phrase cards, final quiet line */
-:root{color-scheme:light;--bg:#F2EFFF;--ink:#17131F;--muted:#5E5873;--pink:#FF5DA2;--blue:#3B5BFF;--sun:#FFD43B;--mint:#4FE0B0;--red:#FF3B30;--lilac:#C9BDFF;--white:#FFFFFF;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.23,1,.32,1)}
+/* VOICE   occasion: a school talk on speech as the new "quiet luxury", told as a photocopied grunge zine
+   IDEA    noise is a wall of cut-up ransom scraps; calm is a typed line on masking tape
+   PICTURE xerox grain, torn paper, gaffer and masking tape, red pen corrections, a cracked phone screen that cracks more the louder you get
+   COLOUR  newsprint #D9D4C7, ink #121211, charcoal #1C1C1A, marker red #D21F1A, masking tape, highlighter yellow #F2C230
+   TYPE    Rubik Dirt for distressed headlines, Oswald for poster labels, IBM Plex Mono for typed text, Caveat for the red pen
+   MOTION  stop-motion: film grain, scratches, slapped tape, slammed stamps, drawn marker, typewriter, torn-off tabs */
+:root{color-scheme:light;--paper:#D9D4C7;--paper2:#ECE8DD;--news:#C9C3B3;--ink:#121211;--char:#1C1C1A;--red:#D21F1A;--tape:rgba(231,214,158,.9);--yellow:#F2C230;--muted:#4D4A43}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:450 18px/1.6 'Commissioner',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:'Unbounded','Arial Black',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,62px);font-weight:800}
-h3{font-size:20px;font-weight:700;line-height:1.2}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.68 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h2{font:400 clamp(34px,5.4vw,78px)/.98 'Rubik Dirt','Oswald','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h3{font:700 22px/1.1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em}
 p{margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
-.band{padding:clamp(72px,10vw,140px) 0;position:relative;overflow-x:clip}
-.lead{margin-top:18px;max-width:36em;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
-.box{border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
-.hint{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;font-weight:600;color:var(--muted)}
-.hint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink);animation:ping 1.4s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,93,162,.6)}100%{box-shadow:0 0 0 12px rgba(255,93,162,0)}}
+.band{position:relative;padding:clamp(80px,10vw,150px) 0;overflow-x:clip}
+.lead{margin-top:20px;max-width:38em;font-size:clamp(15px,1.3vw,17px);color:var(--muted)}
+.hand{font:700 clamp(22px,2.2vw,30px)/1.1 'Caveat',cursive;color:var(--red)}
+.torn{clip-path:polygon(0 12px,2.7% 20px,5.2% 0px,7.4% 7px,9.3% 5px,10.7% 15px,14.2% 12px,16.0% 18px,17.8% 6px,20.3% 5px,23.4% 12px,24.5% 2px,26.7% 19px,29.5% 4px,31.0% 0px,33.6% 6px,37.1% 5px,39.2% 9px,40.6% 6px,43.2% 20px,45.0% 6px,48.5% 12px,49.7% 11px,52.1% 4px,54.2% 10px,56.5% 19px,59.2% 19px,61.6% 10px,62.9% 11px,66.4% 15px,68.5% 5px,70.4% 5px,72.0% 0px,75.7% 11px,77.8% 0px,79.6% 13px,81.6% 18px,84.6% 14px,85.6% 5px,88.8% 6px,90.3% 7px,93.9% 14px,95.2% 11px,98.4% 8px,100% 18px,100% 100%,0 100%)}
+.torn2{clip-path:polygon(0 7px,2.9% 24px,6.0% 9px,7.6% 2px,10.6% 16px,14.1% 4px,16.4% 22px,19.5% 9px,22.5% 9px,24.5% 2px,28.0% 23px,30.9% 15px,32.8% 1px,35.4% 19px,38.9% 12px,40.9% 23px,44.6% 8px,47.2% 13px,49.4% 20px,52.0% 15px,55.3% 6px,57.7% 23px,61.2% 4px,64.1% 13px,66.0% 13px,69.2% 1px,72.8% 9px,74.4% 19px,78.3% 16px,80.5% 15px,83.6% 10px,86.1% 9px,88.8% 4px,91.0% 17px,95.2% 20px,97.9% 10px,100% 9px,100% 100%,0 100%)}
+.tornb{clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),97.7% calc(100% - 16px),95.9% calc(100% - 16px),93.0% calc(100% - 11px),91.2% calc(100% - 1px),89.1% calc(100% - 11px),86.5% calc(100% - 8px),84.6% calc(100% - 8px),82.2% calc(100% - 9px),80.3% calc(100% - 10px),77.5% calc(100% - 18px),75.6% calc(100% - 15px),72.8% calc(100% - 8px),70.2% calc(100% - 8px),68.1% calc(100% - 16px),66.1% calc(100% - 11px),63.4% calc(100% - 20px),61.1% calc(100% - 13px),58.9% calc(100% - 5px),57.4% calc(100% - 14px),55.3% calc(100% - 10px),52.3% calc(100% - 16px),50.8% calc(100% - 6px),48.3% calc(100% - 15px),45.1% calc(100% - 2px),43.5% calc(100% - 13px),40.4% calc(100% - 18px),38.7% calc(100% - 13px),36.0% calc(100% - 17px),34.5% calc(100% - 20px),31.5% calc(100% - 0px),29.1% calc(100% - 18px),27.2% calc(100% - 20px),24.5% calc(100% - 5px),22.9% calc(100% - 1px),21.2% calc(100% - 7px),17.6% calc(100% - 4px),15.3% calc(100% - 5px),13.6% calc(100% - 17px),10.6% calc(100% - 14px),8.9% calc(100% - 19px),6.1% calc(100% - 6px),4.1% calc(100% - 11px),1.5% calc(100% - 12px),0 calc(100% - 12px))}
+.k1{clip-path:polygon(0.0% 6.8%,22.0% 6.8%,55.0% 3.8%,78.0% 2.1%,100.0% 2.4%,96.2% 41.0%,98.8% 52.0%,100.0% 97.2%,61.0% 94.3%,60.0% 95.5%,24.0% 97.4%,0.0% 98.9%,2.3% 58.0%,3.8% 44.0%)}
+.k2{clip-path:polygon(0.0% 7.7%,19.0% 5.7%,52.0% 4.6%,85.0% 2.7%,100.0% 2.6%,97.8% 59.0%,98.7% 78.0%,100.0% 93.0%,80.0% 97.0%,62.0% 98.4%,56.0% 98.0%,0.0% 92.2%,3.7% 74.0%,2.4% 44.0%)}
+.k3{clip-path:polygon(0.0% 2.1%,40.0% 2.9%,46.0% 2.2%,71.0% 6.9%,100.0% 3.9%,98.1% 29.0%,99.5% 38.0%,100.0% 95.0%,64.0% 99.7%,45.0% 99.0%,39.0% 97.3%,0.0% 96.2%,1.0% 55.0%,1.9% 37.0%)}
+.k4{clip-path:polygon(0.0% 0.3%,27.0% 5.1%,42.0% 2.0%,70.0% 3.4%,100.0% 7.9%,96.5% 53.0%,96.5% 61.0%,100.0% 92.8%,46.0% 98.0%,24.0% 95.0%,10.0% 95.7%,0.0% 94.1%,1.4% 49.0%,2.7% 21.0%)}
+.k5{clip-path:polygon(0.0% 6.5%,8.0% 1.8%,12.0% 3.2%,24.0% 6.4%,100.0% 7.1%,99.9% 32.0%,96.9% 54.0%,100.0% 96.6%,91.0% 96.6%,88.0% 93.6%,81.0% 97.3%,0.0% 96.9%,0.8% 74.0%,1.2% 66.0%)}
+.tapecut{clip-path:polygon(0 12%,3% 0,7% 14%,11% 2%,14% 10%,18% 0,82% 0,86% 12%,90% 2%,94% 14%,97% 4%,100% 10%,100% 90%,96% 100%,92% 88%,88% 100%,84% 92%,80% 100%,20% 100%,16% 90%,12% 100%,8% 88%,4% 98%,0 90%)}
+.strip{clip-path:polygon(0 10%,5% 0,12% 8%,20% 2%,28% 9%,37% 1%,45% 7%,54% 0,63% 8%,71% 2%,80% 9%,88% 1%,95% 7%,100% 2%,100% 92%,94% 100%,86% 93%,78% 99%,69% 92%,61% 100%,52% 94%,43% 100%,35% 92%,26% 99%,18% 93%,9% 100%,0 94%)}
 
-/* reveal on scroll */
-html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease var(--d,0s),transform .8s var(--spring) var(--d,0s)}
-html.js .rv.pop{transform:scale(.86) rotate(var(--rot,-3deg))}
-html.js .rv.drop{transform:translateY(-46px) rotate(var(--rot,-6deg))}
-html.js .rv.in{opacity:1;transform:rotate(var(--rest,0deg))}
+/* xerox grain and scratches over everything */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;background:url(grain.svg);opacity:.2;mix-blend-mode:multiply;animation:grain .6s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.scratch{position:fixed;inset:0;z-index:59;pointer-events:none}
+.scratch i{position:absolute;top:0;bottom:0;width:1px;background:rgba(18,18,17,.4);opacity:0;animation:scr 4s steps(1) infinite}
+.scratch i:nth-child(1){left:18%}
+.scratch i:nth-child(2){left:63%;animation-delay:-1.3s;animation-duration:5.2s}
+.scratch i:nth-child(3){left:86%;animation-delay:-2.7s;animation-duration:3.4s;width:2px;background:rgba(236,232,221,.5)}
+@keyframes scr{0%{opacity:0}2%{opacity:1;transform:translateX(0)}4%{opacity:0}46%{opacity:0}47%{opacity:.8;transform:translateX(14px)}49%{opacity:0}100%{opacity:0}}
+
+/* tape and stamps */
+.tape{position:absolute;z-index:3;width:110px;height:30px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.15);transform:rotate(var(--tr,-4deg))}
+html.js .rv:not(.in) .tape{opacity:0;transform:rotate(var(--tr,-4deg)) scale(1.5)}
+html.js .rv.in .tape{animation:slaptape .28s steps(3,end) both;animation-delay:calc(var(--d,0s) + .25s)}
+@keyframes slaptape{0%{opacity:0;transform:rotate(var(--tr,-4deg)) scale(1.6)}100%{opacity:1;transform:rotate(var(--tr,-4deg)) scale(1)}}
+.stamp{display:inline-block;padding:6px 12px 4px;border:3px solid var(--red);border-radius:6px;color:var(--red);font:700 15px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;transform:rotate(-8deg);opacity:.9;mix-blend-mode:multiply}
+
+/* reveal on scroll: stop-motion */
+html.js .rv{opacity:0;transform:translateY(30px) rotate(var(--rot,-2deg))}
+html.js .rv.drop{transform:translateY(-60px) rotate(var(--rot,-8deg)) scale(1.06)}
+html.js .rv.in,html.js .rv.drop.in{opacity:1;transform:rotate(var(--rest,0deg));transition:opacity .35s steps(3,end) var(--d,0s),transform .45s steps(4,end) var(--d,0s)}
 
 /* hero */
 .hero{position:relative}
 html.js .hero{height:230vh}
-.pin{position:relative;height:100svh;min-height:580px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.pin{position:relative;height:100svh;min-height:580px;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(18,18,17,.28))}
 html.js .pin{position:sticky;top:0}
-.blob{position:absolute;width:56vmax;height:56vmax;border-radius:50%;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
-.blob.b1{left:-18vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(255,93,162,.55),rgba(255,93,162,0))}
-.blob.b2{right:-20vmax;bottom:-24vmax;background:radial-gradient(closest-side,rgba(59,91,255,.45),rgba(59,91,255,0));animation-duration:17s;animation-direction:alternate-reverse}
-.blob.b3{left:30%;top:40%;width:40vmax;height:40vmax;background:radial-gradient(closest-side,rgba(255,212,59,.5),rgba(255,212,59,0));animation-duration:11s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.12)}}
+.smudge{position:absolute;inset:-10%;z-index:-1;background:url(blots.svg) center/cover;opacity:.16}
 .noise{position:absolute;inset:0;z-index:2;pointer-events:none}
 .nw{position:absolute;will-change:transform,opacity}
 .nw i{display:block;transform:rotate(var(--r))}
-html.js .nw:not(.gone) i{animation:jit .18s steps(2) infinite}
-.nw:nth-child(3n) i{animation-duration:.24s!important}
-@keyframes jit{0%{transform:rotate(var(--r)) translate(0,0)}50%{transform:rotate(var(--r)) translate(2px,-1.5px)}100%{transform:rotate(var(--r)) translate(-1.5px,2px)}}
-.st{display:inline-block;font:800 calc(var(--s,1) * clamp(12px,1.5vw,22px))/1 'Unbounded','Arial Black',sans-serif;padding:.4em .65em;border:2px solid var(--ink);border-radius:.7em;box-shadow:3px 3px 0 var(--ink);background:var(--white);color:var(--ink);white-space:nowrap}
-html.js .nw .st{animation:popin .55s var(--spring) both;animation-delay:var(--pd,0ms)}
-@keyframes popin{from{transform:scale(0.2);opacity:0}to{transform:none;opacity:1}}
-.c-red{background:var(--red);color:#fff}
-.c-ink{background:var(--ink);color:var(--sun)}
-.c-sun{background:var(--sun)}
-.c-pink{background:var(--pink);color:#fff}
-.c-white{background:#fff}
-.c-blue{background:var(--blue);color:#fff}
+html.js .nw:not(.gone) i{animation:jit .2s steps(2) infinite}
+.nw:nth-child(3n) i{animation-duration:.27s!important}
+@keyframes jit{0%{transform:rotate(var(--r)) translate(0,0)}50%{transform:rotate(calc(var(--r) + 1.5deg)) translate(2px,-1px)}100%{transform:rotate(calc(var(--r) - 1deg)) translate(-1px,2px)}}
+.scrap{display:inline-block;padding:.4em .65em .32em;font:700 calc(var(--s,1) * clamp(13px,1.6vw,23px))/1 'Oswald',sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--ink);background:var(--paper2)}
+html.js .nw .scrap{animation:slap .32s steps(4,end) both;animation-delay:var(--pd,0ms)}
+@keyframes slap{from{opacity:0;transform:scale(2) rotate(14deg)}to{opacity:1;transform:none}}
+.s-black{background:var(--ink);color:var(--paper2);font-family:'Rubik Dirt','Oswald',sans-serif;font-weight:400}
+.s-paper{box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.s-red{background:var(--red);color:#fff;font-family:'Rubik Dirt','Oswald',sans-serif;font-weight:400}
+.s-news{background:var(--news);font-family:Georgia,'Times New Roman',serif;font-style:italic;text-transform:none;letter-spacing:-.01em}
+.s-hand{background:transparent;color:var(--red);font:700 calc(var(--s,1) * clamp(22px,2.5vw,36px))/1 'Caveat',cursive;text-transform:none;clip-path:none!important}
+.s-tape{background:var(--tape);font:700 calc(var(--s,1) * clamp(20px,2.2vw,32px))/1 'Caveat',cursive;text-transform:none}
 html:not(.js) .noise{opacity:.2}
-.calm{position:relative;z-index:1;text-align:center;padding:0 18px;max-width:1000px}
-.calm h1{font-size:clamp(46px,10vw,140px);font-weight:900;letter-spacing:-.05em;line-height:.92}
+.calm{position:relative;z-index:1;text-align:center;padding:0 16px;max-width:1040px}
+.calm h1{font-size:clamp(44px,11.5vw,124px);line-height:1.12}
 .calm h1 .w{display:inline-block;white-space:nowrap}
-.calm .ch{display:inline-block}
-html.js .calm .ch{opacity:0;transform:translateY(.5em) rotate(8deg) scale(.8);transition:opacity .35s ease calc(var(--i) * 40ms),transform .7s var(--spring) calc(var(--i) * 40ms)}
-html.js .calm.on .ch{opacity:1;transform:none}
-.calm .sub{display:inline-block;margin-top:22px;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--white);box-shadow:4px 4px 0 var(--ink);font:700 clamp(15px,1.8vw,22px)/1.25 'Unbounded',sans-serif}
-.calm .lead{margin:20px auto 0;max-width:30em;color:var(--ink)}
-html.js .calm .sub,html.js .calm .lead{opacity:0;transform:translateY(16px);transition:opacity .5s ease .5s,transform .7s var(--spring) .5s}
-html.js .calm .lead{transition-delay:.65s}
-html.js .calm.on .sub,html.js .calm.on .lead{opacity:1;transform:none}
-.hush{position:absolute;z-index:3;left:50%;bottom:max(26px,4vh);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:700 15px/1 'Unbounded',sans-serif;cursor:pointer;box-shadow:0 0 0 0 rgba(23,19,31,.35);animation:ring 1.8s ease-out infinite;transition:transform .16s ease-out,opacity .3s ease}
-.hush:active{transform:translateX(-50%) scale(.96)}
+.rl{display:inline-block;margin:0 .015em;padding:.02em .1em .04em;line-height:1;vertical-align:middle;transform:rotate(var(--rr))}
+.rA{background:var(--ink);color:var(--paper2);font-family:'Rubik Dirt','Oswald',sans-serif}
+.rB{background:var(--paper2);color:var(--ink);font-family:Georgia,serif;font-weight:700;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.rC{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-weight:700}
+.rD{background:var(--news);color:var(--ink);font-family:'Rubik Dirt','Oswald',sans-serif}
+.rE{background:var(--yellow);color:var(--ink);font-family:'Oswald',sans-serif;font-weight:500}
+.rF{background:transparent;color:var(--ink);font-family:Georgia,serif;font-style:italic;font-weight:700}
+html.js .calm .rl{opacity:0}
+html.js .calm.on .rl{animation:slam .3s steps(3,end) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(calc(var(--rr) - 24deg))}100%{opacity:1;transform:rotate(var(--rr))}}
+.typed{display:inline-block;margin-top:26px;padding:12px 22px;background:var(--tape);font:500 clamp(14px,1.6vw,20px)/1.35 'IBM Plex Mono',monospace;transform:rotate(-1.5deg);min-height:1.35em}
+.typed .cur{display:inline-block;width:.6em;height:1.1em;margin-left:2px;vertical-align:-.15em;background:var(--ink);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.calm .lead{margin:22px auto 0;max-width:32em;color:var(--ink)}
+html.js .calm .typed,html.js .calm .lead{opacity:0;transition:opacity .3s steps(2,end)}
+html.js .calm.on .typed{opacity:1;transition-delay:.9s}
+html.js .calm.on .lead{opacity:1;transition-delay:2.4s}
+.hush{position:absolute;z-index:3;left:50%;bottom:max(26px,4vh);transform:translateX(-50%) rotate(-2deg);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border:0;background:var(--ink);color:var(--paper2);font:700 17px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;cursor:pointer;animation:nudge 2.4s steps(1) infinite}
 .hush svg{width:22px;height:22px}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(23,19,31,.35)}100%{box-shadow:0 0 0 18px rgba(23,19,31,0)}}
+.hush:active{transform:translateX(-50%) rotate(-2deg) scale(.95)}
+@keyframes nudge{0%,88%,100%{translate:0 0}90%{translate:-3px 1px}92%{translate:3px -1px}94%{translate:-2px 0}}
 html:not(.js) .hush{display:none}
 
-/* marquee */
-.mq{overflow-x:clip;position:relative;z-index:5}
-.marquee{overflow:hidden;background:var(--ink);color:var(--sun);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 0;transform:rotate(-1.5deg);margin:-10px -2vw 0;position:relative;z-index:5}
-.marquee.alt{background:var(--pink);color:var(--ink);transform:rotate(1.2deg)}
-.track{display:flex;width:max-content;animation:run 26s linear infinite}
-.marquee.alt .track{animation-direction:reverse;animation-duration:30s}
-.track span{flex:none;padding-right:28px;font:800 clamp(18px,2.2vw,30px)/1 'Unbounded',sans-serif;white-space:nowrap}
+/* tape marquees */
+.mq{overflow-x:clip;position:relative;z-index:6}
+.marquee{overflow:hidden;background:var(--ink);color:var(--paper2);padding:18px 0 16px;transform:rotate(-1.6deg);margin:-14px -2vw 0}
+.marquee.alt{background:var(--tape);color:var(--ink);transform:rotate(1.2deg);margin-top:0}
+.track{display:flex;width:max-content;animation:run 30s linear infinite}
+.marquee.alt .track{animation-direction:reverse;animation-duration:34s}
+.track span{flex:none;padding-right:30px;font:700 clamp(18px,2.2vw,30px)/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.marquee.alt .track span{font:700 clamp(24px,2.8vw,38px)/1 'Caveat',cursive;text-transform:none;letter-spacing:0}
 @keyframes run{to{transform:translateX(-50%)}}
 
-/* equalizer: the page gets quieter as you read */
-.eq{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:flex-end;gap:3px;height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink);pointer-events:none;--a:1}
-.eq i{display:block;width:5px;height:100%;transform-origin:bottom;transform:scaleY(calc(.12 + var(--a) * .88));transition:transform .4s var(--ease)}
-.eq b{display:block;width:100%;height:100%;border-radius:3px;background:var(--pink);transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}
-.eq i:nth-child(2) b{background:var(--blue);animation-duration:.55s}
-.eq i:nth-child(3) b{background:var(--sun);animation-duration:.8s;animation-delay:-.3s}
-.eq i:nth-child(4) b{background:var(--mint);animation-duration:.5s;animation-delay:-.2s}
-.eq i:nth-child(5) b{background:var(--pink);animation-duration:.65s;animation-delay:-.4s}
-.eq i:nth-child(6) b{background:var(--blue);animation-duration:.75s}
-@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+/* volume meter */
+.eq{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:flex-end;gap:4px;height:46px;padding:8px 12px;background:var(--ink);transform:rotate(-3deg);pointer-events:none;--a:1}
+.eq i{display:block;width:6px;height:100%;transform-origin:bottom;transform:scaleY(calc(.1 + var(--a) * .9));transition:transform .4s steps(4,end)}
+.eq b{display:block;width:100%;height:100%;background:var(--paper2);transform-origin:bottom;animation:eq .6s steps(4) infinite alternate}
+.eq i:nth-child(2n) b{background:var(--red);animation-duration:.45s}
+.eq i:nth-child(3n) b{animation-duration:.75s;animation-delay:-.3s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 
-/* flip cards */
+/* flyers that flip */
 .ql{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
 .ql .lead+.lead{margin-top:14px}
-.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.flip{position:relative;height:190px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;text-align:left}
-.flip .cd{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--spring)}
+.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+.flip{position:relative;height:200px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;text-align:left}
+.flip .tape{left:50%;top:-12px;margin-left:-55px}
+.flip .cd{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s steps(7,end)}
 .flip[aria-pressed="true"] .cd{transform:rotateY(180deg)}
-.flip .f{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px;border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flip .front{background:var(--red);color:#fff}
-.flip:nth-child(2) .front{background:var(--ink);color:var(--sun)}
-.flip:nth-child(3) .front{background:var(--pink);color:#fff}
-.flip:nth-child(4) .front{background:var(--blue);color:#fff}
-.flip .back{background:var(--mint);color:var(--ink);transform:rotateY(180deg)}
-.flip small{font:700 12px/1.2 'Unbounded',sans-serif;opacity:.85}
-.flip b{font:800 clamp(17px,1.6vw,21px)/1.2 'Unbounded',sans-serif}
-.flip .front b{text-decoration:line-through;text-decoration-thickness:3px}
-.flip em{font-style:normal;font-size:14px;line-height:1.35}
-.flip .turn{position:absolute;right:14px;top:14px;width:26px;height:26px}
-html:not(.js) .flip .back{position:relative;transform:none;margin-top:8px}
-.pull{margin-top:clamp(56px,8vw,110px);font:800 clamp(26px,3.6vw,50px)/1.15 'Unbounded',sans-serif;letter-spacing:-.02em;max-width:20em}
+.flip .f{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip .front{background:var(--ink);color:var(--paper2)}
+.flip .front::after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.5;mix-blend-mode:screen;pointer-events:none}
+.flip:nth-child(2) .front{background:var(--red)}
+.flip:nth-child(3) .front{background:#3A3833}
+.flip .back{background:var(--paper2);color:var(--ink);transform:rotateY(180deg);box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+.flip small{font:700 12px/1.2 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.flip .front b{position:relative;align-self:flex-start;font:400 clamp(19px,1.9vw,26px)/1.12 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase}
+.flip .front b::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:5px;background:var(--yellow);transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .4s steps(5,end) .6s}
+.flip.in .front b::after{transform:rotate(-3deg) scaleX(1)}
+.flip:nth-child(2) .front b::after{background:var(--ink)}
+.flip .back .hand{font-size:26px}
+.flip .back b{font:600 16px/1.35 'IBM Plex Mono',monospace}
+.flip .back em{font-style:normal;font-size:13px;color:var(--muted)}
+.flip .back .stamp{position:absolute;right:14px;top:16px;font-size:13px}
+html:not(.js) .flip{height:auto}
+html:not(.js) .flip .f{position:relative}
+html:not(.js) .flip .back{transform:none}
+.pull{margin-top:clamp(60px,8vw,120px);font:700 clamp(26px,3.8vw,54px)/1.15 'Oswald',sans-serif;text-transform:uppercase;max-width:20em}
 .pull .wd{display:inline-block}
-html.js .pull .wd{opacity:.12;transition:opacity .4s ease calc(var(--i) * 70ms),color .4s ease calc(var(--i) * 70ms)}
+html.js .pull .wd{opacity:0;transition:opacity .2s steps(2,end) calc(var(--i) * 80ms)}
 html.js .pull.in .wd{opacity:1}
-.pull .hl{background:var(--sun);padding:0 .18em;border-radius:.2em}
+.circ{position:relative;display:inline-block;color:var(--red)}
+.circ svg{position:absolute;left:-14%;top:-30%;width:128%;height:160%;overflow:visible;pointer-events:none}
+.circ path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s steps(9,end) 1.2s}
+.pull.in .circ path{stroke-dashoffset:0}
 
-/* chat with a volume knob */
-.dark{background:var(--ink);color:#F2EFFF}
-.dark .lead{color:#B7B0CC}
-.chatgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,80px);align-items:center;margin-top:36px}
-.scen{display:flex;flex-wrap:wrap;gap:10px}
-.scen button{min-height:46px;padding:0 16px;border:2px solid #F2EFFF;border-radius:999px;background:transparent;color:#F2EFFF;font:600 15px/1 'Commissioner',sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease,transform .16s ease-out}
-.scen button:active{transform:scale(.96)}
-.scen button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+/* dark section with a cracked phone */
+.dark{background:var(--char);color:var(--paper2);isolation:isolate}
+.dark::before{content:"";position:absolute;inset:0;z-index:-1;background:url(blots.svg) center/cover;opacity:.12;filter:invert(1)}
+.dark .lead{color:#A8A398}
+.flick.in{animation:flick 1.4s steps(1) both}
+@keyframes flick{0%{opacity:0}8%{opacity:1}12%{opacity:.2}16%{opacity:1}30%{opacity:.4}34%{opacity:1}100%{opacity:1}}
+.chatgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,80px);align-items:center;margin-top:40px}
+.scen{display:flex;flex-wrap:wrap;gap:12px}
+.scen button{min-height:48px;padding:0 18px;border:0;background:var(--paper2);color:var(--ink);font:700 15px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transform:rotate(-1deg)}
+.scen button:nth-child(2){transform:rotate(1.5deg)}
+.scen button[aria-pressed="true"]{background:var(--red);color:#fff}
+.scen button:active{scale:.96}
 .knob{margin-top:34px}
-.knob label{display:block;font:700 14px/1 'Unbounded',sans-serif;color:#B7B0CC;margin-bottom:6px}
+.knob label{display:block;font:700 26px/1 'Caveat',cursive;color:var(--yellow);margin-bottom:4px}
 .knob input{width:100%;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--f:100%;--c:var(--red)}
-.knob input::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--f),#3A3448 var(--f))}
-.knob input::-moz-range-track{height:10px;border-radius:6px;background:#3A3448}
-.knob input::-moz-range-progress{height:10px;border-radius:6px;background:var(--c)}
-.knob input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 4px var(--c);transition:transform .16s ease-out}
-.knob input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.knob input:active::-webkit-slider-thumb{transform:scale(1.12)}
-.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;font-size:14px;line-height:1.3;color:#8E87A3}
-.ticks span{transition:color .2s ease,transform .3s var(--spring)}
+.knob input::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--c) var(--f),#3E3C37 var(--f))}
+.knob input::-moz-range-track{height:8px;background:#3E3C37}
+.knob input::-moz-range-progress{height:8px;background:var(--c)}
+.knob input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--paper2);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--paper2)}
+.knob input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--paper2);border:4px solid var(--ink)}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;font:700 20px/1.05 'Caveat',cursive;color:#7D786E}
 .ticks span:nth-child(2),.ticks span:nth-child(3){text-align:center}
 .ticks span:last-child{text-align:right}
-.ticks span.on{color:#fff;transform:translateY(-2px)}
-.ticks em{display:block;font-style:normal;font-size:22px;line-height:1.2}
+.ticks span.on{color:var(--paper2)}
 .effect{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin:30px 0 0}
-.effect dt{font:700 13px/1.2 'Unbounded',sans-serif;color:#8E87A3}
-.effect dd{margin:8px 0 0;font-size:19px;font-weight:600}
-.batt{display:inline-flex;gap:4px;padding:3px;border:2px solid #F2EFFF;border-radius:6px;margin-right:10px;vertical-align:middle}
-.batt i{width:14px;height:14px;border-radius:2px;background:transparent;transition:background .3s ease}
-.batt i.on{background:var(--mint)}
-.batt.low i.on{background:var(--sun)}
-.batt.zero{border-color:var(--red)}
-
-.phone{position:relative;width:100%;max-width:380px;margin:0 auto;border:3px solid #F2EFFF;border-radius:38px;padding:12px;background:#221D2E;box-shadow:8px 8px 0 var(--pink)}
-.ph-in{border-radius:28px;background:#F2EFFF;color:var(--ink);overflow:hidden;height:480px;display:flex;flex-direction:column}
-.ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-bottom:2px solid #E4DEFA}
-.ava{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font:800 16px/1 'Unbounded',sans-serif;flex:none}
-.ph-top b{display:block;font-size:16px;line-height:1.2}
-.ph-top small{font-size:13px;color:var(--muted)}
-.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px;overflow:hidden}
-.sys{align-self:center;padding:5px 12px;border-radius:999px;background:#E4DEFA;font-size:12.5px;color:var(--muted);text-align:center}
-.bub{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.38;animation:bub .45s var(--spring) both}
-.bub.them{align-self:flex-start;background:#fff;border:2px solid #E4DEFA;border-bottom-left-radius:6px;transform-origin:bottom left}
-.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px;transform-origin:bottom right}
-.bub.me.l4{background:var(--red);font-weight:800;text-transform:uppercase;font-family:'Unbounded',sans-serif;font-size:14px;animation:bub .45s var(--spring) both,shake .3s steps(3) .45s 2}
-.bub.me.l3{background:#FF8A2B;font-weight:700;text-transform:uppercase}
-.bub.me.l2{background:#9A8FB8}
-@keyframes bub{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-@keyframes shake{33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
-.typing{display:inline-flex;gap:4px;padding:12px 14px;border-radius:18px;background:#fff;border:2px solid #E4DEFA;align-self:flex-start;animation:bub .3s var(--spring) both}
-.typing.me{align-self:flex-end;background:#D9D2F7;border-color:#D9D2F7}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s ease-in-out infinite}
+.effect dt{font:700 13px/1.2 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8F8A80}
+.effect dd{margin:8px 0 0;font-size:16px;font-weight:500}
+.tally{display:inline-flex;gap:5px;margin-right:10px;vertical-align:middle}
+.tally i{width:6px;height:22px;background:#3E3C37;transform:rotate(8deg)}
+.tally i.on{background:var(--yellow)}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;border-radius:40px;padding:12px;background:#0B0B0A;box-shadow:10px 12px 0 rgba(0,0,0,.35);transform:rotate(2deg)}
+.ph-in{position:relative;border-radius:30px;background:var(--paper2);color:var(--ink);overflow:hidden;height:490px;display:flex;flex-direction:column}
+.ph-in::after{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.25;mix-blend-mode:multiply;pointer-events:none}
+.ph-top{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:2px dashed #BDB7AA}
+.ava{display:grid;place-items:center;width:40px;height:40px;background:var(--ink);color:var(--paper2);font:400 18px/1 'Rubik Dirt','Oswald',sans-serif;flex:none;transform:rotate(-4deg)}
+.ph-top b{display:block;font:700 17px/1.2 'Oswald',sans-serif;text-transform:uppercase}
+.ph-top small{font-size:12px;color:var(--muted)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px;overflow:hidden}
+.sys{align-self:center;padding:4px 10px;background:var(--tape);font:700 18px/1.1 'Caveat',cursive;transform:rotate(-1deg);text-align:center}
+.bub{max-width:86%;padding:10px 14px;font-size:14px;line-height:1.45;animation:bub .3s steps(4,end) both}
+.bub.them{align-self:flex-start;background:#fff;box-shadow:2px 3px 0 rgba(0,0,0,.15);transform-origin:bottom left}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--paper2);transform-origin:bottom right}
+.bub.me.l4{background:var(--red);color:#fff;font:400 15px/1.2 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase;animation:bub .3s steps(4,end) both,shake .32s steps(3) .3s 3}
+.bub.me.l3{background:#7A2F14;font-weight:600;text-transform:uppercase}
+.bub.me.l2{background:#77726A;font-style:italic}
+@keyframes bub{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes shake{33%{transform:translate(-5px,1px) rotate(-1deg)}66%{transform:translate(5px,-1px) rotate(1deg)}}
+.typing{display:inline-flex;gap:5px;padding:12px 14px;background:#fff;align-self:flex-start;animation:bub .25s steps(3,end) both}
+.typing.me{align-self:flex-end;background:#BDB7AA}
+.typing i{width:7px;height:7px;background:var(--ink);animation:dot .9s steps(2) infinite}
 .typing i:nth-child(2){animation-delay:.15s}
 .typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+@keyframes dot{50%{transform:translateY(-4px)}}
+.crk{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.crk path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s steps(5,end)}
+.crk .dk{stroke:rgba(18,18,17,.8);stroke-width:1.4}
+.crk .lt{stroke:rgba(255,255,255,.85);stroke-width:1}
+.phone[data-l="2"] .c2 path,.phone[data-l="3"] .c2 path,.phone[data-l="3"] .c3 path,.phone[data-l="4"] path{stroke-dashoffset:0}
+.phone[data-l="4"]{animation:hit .3s steps(3)}
+@keyframes hit{33%{translate:-6px 2px}66%{translate:5px -2px}}
 
-/* why now: stickers */
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,64px)}
-.why .card{padding:22px 20px 24px;border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);transition:transform .3s var(--spring),box-shadow .2s ease}
-.why .card:nth-child(1){background:var(--sun);--rest:-2deg}
-.why .card:nth-child(2){background:var(--mint);--rest:1.5deg}
-.why .card:nth-child(3){background:var(--lilac);--rest:-1deg}
-.why .card:nth-child(4){background:var(--pink);--rest:2deg}
-.why svg{width:52px;height:52px;display:block}
-.why h3{margin-top:16px}
-.why p{margin-top:8px;font-size:16px;line-height:1.5}
-@media (hover:hover){.why .card:hover{transform:rotate(0) translateY(-6px)!important;box-shadow:8px 10px 0 var(--ink)}}
+/* why now: flyers */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-top:clamp(40px,5vw,70px)}
+.why .card{position:relative;padding:30px 20px 24px;background:var(--paper2);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.why .card .tape{left:50%;top:-14px;margin-left:-55px}
+.why .card:nth-child(1){--rest:-2deg}
+.why .card:nth-child(2){background:var(--ink);color:var(--paper2);--rest:1.5deg}
+.why .card:nth-child(3){background:var(--yellow);--rest:-1deg}
+.why .card:nth-child(4){background:var(--news);--rest:2deg}
+.why svg{width:54px;height:54px;display:block}
+.why h3{margin-top:14px}
+.why p{margin-top:10px;font-size:14.5px;line-height:1.55}
 
 /* care label */
 .care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(32px,6vw,96px);align-items:center}
-.label{position:relative;background:#fff;border:2px solid var(--ink);border-radius:8px 8px 22px 22px;padding:44px 26px 26px;box-shadow:6px 6px 0 var(--blue);transform-origin:50% 0}
-.label::before{content:"";position:absolute;left:14px;right:14px;top:18px;border-top:2px dashed #B7B0CC}
-html.js .label{transform:rotate(-12deg) translateY(-30px);opacity:0;transition:transform 1.1s var(--spring),opacity .4s ease}
+.label{position:relative;background:var(--paper2);padding:46px 26px 26px;box-shadow:5px 7px 0 rgba(0,0,0,.2);transform-origin:50% 0}
+.label::before{content:"";position:absolute;left:14px;right:14px;top:18px;border-top:2px dashed #A8A194}
+.label::after{content:"";position:absolute;right:-30px;bottom:40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,transparent 78%,rgba(120,78,30,.28) 82%,rgba(120,78,30,.12) 88%,transparent 92%);pointer-events:none}
+html.js .label{transform:rotate(-14deg) translateY(-40px);opacity:0;transition:transform .8s steps(8,end),opacity .3s steps(2,end)}
 html.js .label.in{transform:rotate(2deg);opacity:1}
-.label .tt{font:800 13px/1 'Unbounded',sans-serif;letter-spacing:.06em}
+.label .tt{font:700 14px/1 'Oswald',sans-serif;letter-spacing:.14em}
 .comp{list-style:none;margin:14px 0 0;padding:0}
-.comp li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:4px 0;font-size:16px}
-.comp li b{font:800 15px/1 'Unbounded',sans-serif}
-.comp .bar{position:relative;display:block;height:22px;border-radius:6px;background:#F2EFFF;overflow:hidden}
-.comp .bar::before{content:"";position:absolute;inset:0;width:var(--w);border-radius:6px;background:var(--c,var(--pink));transform-origin:left;transition:transform 1s var(--ease) var(--d,0s)}
+.comp li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:4px 0;font-size:15px}
+.comp li b{font:700 17px/1 'Oswald',sans-serif}
+.comp .bar{position:relative;display:block;height:24px;overflow:hidden}
+.comp .bar::before{content:"";position:absolute;inset:0;width:var(--w);background:repeating-linear-gradient(-58deg,var(--c) 0 4px,transparent 4px 7px);transform-origin:left;transition:transform .7s steps(6,end) var(--d,0s)}
 html.js .label:not(.in) .comp .bar::before{transform:scaleX(0)}
-.comp .bar span{position:relative;display:block;padding-left:8px;line-height:22px;font-size:14px;font-weight:600}
-.rules{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:2px solid #E4DEFA;font-size:15px;line-height:1.4}
+.comp .bar span{position:relative;display:inline-block;margin-left:6px;padding:0 4px;line-height:24px;font-size:13.5px;font-weight:600;background:var(--paper2)}
+.rules{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:2px dashed #BDB7AA;font-size:14px;line-height:1.45}
 .rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
 .rules svg{width:36px;height:36px;display:block}
-.label .made{margin-top:16px;font-size:13px;color:var(--muted)}
+.label .made{margin-top:16px;font:700 20px/1.1 'Caveat',cursive;color:var(--red)}
 
-/* spellcheck game */
-.game{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
-.score{font:800 18px/1 'Unbounded',sans-serif;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
-.score b{color:var(--pink)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:14px;background:var(--sun);box-shadow:3px 3px 0 var(--ink);font:700 15px/1 'Unbounded',sans-serif;cursor:pointer;transition:transform .16s ease-out,box-shadow .16s ease-out}
-.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-.btn.ghost{background:#fff}
-.swaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
-.swaps .grp{padding:20px;border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
-.swaps h3{font-size:18px;margin-bottom:12px}
-.swaps ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.fx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%;min-height:48px;padding:10px 12px;border:2px dashed #D7CFF2;border-radius:14px;background:#FBFAFF;text-align:left;cursor:pointer;transition:border-color .2s ease,background .3s ease,transform .16s ease-out}
-.fx:active{transform:scale(.98)}
-.fx .bad{font-weight:600;text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:opacity .3s ease}
-.fx .good{display:none;font-weight:700;color:var(--ink)}
-.fx .arr{display:none;color:var(--muted)}
-.fx.fixed{border-style:solid;border-color:var(--mint);background:#E6FBF4}
-.fx.fixed .bad{text-decoration:line-through;text-decoration-color:var(--red);opacity:.55;font-size:15px}
-.fx.fixed .arr{display:inline}
-.fx.fixed .good{display:inline;animation:goodin .5s var(--spring) both}
-@keyframes goodin{from{opacity:0;transform:scale(.6) translateY(6px)}to{opacity:1;transform:none}}
-html:not(.js) .fx .good,html:not(.js) .fx .arr{display:inline}
+/* red pen game */
+.game{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.score{position:relative;display:inline-flex;align-items:baseline;gap:8px;padding:8px 18px;font:700 30px/1 'Caveat',cursive;color:var(--red)}
+.score svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible}
+.score path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:3px solid var(--red);border-radius:6px;background:transparent;color:var(--red);font:700 15px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transform:rotate(-3deg)}
+.btn:active{animation:stampit .25s steps(3)}
+@keyframes stampit{0%{transform:rotate(-3deg) scale(1.15)}100%{transform:rotate(-3deg) scale(1)}}
+.btn.ink{border-color:var(--ink);color:var(--ink);transform:rotate(2deg)}
+.swaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+.page{position:relative;padding:22px 20px 22px 46px;background-color:#F4F1E8;background-image:linear-gradient(90deg,transparent 30px,rgba(210,31,26,.45) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,#C9D3DE 31px 32px);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.page .tape{left:50%;top:-14px;margin-left:-55px}
+.swaps .page:nth-child(1){--rest:-1.5deg}
+.swaps .page:nth-child(2){--rest:1deg}
+.swaps .page:nth-child(3){--rest:-.8deg}
+.swaps h3{margin-bottom:10px}
+.swaps ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fx{position:relative;display:block;width:100%;min-height:48px;padding:8px 6px;border:0;background:transparent;text-align:left;cursor:pointer}
+.fx .bad{position:relative;display:inline-block;font:500 15px/1.4 'IBM Plex Mono',monospace;text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.fx .bad::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:3px;background:var(--red);transform:rotate(-4deg) scaleX(0);transform-origin:left;transition:transform .28s steps(4,end)}
+.fx .good{display:block;font:700 23px/1.05 'Caveat',cursive;color:var(--red);clip-path:inset(0 100% 0 0);max-height:0;transition:clip-path .6s steps(10,end) .2s}
+.fx.fixed .bad{text-decoration:none;opacity:.6}
+.fx.fixed .bad::after{transform:rotate(-4deg) scaleX(1)}
+.fx.fixed .good{clip-path:inset(0 0 0 0);max-height:4em;margin-top:2px}
+html:not(.js) .fx .good{clip-path:none;max-height:none}
 html:not(.js) .game{display:none}
 
-/* ПОПС */
-.pops{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:x}
-.pops li{position:relative;padding:20px;border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
-.pops .ltr{display:grid;place-items:center;width:72px;height:72px;border:2px solid var(--ink);border-radius:20px;font:900 40px/1 'Unbounded',sans-serif;background:var(--pink);color:#fff}
-.pops li:nth-child(2) .ltr{background:var(--blue)}
-.pops li:nth-child(3) .ltr{background:var(--sun);color:var(--ink)}
-.pops li:nth-child(4) .ltr{background:var(--mint);color:var(--ink)}
-.pops b{display:block;margin-top:14px;font:800 17px/1.2 'Unbounded',sans-serif}
-.pops .start{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:#F2EFFF;font-size:14px;font-weight:600;color:var(--muted)}
-.pops p{margin-top:12px;font-size:16px;line-height:1.5}
-.pops li:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50px;width:18px;height:2px;background:var(--ink)}
+/* ПОПС: notebook pages */
+.pops{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.pops li{position:relative;padding:26px 18px 22px 40px;background-color:#F4F1E8;background-image:radial-gradient(circle at 16px 30px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 90px,var(--paper) 6px,transparent 7px),radial-gradient(circle at 16px 150px,var(--paper) 6px,transparent 7px),repeating-linear-gradient(transparent 0 27px,#C9D3DE 27px 28px);box-shadow:3px 5px 0 rgba(0,0,0,.18)}
+.pops li:nth-child(odd){--rest:-1.5deg}
+.pops li:nth-child(even){--rest:1.5deg}
+.pops .tape{right:-20px;top:-10px;width:90px;--tr:30deg}
+.pops .ltr{display:block;font:400 clamp(64px,6vw,96px)/.9 'Rubik Dirt','Oswald',sans-serif;color:var(--red)}
+.pops li:nth-child(even) .ltr{color:var(--ink)}
+.pops b{display:block;margin-top:10px;font:700 19px/1.1 'Oswald',sans-serif;text-transform:uppercase}
+.pops .start{display:block;margin-top:4px;font:700 22px/1.1 'Caveat',cursive;color:var(--red)}
+.pops p{margin-top:10px;font-size:14.5px;line-height:1.6}
 
-/* phrase cards */
+/* phrases: street flyers with tear-off tabs */
 .rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.rail-nav{display:flex;gap:10px}
-.rail-nav .btn{width:52px;justify-content:center;padding:0}
-.rail{display:flex;gap:18px;margin-top:34px;padding:6px calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2)) 20px;scroll-padding:0 calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail-nav{display:flex;gap:12px}
+.rail-nav .btn{width:56px;padding:0;border-color:var(--paper2);color:var(--paper2)}
+.rail{display:flex;gap:26px;margin-top:40px;padding:22px calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2)) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 calc(max(5vw,18px) + max(0px,(100vw - 1200px) / 2));scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
-.ph{flex:none;width:min(78vw,340px);min-height:260px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:24px;border:2px solid var(--ink);border-radius:26px;box-shadow:5px 5px 0 var(--ink);background:var(--white)}
-.ph:nth-child(5n+1){background:var(--sun)}
-.ph:nth-child(5n+2){background:var(--lilac)}
-.ph:nth-child(5n+3){background:var(--mint)}
-.ph:nth-child(5n+4){background:var(--pink);color:#fff}
-.ph:nth-child(5n){background:var(--blue);color:#fff}
-.ph q{quotes:"«" "»";font:800 clamp(21px,2.2vw,26px)/1.2 'Unbounded',sans-serif;letter-spacing:-.01em}
-.ph span{display:block;margin-top:18px;font-size:15.5px;line-height:1.45;font-weight:500}
+.fly{position:relative;flex:none;width:min(76vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper2);color:var(--ink);box-shadow:4px 6px 0 rgba(0,0,0,.4)}
+.fly:nth-child(odd){transform:rotate(-1.5deg)}
+.fly:nth-child(even){transform:rotate(1.2deg)}
+.fly:nth-child(3n+2){background:var(--yellow)}
+.fly:nth-child(3n){background:var(--news)}
+.fly .tape{left:50%;top:-14px;margin-left:-55px}
+.fly .body{padding:28px 22px 18px;min-height:200px}
+.fly q{quotes:"«" "»";font:400 clamp(22px,2.2vw,27px)/1.12 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase}
+.fly .body span{display:block;margin-top:14px;font-size:13.5px;line-height:1.5}
+.tabs{display:flex;border-top:2px dashed rgba(18,18,17,.5)}
+.tabs button{flex:1;height:78px;padding:6px 0;border:0;border-right:1px dashed rgba(18,18,17,.45);background:transparent;cursor:pointer;writing-mode:vertical-rl;font:700 15px/1 'Caveat',cursive;transform-origin:top center}
+.tabs button:last-child{border-right:0}
+.tabs button.off{animation:tear .7s steps(6,end) forwards;pointer-events:none}
+@keyframes tear{0%{transform:none;opacity:1}30%{transform:rotate(-14deg) translateY(4px)}100%{transform:rotate(-40deg) translateY(140px);opacity:0}}
 
 /* the end */
 .end{padding:clamp(110px,15vw,220px) 0;text-align:center}
-.end .big{font:800 clamp(30px,4.6vw,64px)/1.12 'Unbounded',sans-serif;letter-spacing:-.03em;max-width:17em;margin:0 auto}
+.end .big{font:400 clamp(30px,4.6vw,66px)/1.08 'Rubik Dirt','Oswald',sans-serif;text-transform:uppercase;max-width:16em;margin:0 auto}
 .end .big .wd{display:inline-block}
-html.js .end .big .wd{opacity:0;transform:translateY(.4em);transition:opacity .4s ease calc(var(--i) * 60ms),transform .6s var(--spring) calc(var(--i) * 60ms)}
-html.js .end .big.in .wd{opacity:1;transform:none}
-.end .lead{margin:26px auto 0;color:var(--ink)}
-.flat{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:40px;margin-top:40px}
-.flat i{width:6px;height:100%;border-radius:3px;background:var(--ink);transform-origin:bottom;animation:settle 2.4s var(--ease) infinite}
-.flat i:nth-child(odd){animation-delay:.15s}
-.flat i:nth-child(3n){animation-delay:.3s}
-@keyframes settle{0%{transform:scaleY(1)}45%,100%{transform:scaleY(.08)}}
-footer{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:15px;color:var(--muted)}
+html.js .end .big .wd{opacity:0;transform:scale(1.6) rotate(-6deg)}
+html.js .end .big.in .wd{opacity:1;transform:none;transition:opacity .2s steps(2,end) calc(var(--i) * 90ms),transform .25s steps(3,end) calc(var(--i) * 90ms)}
+.ul{position:relative;display:inline-block}
+.ul::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.08em;height:.12em;background:var(--red);transform:rotate(-1.5deg) scaleX(0);transform-origin:left;transition:transform .6s steps(6,end) 2.2s}
+.big.in .ul::after{transform:rotate(-1.5deg) scaleX(1)}
+.end .lead{margin:28px auto 0;color:var(--ink)}
+.quiet{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:44px;margin-top:44px}
+.quiet i{width:7px;height:100%;background:var(--ink);transform-origin:bottom;animation:settle 2.6s steps(6,end) infinite}
+.quiet i:nth-child(odd){animation-delay:.2s}
+.quiet i:nth-child(3n){animation-delay:.4s}
+@keyframes settle{0%{transform:scaleY(1)}50%,100%{transform:scaleY(.07)}}
+.end .hand{display:block;margin-top:12px;font-size:32px}
+footer{border-top:2px dashed var(--ink);padding:22px 0 90px;font-size:13px;color:var(--muted)}
 
 @media (max-width:1000px){
   .why{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pops{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pops li::after{display:none}
   .swaps{grid-template-columns:minmax(0,1fr)}
-  .chatgrid,.ql,.care{grid-template-columns:minmax(0,1fr)}
+  .ql,.care,.chatgrid{grid-template-columns:minmax(0,1fr)}
   .label{max-width:440px}
-  .chatgrid{gap:22px}
+  .chatgrid{gap:24px}
   .ctrl{display:contents}
   .scen{order:1}
   .phone{order:2}
-  .knob{order:3;margin-top:6px}
+  .knob{order:3;margin-top:8px}
   .effect{order:4;margin-top:0}
 }
 @media (max-width:640px){
-  body{font-size:17px}
+  body{font-size:15px}
   .flips{grid-template-columns:minmax(0,1fr)}
-  .flip{height:150px}
+  .flip{height:160px}
   .why,.pops{grid-template-columns:minmax(0,1fr)}
   .effect{grid-template-columns:minmax(0,1fr);gap:16px}
-  .ticks{font-size:11.5px}
-  .ph-in{height:430px}
-  .label{padding:42px 18px 22px}
+  .ticks{font-size:16px}
+  .ph-in{height:440px}
+  .label{padding:44px 18px 22px}
   .eq{display:none}
+  .grain{mix-blend-mode:normal;opacity:.12}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
-  .track{transform:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="scratch" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="eq" id="eq" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
 
 <header class="hero" id="hero">
   <div class="pin">
-    <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
+    <span class="smudge" aria-hidden="true"></span>
     <div class="noise" aria-hidden="true">
-      <span class="nw" style="left:61.4%;top:44.8%;--s:0.8;--r:-14deg;--pd:0ms" data-t="0.44" data-dx="186" data-dy="-2"><i><b class="st c-red">КОРОЧЕ</b></i></span>
-      <span class="nw" style="left:61.2%;top:80.4%;--s:1;--r:12deg;--pd:45ms" data-t="0.1" data-dx="114" data-dy="250"><i><b class="st c-ink">ТА ТИ ЩО?!</b></i></span>
-      <span class="nw" style="left:20.6%;top:77.1%;--s:0.8;--r:-9deg;--pd:90ms" data-t="0.14" data-dx="-153" data-dy="202"><i><b class="st c-sun">ТИПУ</b></i></span>
-      <span class="nw" style="left:64.0%;top:10.0%;--s:0.8;--r:3deg;--pd:135ms" data-t="0.11" data-dx="110" data-dy="-203"><i><b class="st c-red">#@%!</b></i></span>
-      <span class="nw" style="left:78.0%;top:57.5%;--s:0.8;--r:8deg;--pd:180ms" data-t="0.15" data-dx="184" data-dy="70"><i><b class="st c-white">ЧУЄШ?!</b></i></span>
-      <span class="nw" style="left:57.5%;top:21.1%;--s:0.8;--r:-3deg;--pd:225ms" data-t="0.46" data-dx="99" data-dy="-189"><i><b class="st c-blue">ЗАДОВБАЛО!!!</b></i></span>
-      <span class="nw" style="left:3.3%;top:9.9%;--s:1.2;--r:8deg;--pd:270ms" data-t="0.31" data-dx="-147" data-dy="-123"><i><b class="st c-red">КАПЕЦЬ</b></i></span>
-      <span class="nw" style="left:24.4%;top:40.9%;--s:0.8;--r:3deg;--pd:315ms" data-t="0.48" data-dx="-229" data-dy="-46"><i><b class="st c-ink">ВАЩЕ</b></i></span>
-      <span class="nw" style="left:81.3%;top:3.8%;--s:1;--r:-9deg;--pd:360ms" data-t="0.23" data-dx="120" data-dy="-136"><i><b class="st c-sun">НУ ЦЕ…</b></i></span>
-      <span class="nw" style="left:41.4%;top:25.8%;--s:1;--r:12deg;--pd:405ms" data-t="0.49" data-dx="-48" data-dy="-257"><i><b class="st c-pink">ЩО-О-О?!</b></i></span>
-      <span class="nw" style="left:24.4%;top:5.9%;--s:1.2;--r:-9deg;--pd:450ms" data-t="0.5" data-dx="-113" data-dy="-215"><i><b class="st c-white">КРІНЖ</b></i></span>
-      <span class="nw" style="left:38.0%;top:9.1%;--s:1.5;--r:3deg;--pd:495ms" data-t="0.01" data-dx="-65" data-dy="-333"><i><b class="st c-blue">ТА ПОФІГ</b></i></span>
-      <span class="nw" style="left:39.3%;top:46.0%;--s:1.5;--r:-9deg;--pd:540ms" data-t="0.07" data-dx="-184" data-dy="32"><i><b class="st c-red">#@%!</b></i></span>
-      <span class="nw" style="left:79.1%;top:21.1%;--s:1.5;--r:5deg;--pd:585ms" data-t="0.19" data-dx="256" data-dy="-180"><i><b class="st c-ink">БЛІН</b></i></span>
-      <span class="nw" style="left:0.5%;top:40.5%;--s:1.8;--r:-3deg;--pd:630ms" data-t="0.18" data-dx="-182" data-dy="-18"><i><b class="st c-sun">ШО?</b></i></span>
-      <span class="nw" style="left:4.4%;top:57.9%;--s:1.15;--r:-6deg;--pd:675ms" data-t="0.09" data-dx="-304" data-dy="96"><i><b class="st c-pink">ТА ЗАМОВКНИ!</b></i></span>
-      <span class="nw" style="left:1.1%;top:81.4%;--s:0.9;--r:-3deg;--pd:720ms" data-t="0.31" data-dx="-158" data-dy="131"><i><b class="st c-white">СЛУХАЙ СЮДИ!</b></i></span>
-      <span class="nw" style="left:3.9%;top:25.8%;--s:1.2;--r:12deg;--pd:765ms" data-t="0.21" data-dx="-251" data-dy="-117"><i><b class="st c-blue">!!!</b></i></span>
-      <span class="nw" style="left:19.7%;top:21.3%;--s:1;--r:-3deg;--pd:810ms" data-t="0.2" data-dx="-218" data-dy="-204"><i><b class="st c-red">АГА, ЗВІСНО</b></i></span>
-      <span class="nw" style="left:59.9%;top:63.3%;--s:1.15;--r:3deg;--pd:855ms" data-t="0.46" data-dx="166" data-dy="204"><i><b class="st c-ink">ТИ ВАЩЕ НОРМ?!</b></i></span>
-      <span class="nw" style="left:25.8%;top:57.9%;--s:1.2;--r:-9deg;--pd:900ms" data-t="0.46" data-dx="-187" data-dy="125"><i><b class="st c-sun">ЛОЛ</b></i></span>
-      <span class="nw" style="left:39.4%;top:75.1%;--s:1;--r:8deg;--pd:945ms" data-t="0.03" data-dx="-46" data-dy="247"><i><b class="st c-red">#@%!</b></i></span>
+      <span class="nw" style="left:61.4%;top:44.8%;--s:0.8;--r:-14deg;--pd:0ms" data-t="0.44" data-dx="186" data-dy="-2"><i><b class="scrap s-black k1">КОРОЧЕ</b></i></span>
+      <span class="nw" style="left:61.2%;top:80.4%;--s:1;--r:12deg;--pd:60ms" data-t="0.1" data-dx="114" data-dy="250"><i><b class="scrap s-paper k2">ТА ТИ ЩО?!</b></i></span>
+      <span class="nw" style="left:20.6%;top:77.1%;--s:0.8;--r:-9deg;--pd:120ms" data-t="0.14" data-dx="-153" data-dy="202"><i><b class="scrap s-red k3">ТИПУ</b></i></span>
+      <span class="nw" style="left:64.0%;top:10.0%;--s:0.8;--r:3deg;--pd:180ms" data-t="0.11" data-dx="110" data-dy="-203"><i><b class="scrap s-red k4">#@%!</b></i></span>
+      <span class="nw" style="left:78.0%;top:57.5%;--s:0.8;--r:8deg;--pd:240ms" data-t="0.15" data-dx="184" data-dy="70"><i><b class="scrap s-hand k5">ЧУЄШ?!</b></i></span>
+      <span class="nw" style="left:57.5%;top:21.1%;--s:0.8;--r:-3deg;--pd:300ms" data-t="0.46" data-dx="99" data-dy="-189"><i><b class="scrap s-black k1">ЗАДОВБАЛО!!!</b></i></span>
+      <span class="nw" style="left:3.3%;top:9.9%;--s:1.2;--r:8deg;--pd:360ms" data-t="0.31" data-dx="-147" data-dy="-123"><i><b class="scrap s-paper k2">КАПЕЦЬ</b></i></span>
+      <span class="nw" style="left:24.4%;top:40.9%;--s:0.8;--r:3deg;--pd:420ms" data-t="0.48" data-dx="-229" data-dy="-46"><i><b class="scrap s-tape k3">ВАЩЕ</b></i></span>
+      <span class="nw" style="left:81.3%;top:3.8%;--s:1;--r:-9deg;--pd:480ms" data-t="0.23" data-dx="120" data-dy="-136"><i><b class="scrap s-black k4">НУ ЦЕ…</b></i></span>
+      <span class="nw" style="left:41.4%;top:25.8%;--s:1;--r:12deg;--pd:540ms" data-t="0.49" data-dx="-48" data-dy="-257"><i><b class="scrap s-paper k5">ЩО-О-О?!</b></i></span>
+      <span class="nw" style="left:24.4%;top:5.9%;--s:1.2;--r:-9deg;--pd:600ms" data-t="0.5" data-dx="-113" data-dy="-215"><i><b class="scrap s-red k1">КРІНЖ</b></i></span>
+      <span class="nw" style="left:38.0%;top:9.1%;--s:1.5;--r:3deg;--pd:660ms" data-t="0.01" data-dx="-65" data-dy="-333"><i><b class="scrap s-news k2">ТА ПОФІГ</b></i></span>
+      <span class="nw" style="left:39.3%;top:46.0%;--s:1.5;--r:-9deg;--pd:720ms" data-t="0.07" data-dx="-184" data-dy="32"><i><b class="scrap s-red k3">#@%!</b></i></span>
+      <span class="nw" style="left:79.1%;top:21.1%;--s:1.5;--r:5deg;--pd:780ms" data-t="0.19" data-dx="256" data-dy="-180"><i><b class="scrap s-black k4">БЛІН</b></i></span>
+      <span class="nw" style="left:0.5%;top:40.5%;--s:1.8;--r:-3deg;--pd:840ms" data-t="0.18" data-dx="-182" data-dy="-18"><i><b class="scrap s-paper k5">ШО?</b></i></span>
+      <span class="nw" style="left:4.4%;top:57.9%;--s:1.15;--r:-6deg;--pd:900ms" data-t="0.09" data-dx="-304" data-dy="96"><i><b class="scrap s-tape k1">ТА ЗАМОВКНИ!</b></i></span>
+      <span class="nw" style="left:1.1%;top:81.4%;--s:0.9;--r:-3deg;--pd:960ms" data-t="0.31" data-dx="-158" data-dy="131"><i><b class="scrap s-black k2">СЛУХАЙ СЮДИ!</b></i></span>
+      <span class="nw" style="left:3.9%;top:25.8%;--s:1.2;--r:12deg;--pd:1020ms" data-t="0.21" data-dx="-251" data-dy="-117"><i><b class="scrap s-paper k3">!!!</b></i></span>
+      <span class="nw" style="left:19.7%;top:21.3%;--s:1;--r:-3deg;--pd:1080ms" data-t="0.2" data-dx="-218" data-dy="-204"><i><b class="scrap s-red k4">АГА, ЗВІСНО</b></i></span>
+      <span class="nw" style="left:59.9%;top:63.3%;--s:1.15;--r:3deg;--pd:1140ms" data-t="0.46" data-dx="166" data-dy="204"><i><b class="scrap s-news k5">ТИ ВАЩЕ НОРМ?!</b></i></span>
+      <span class="nw" style="left:25.8%;top:57.9%;--s:1.2;--r:-9deg;--pd:1200ms" data-t="0.46" data-dx="-187" data-dy="125"><i><b class="scrap s-hand k1">ЛОЛ</b></i></span>
+      <span class="nw" style="left:39.4%;top:75.1%;--s:1;--r:8deg;--pd:1260ms" data-t="0.03" data-dx="-46" data-dy="247"><i><b class="scrap s-red k2">#@%!</b></i></span>
     </div>
     <div class="calm" id="calm">
       <h1 id="title">Естетика слова</h1>
-      <p class="sub">Чому красива мова — це новий «тихий люкс»</p>
+      <p class="typed tapecut" id="typed" data-text="Чому красива мова — це новий «тихий люкс»">Чому красива мова — це новий «тихий люкс»</p>
       <p class="lead">Тренд на освіченість і вміння говорити влучно, спокійно й аргументовано. Без крику та лайки.</p>
     </div>
-    <button class="hush" type="button" id="hush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 12h5"/></svg>Зробити тихіше</button>
+    <button class="hush tapecut" type="button" id="hush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 12h5"/></svg>Зробити тихіше</button>
   </div>
 </header>
 
-<div class="mq"><div class="marquee" aria-hidden="true"><div class="track"><span>без крику ✦ без лайки ✦ з аргументами ✦ з повагою ✦ влучно ✦ спокійно ✦</span><span>без крику ✦ без лайки ✦ з аргументами ✦ з повагою ✦ влучно ✦ спокійно ✦</span></div></div></div>
+<div class="mq"><div class="marquee strip" aria-hidden="true"><div class="track"><span>без крику ✖ без лайки ✖ з аргументами ✖ з повагою ✖ влучно ✖ спокійно ✖</span><span>без крику ✖ без лайки ✖ з аргументами ✖ з повагою ✖ влучно ✖ спокійно ✖</span></div></div></div>
 
 <main>
 <section class="band" id="shcho">
@@ -361,24 +418,24 @@ footer{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:15px;color:
       <h2 class="rv">Розкіш, яка не кричить</h2>
       <p class="lead rv">«Тихий люкс» (quiet luxury) — стиль, у якому дорогі речі не хизуються логотипами. Тренд став вірусним у 2023 році, коли соцмережі масово обговорювали стриманий одяг героїв серіалу «Спадкоємці»: спокійні кольори, жодних написів, бездоганна якість.</p>
       <p class="lead rv">З мовою те саме. Крик і лайка вже не вражають. Вражає людина, яка говорить спокійно, точно й по суті.</p>
-      <p class="hint rv">Натисни на картку, щоб перевернути</p>
+      <p class="hand rv" style="margin-top:22px;--rot:-6deg;--rest:-3deg">тисни на флаєри, щоб перевернути ↘</p>
     </div>
     <div class="flips">
-      <button class="flip rv pop" type="button" aria-pressed="false" style="--rot:-4deg"><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Логотип на всю футболку</b></span><span class="f back"><small>У мові</small><b>Без крику, лайки й показухи</b><em>Тиха розкіш: жодного логотипа</em></span></span></button>
-      <button class="flip rv pop" type="button" aria-pressed="false" style="--d:.08s;--rot:3deg"><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Щоб помітили всі</b></span><span class="f back"><small>У мові</small><b>Чути тим, хто слухає</b><em>Тиха розкіш: помітно тим, хто розуміється</em></span></span></button>
-      <button class="flip rv pop" type="button" aria-pressed="false" style="--d:.16s;--rot:-2deg"><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Ціна на ярлику</b></span><span class="f back"><small>У мові</small><b>Точне слово, пауза, інтонація</b><em>Тиха розкіш: цінність у деталях</em></span></span></button>
-      <button class="flip rv pop" type="button" aria-pressed="false" style="--d:.24s;--rot:4deg"><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Тренд на один сезон</b></span><span class="f back"><small>У мові</small><b>Словник на все життя</b><em>Тиха розкіш: речі на роки</em></span></span></button>
+      <button class="flip rv drop" type="button" aria-pressed="false" style="--rot:-9deg;--rest:-2deg"><span class="tape tapecut" style="--tr:-6deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Логотип на всю футболку</b></span><span class="f back"><span class="hand">у мові:</span><b>Без крику, лайки й показухи</b><em>Тиха розкіш: жодного логотипа</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.1s;--rot:8deg;--rest:1.5deg"><span class="tape tapecut" style="--tr:4deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Щоб помітили всі</b></span><span class="f back"><span class="hand">у мові:</span><b>Чути тим, хто слухає</b><em>Тиха розкіш: помітно тим, хто розуміється</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.2s;--rot:-6deg;--rest:1deg"><span class="tape tapecut" style="--tr:-3deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Ціна на ярлику</b></span><span class="f back"><span class="hand">у мові:</span><b>Точне слово, пауза, інтонація</b><em>Тиха розкіш: цінність у деталях</em><span class="stamp">тихо</span></span></span></button>
+      <button class="flip rv drop" type="button" aria-pressed="false" style="--d:.3s;--rot:10deg;--rest:-1.5deg"><span class="tape tapecut" style="--tr:5deg"></span><span class="cd"><span class="f front"><small>Гучна розкіш</small><b>Тренд на один сезон</b></span><span class="f back"><span class="hand">у мові:</span><b>Словник на все життя</b><em>Тиха розкіш: речі на роки</em><span class="stamp">тихо</span></span></span></button>
     </div>
   </div>
   <div class="wrap">
-    <p class="pull" id="pull">Тихий люкс в одязі можна купити. Тихий люкс у мові можна тільки <span class="hl">виховати.</span></p>
+    <p class="pull" id="pull">Тихий люкс в одязі можна купити. Тихий люкс у мові можна тільки <span class="circ">виховати.<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" filter="url(#rough)" d="M86 6C70 0 26 0 10 8 -2 15 2 32 22 36c22 4 60 3 72-6 10-8 4-20-14-24C64 3 40 4 30 6"/></svg></span></p>
   </div>
 </section>
 
-<section class="band dark" id="guchnist">
+<section class="band dark torn" id="guchnist" style="margin-top:-20px">
   <div class="wrap">
-    <h2 class="rv">Регулятор гучності</h2>
-    <p class="lead rv">Одна ситуація, чотири способи відповісти. Обери чат і крути гучність: подивись, як зміниться відповідь співрозмовника.</p>
+    <h2 class="rv flick">Регулятор гучності</h2>
+    <p class="lead rv">Одна ситуація, чотири способи відповісти. Обери чат і крути гучність: що голосніше, то сильніше тріщить екран і тим гірше відповідає співрозмовник.</p>
     <div class="chatgrid">
       <div class="ctrl">
         <div class="scen rv" role="group" aria-label="Ситуація">
@@ -387,33 +444,38 @@ footer{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:15px;color:
           <button type="button" data-s="2" aria-pressed="false">Суперечка в коментарях</button>
         </div>
         <div class="knob rv">
-          <label for="volume">Гучність твоєї відповіді</label>
+          <label for="volume">гучність твоєї відповіді</label>
           <input type="range" id="volume" min="1" max="4" step="1" value="4" aria-valuetext="Крик і лайка">
-          <div class="ticks" aria-hidden="true"><span><em>😌</em>Спокійно й аргументовано</span><span><em>🙄</em>Пасивна агресія</span><span><em>😤</em>Крик</span><span class="on"><em>🤬</em>Крик і лайка</span></div>
+          <div class="ticks" aria-hidden="true"><span>спокійно</span><span>пасивна агресія</span><span>крик</span><span class="on">крик і лайка</span></div>
         </div>
         <dl class="effect rv">
           <div><dt>Що чує співрозмовник</dt><dd id="hears">«Мене принижують, треба захищатися»</dd></div>
-          <div><dt>Шанс порозумітися</dt><dd><span class="batt zero" id="batt" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="chance">Майже нуль</span></dd></div>
+          <div><dt>Шанс порозумітися</dt><dd><span class="tally" id="tally" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="chance">Майже нуль</span></dd></div>
         </dl>
       </div>
-      <div class="phone rv pop" style="--rot:3deg">
+      <div class="phone rv" id="phone" data-l="4" style="--rot:8deg;--rest:2deg">
         <div class="ph-in">
           <div class="ph-top"><span class="ava" id="ava">М</span><div><b id="who">Макс</b><small>у мережі</small></div></div>
           <div class="msgs" id="msgs" aria-live="polite"></div>
+          <svg class="crk" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">
+            <g class="c2"><path class="dk" pathLength="1" d="M74 26l-6 9-9 3-7 11"/><path class="dk" pathLength="1" d="M74 26l9 6 4 10"/><path class="lt" pathLength="1" d="M75 27l-5 8"/></g>
+            <g class="c3"><path class="dk" pathLength="1" d="M52 49l-10 4-8 12-12 5"/><path class="dk" pathLength="1" d="M74 26l2-12 6-9"/><path class="dk" pathLength="1" d="M87 42l3 16 8 9"/><path class="lt" pathLength="1" d="M53 50l-9 4"/></g>
+            <g class="c4"><path class="dk" pathLength="1" d="M22 70l-9 16-12 6"/><path class="dk" pathLength="1" d="M42 53l2 18-6 20 4 24"/><path class="dk" pathLength="1" d="M74 26l-18-8-16 2-14-8"/><path class="dk" pathLength="1" d="M90 58l-10 22 4 22-8 20"/><path class="dk" pathLength="1" d="M68 32a8 8 0 1 0 12-2"/><path class="lt" pathLength="1" d="M43 72l-5 18"/><path class="lt" pathLength="1" d="M80 80l3 20"/></g>
+          </svg>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="chomu">
+<section class="band torn2" id="chomu" style="margin-top:-22px">
   <div class="wrap">
     <h2 class="rv">Чому це тренд саме зараз</h2>
     <div class="why">
-      <div class="card rv drop" style="--rot:-8deg"><svg viewBox="0 0 52 52" fill="none" stroke="#17131F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 26h4l4-10 6 22 6-26 6 20 4-6h6"/></svg><h3>Втома від шуму</h3><p>Стрічки соцмереж кричать заголовками, хейтом і клікбейтом. На цьому тлі спокійний голос звучить дорожче.</p></div>
-      <div class="card rv drop" style="--d:.1s;--rot:6deg"><svg viewBox="0 0 52 52" fill="none" stroke="#17131F" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M26 14q-8-5-18-4v28q10-1 18 4 8-5 18-4V10q-10-1-18 4z"/><path d="M26 14v28"/></svg><h3>Мода на розум</h3><p>Читати книжки, слухати подкасти й лекції, розбиратися в темі стало стильно. Освіченість — новий статус.</p></div>
-      <div class="card rv drop" style="--d:.2s;--rot:-5deg"><svg viewBox="0 0 52 52" fill="none" stroke="#17131F" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h36v22H24l-10 8v-8H8z"/><path d="M17 22h18M17 27h12" stroke-linecap="round"/></svg><h3>Мова як вибір</h3><p>Для багатьох українців мова стала питанням гідності. Люди свідомо переходять на українську й вчаться говорити нею гарно.</p></div>
-      <div class="card rv drop" style="--d:.3s;--rot:7deg"><svg viewBox="0 0 52 52" fill="none" stroke="#17131F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40l12-12 8 8 14-18"/><path d="M34 18h10v10"/></svg><h3>Навичка на майбутнє</h3><p>Уміння ясно пояснити думку й переконати без тиску знадобиться в навчанні, на роботі й у дружбі.</p></div>
+      <div class="card rv drop" style="--rot:-10deg"><span class="tape tapecut" style="--tr:-5deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M6 27h5l4-11 6 23 6-27 6 21 4-7h10"/></g></svg><h3>Втома від шуму</h3><p>Стрічки соцмереж кричать заголовками, хейтом і клікбейтом. На цьому тлі спокійний голос звучить дорожче.</p></div>
+      <div class="card rv drop" style="--d:.12s;--rot:9deg"><span class="tape tapecut" style="--tr:3deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M27 14q-8-5-19-4v29q11-1 19 4 8-5 19-4V10q-11-1-19 4z"/><path d="M27 14v29"/></g></svg><h3>Мода на розум</h3><p>Читати книжки, слухати подкасти й лекції, розбиратися в темі стало стильно. Освіченість — новий статус.</p></div>
+      <div class="card rv drop" style="--d:.24s;--rot:-7deg"><span class="tape tapecut" style="--tr:-2deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M8 12h38v23H25l-11 8v-8H8z"/><path d="M17 22h20M17 28h13" stroke-linecap="round"/></g></svg><h3>Мова як вибір</h3><p>Для багатьох українців мова стала питанням гідності. Люди свідомо переходять на українську й вчаться говорити нею гарно.</p></div>
+      <div class="card rv drop" style="--d:.36s;--rot:11deg"><span class="tape tapecut" style="--tr:6deg"></span><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path d="M9 42l13-13 9 9 14-19"/><path d="M35 19h10v10"/></g></svg><h3>Навичка на майбутнє</h3><p>Уміння ясно пояснити думку й переконати без тиску знадобиться в навчанні, на роботі й у дружбі.</p></div>
     </div>
   </div>
 </section>
@@ -427,60 +489,60 @@ footer{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:15px;color:
     <div class="label" id="label">
       <p class="tt">СКЛАД</p>
       <ul class="comp">
-        <li><b>50%</b><span class="bar" style="--w:100%;--c:var(--pink)"><span>зміст</span></span></li>
-        <li><b>20%</b><span class="bar" style="--w:40%;--c:var(--blue);--d:.1s"><span>ввічливість</span></span></li>
-        <li><b>15%</b><span class="bar" style="--w:30%;--c:var(--sun);--d:.2s"><span>аргументи</span></span></li>
-        <li><b>10%</b><span class="bar" style="--w:20%;--c:var(--mint);--d:.3s"><span>багатий словник</span></span></li>
-        <li><b>5%</b><span class="bar" style="--w:10%;--c:var(--lilac);--d:.4s"><span>пауза</span></span></li>
+        <li><b>50%</b><span class="bar" style="--w:100%;--c:var(--red)"><span>зміст</span></span></li>
+        <li><b>20%</b><span class="bar" style="--w:40%;--c:var(--ink);--d:.15s"><span>ввічливість</span></span></li>
+        <li><b>15%</b><span class="bar" style="--w:30%;--c:var(--red);--d:.3s"><span>аргументи</span></span></li>
+        <li><b>10%</b><span class="bar" style="--w:20%;--c:var(--ink);--d:.45s"><span>багатий словник</span></span></li>
+        <li><b>5%</b><span class="bar" style="--w:10%;--c:var(--red);--d:.6s"><span>пауза</span></span></li>
       </ul>
       <ul class="rules">
-        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#17131F" stroke-width="2" stroke-linejoin="round"><path d="M4 13l4 19h24l4-19"/><path d="M4 13q4-3.5 8 0t8 0 8 0 8 0"/><text x="20" y="27.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#17131F" stroke="none" font-family="Commissioner,sans-serif">30</text></svg><span>Прати при низькому тоні: не підвищувати голос</span></li>
-        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#17131F" stroke-width="2" stroke-linejoin="round"><path d="M20 6l15 27H5z"/><path d="M7 7l26 26M33 7L7 33"/></svg><span>Не відбілювати лайкою</span></li>
-        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#17131F" stroke-width="2" stroke-linejoin="round"><path d="M5 30h30v-5q0-10-10-10H14q-6 0-9 15z"/><path d="M15 15q2-6 12-6"/><circle cx="21" cy="23" r="1.8" fill="#17131F" stroke="none"/></svg><span>Прасувати аргументами, без тиску</span></li>
-        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#17131F" stroke-width="2" stroke-linejoin="round"><rect x="6" y="6" width="28" height="28"/><circle cx="20" cy="20" r="9"/><path d="M4 4l32 32M36 4L4 36"/></svg><span>Не викручувати слова й не перекручувати чужі</span></li>
-        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#17131F" stroke-width="2"><circle cx="20" cy="20" r="14"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="#17131F" stroke="none" font-family="Commissioner,sans-serif">П</text></svg><span>Регулярно чистити від слів-паразитів</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#121211" stroke-width="2.2" stroke-linejoin="round"><g filter="url(#rough)"><path d="M4 13l4 19h24l4-19"/><path d="M4 13q4-3.5 8 0t8 0 8 0 8 0"/></g><text x="20" y="27.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#121211" stroke="none" font-family="Oswald,sans-serif">30</text></svg><span>Прати при низькому тоні: не підвищувати голос</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#121211" stroke-width="2.2" stroke-linejoin="round"><g filter="url(#rough)"><path d="M20 6l15 27H5z"/><path d="M7 7l26 26M33 7L7 33"/></g></svg><span>Не відбілювати лайкою</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#121211" stroke-width="2.2" stroke-linejoin="round"><g filter="url(#rough)"><path d="M5 30h30v-5q0-10-10-10H14q-6 0-9 15z"/><path d="M15 15q2-6 12-6"/></g><circle cx="21" cy="23" r="1.8" fill="#121211" stroke="none"/></svg><span>Прасувати аргументами, без тиску</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#121211" stroke-width="2.2" stroke-linejoin="round"><g filter="url(#rough)"><rect x="6" y="6" width="28" height="28"/><circle cx="20" cy="20" r="9"/><path d="M4 4l32 32M36 4L4 36"/></g></svg><span>Не викручувати слова й не перекручувати чужі</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#121211" stroke-width="2.2"><circle cx="20" cy="20" r="14" filter="url(#rough)"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="#121211" stroke="none" font-family="Oswald,sans-serif">П</text></svg><span>Регулярно чистити від слів-паразитів</span></li>
       </ul>
       <p class="made">Зроблено в Україні. Виховується роками.</p>
     </div>
   </div>
 </section>
 
-<div class="mq"><div class="marquee alt" aria-hidden="true"><div class="track"><span>говори красиво ✦ думай перш ніж писати ✦ сперечайся з аргументами ✦ читай більше ✦</span><span>говори красиво ✦ думай перш ніж писати ✦ сперечайся з аргументами ✦ читай більше ✦</span></div></div></div>
+<div class="mq"><div class="marquee alt strip" aria-hidden="true"><div class="track"><span>говори красиво ✖ думай, перш ніж писати ✖ сперечайся з аргументами ✖ читай більше ✖</span><span>говори красиво ✖ думай, перш ніж писати ✖ сперечайся з аргументами ✖ читай більше ✖</span></div></div></div>
 
 <section class="band" id="zaminy">
   <div class="wrap">
-    <h2 class="rv">Виправ слово</h2>
-    <p class="lead rv">Як перевірка правопису, тільки для мовлення. Натискай на підкреслені слова, щоб замінити їх красивими.</p>
-    <div class="game rv"><span class="score">Виправлено: <b id="fixed">0</b> з <span id="total">15</span></span><button class="btn" type="button" id="fixAll">Виправити все</button><button class="btn ghost" type="button" id="fixReset">Почати знову</button></div>
+    <h2 class="rv">Червона ручка</h2>
+    <p class="lead rv">Як перевірка в зошиті, тільки для мовлення. Натискай на підкреслені слова: червона ручка закреслить їх і напише, як сказати красиво.</p>
+    <div class="game rv"><span class="score" aria-live="polite"><svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M100 8C80 0 20 2 8 14-4 28 14 46 60 46s62-10 56-26C110 6 80 4 60 6"/></svg><span id="fixed">0</span>/<span id="total">15</span></span><button class="btn" type="button" id="fixAll">Виправити все</button><button class="btn ink" type="button" id="fixReset">Стерти</button></div>
     <div class="swaps">
-      <div class="grp rv pop" style="--rot:-2deg">
+      <div class="page rv drop" style="--rot:-6deg"><span class="tape tapecut" style="--tr:-4deg"></span>
         <h3>Слова-паразити</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">короче</span><span class="arr">→</span><span class="good">отже, одним словом</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">типу</span><span class="arr">→</span><span class="good">ніби, наприклад</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ну це, як його</span><span class="arr">→</span><span class="good">коротка пауза</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ваще</span><span class="arr">→</span><span class="good">взагалі, зовсім</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">капець</span><span class="arr">→</span><span class="good">жах, неймовірно (за змістом)</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">короче</span><span class="good">отже, одним словом</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">типу</span><span class="good">ніби, наприклад</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">ну це, як його</span><span class="good">коротка пауза</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">ваще</span><span class="good">взагалі, зовсім</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">капець</span><span class="good">жах, неймовірно (за змістом)</span></button></li>
         </ul>
       </div>
-      <div class="grp rv pop" style="--d:.1s;--rot:2deg">
+      <div class="page rv drop" style="--d:.12s;--rot:7deg"><span class="tape tapecut" style="--tr:3deg"></span>
         <h3>Суржик і кальки</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">вибачаюсь</span><span class="arr">→</span><span class="good">перепрошую, вибачте</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">приймати участь</span><span class="arr">→</span><span class="good">брати участь</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">на протязі року</span><span class="arr">→</span><span class="good">протягом року</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">получається</span><span class="arr">→</span><span class="good">виходить</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">міроприємство</span><span class="arr">→</span><span class="good">захід</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">вибачаюсь</span><span class="good">перепрошую, вибачте</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">приймати участь</span><span class="good">брати участь</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">на протязі року</span><span class="good">протягом року</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">получається</span><span class="good">виходить</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">міроприємство</span><span class="good">захід</span></button></li>
         </ul>
       </div>
-      <div class="grp rv pop" style="--d:.2s;--rot:-1deg">
+      <div class="page rv drop" style="--d:.24s;--rot:-5deg"><span class="tape tapecut" style="--tr:-6deg"></span>
         <h3>Грубість</h3>
         <ul>
-          <li><button class="fx" type="button"><span class="bad">заткнись</span><span class="arr">→</span><span class="good">дай мені, будь ласка, договорити</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ти що, тупий?</span><span class="arr">→</span><span class="good">здається, ми не зрозуміли одне одного</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">відвали</span><span class="arr">→</span><span class="good">мені зараз треба побути на самоті</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">мені пофіг</span><span class="arr">→</span><span class="good">для мене це не головне</span></button></li>
-          <li><button class="fx" type="button"><span class="bad">ну ти й…</span><span class="arr">→</span><span class="good">мені неприємно, коли так роблять</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">заткнись</span><span class="good">дай мені, будь ласка, договорити</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">ти що, тупий?</span><span class="good">здається, ми не зрозуміли одне одного</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">відвали</span><span class="good">мені зараз треба побути на самоті</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">мені пофіг</span><span class="good">для мене це не головне</span></button></li>
+          <li><button class="fx" type="button"><span class="bad">ну ти й…</span><span class="good">мені неприємно, коли так роблять</span></button></li>
         </ul>
       </div>
     </div>
@@ -492,37 +554,38 @@ footer{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:15px;color:
     <h2 class="rv">Як сперечатися без крику: формула ПОПС</h2>
     <p class="lead rv">Аргументована думка складається з чотирьох кроків. Ось приклад на тему цього проєкту.</p>
     <ol class="pops">
-      <li class="rv pop" style="--rot:-3deg"><span class="ltr">П</span><b>Позиція</b><span class="start">«Я вважаю, що…»</span><p>Я вважаю, що красива мова — справжня розкіш.</p></li>
-      <li class="rv pop" style="--d:.12s;--rot:3deg"><span class="ltr">О</span><b>Обґрунтування</b><span class="start">«Тому що…»</span><p>Тому що її неможливо купити: її виховують роками читання, спілкування й роботи над собою.</p></li>
-      <li class="rv pop" style="--d:.24s;--rot:-3deg"><span class="ltr">П</span><b>Приклад</b><span class="start">«Наприклад…»</span><p>Наприклад, людині, яка спокійно й чітко пояснює свою думку, довіряють більше, ніж тій, що кричить.</p></li>
-      <li class="rv pop" style="--d:.36s;--rot:3deg"><span class="ltr">С</span><b>Судження</b><span class="start">«Отже…»</span><p>Отже, вміння гарно говорити — це «тихий люкс», доступний кожному, хто готовий над собою працювати.</p></li>
+      <li class="rv drop" style="--rot:-8deg"><span class="tape tapecut"></span><span class="ltr">П</span><b>Позиція</b><span class="start">«Я вважаю, що…»</span><p>Я вважаю, що красива мова — справжня розкіш.</p></li>
+      <li class="rv drop" style="--d:.14s;--rot:7deg"><span class="tape tapecut"></span><span class="ltr">О</span><b>Обґрунтування</b><span class="start">«Тому що…»</span><p>Тому що її неможливо купити: її виховують роками читання, спілкування й роботи над собою.</p></li>
+      <li class="rv drop" style="--d:.28s;--rot:-6deg"><span class="tape tapecut"></span><span class="ltr">П</span><b>Приклад</b><span class="start">«Наприклад…»</span><p>Наприклад, людині, яка спокійно й чітко пояснює свою думку, довіряють більше, ніж тій, що кричить.</p></li>
+      <li class="rv drop" style="--d:.42s;--rot:9deg"><span class="tape tapecut"></span><span class="ltr">С</span><b>Судження</b><span class="start">«Отже…»</span><p>Отже, вміння гарно говорити — це «тихий люкс», доступний кожному, хто готовий над собою працювати.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="band" id="frazy" style="padding-top:0">
+<section class="band dark torn" id="frazy" style="margin-top:-20px">
   <div class="wrap rail-head">
     <div>
       <h2 class="rv">Фрази тихої сили</h2>
-      <p class="lead rv">Гортай картки: ці фрази звучать спокійно, але працюють сильніше за крик.</p>
+      <p class="lead rv">Оголошення на стіні: гортай і відривай корінці. Ці фрази звучать спокійно, але працюють сильніше за крик.</p>
     </div>
-    <div class="rail-nav"><button class="btn ghost" type="button" id="prev" aria-label="Попередня картка">←</button><button class="btn" type="button" id="next" aria-label="Наступна картка">→</button></div>
+    <div class="rail-nav"><button class="btn" type="button" id="prev" aria-label="Попереднє оголошення">←</button><button class="btn" type="button" id="next" aria-label="Наступне оголошення">→</button></div>
   </div>
   <div class="rail" id="rail">
-    <div class="ph"><q>Давай розберемося спокійно.</q><span>Знижує напругу й перетворює сварку на розмову.</span></div>
-    <div class="ph"><q>Можна, я поясню свою думку?</q><span>Ввічливо повертає тобі право голосу.</span></div>
-    <div class="ph"><q>Ти маєш рацію в тому, що…</q><span>Показує, що ти слухаєш, а не лише чекаєш своєї черги.</span></div>
-    <div class="ph"><q>Мені неприємно, коли зі мною так говорять.</q><span>Ставить межу без образ.</span></div>
-    <div class="ph"><q>Я помилився. Вибач.</q><span>Найкоротша фраза сильної людини.</span></div>
-    <div class="ph"><q>Дякую, що сказав це прямо.</q><span>Цінує чесність, навіть коли вона незручна.</span></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:-5deg"></span><div class="body"><q>Давай розберемося спокійно.</q><span>Знижує напругу й перетворює сварку на розмову.</span></div><div class="tabs"></div></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:4deg"></span><div class="body"><q>Можна, я поясню свою думку?</q><span>Ввічливо повертає тобі право голосу.</span></div><div class="tabs"></div></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:-3deg"></span><div class="body"><q>Ти маєш рацію в тому, що…</q><span>Показує, що ти слухаєш, а не лише чекаєш своєї черги.</span></div><div class="tabs"></div></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:6deg"></span><div class="body"><q>Мені неприємно, коли зі мною так говорять.</q><span>Ставить межу без образ.</span></div><div class="tabs"></div></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:-6deg"></span><div class="body"><q>Я помилився. Вибач.</q><span>Найкоротша фраза сильної людини.</span></div><div class="tabs"></div></div>
+    <div class="fly"><span class="tape tapecut" style="--tr:3deg"></span><div class="body"><q>Дякую, що сказав це прямо.</q><span>Цінує чесність, навіть коли вона незручна.</span></div><div class="tabs"></div></div>
   </div>
 </section>
 
-<section class="end">
+<section class="end torn2" id="kinets" style="margin-top:-22px;background:var(--paper);position:relative">
   <div class="wrap">
-    <p class="big" id="endline">Тихий люкс у мові — це коли тебе слухають не тому, що ти гучний, а тому, що тобі є що сказати.</p>
+    <p class="big" id="endline">Тихий люкс у мові — це коли тебе слухають не тому, що ти гучний, а тому, що тобі <span class="ul">є що сказати.</span></p>
     <p class="lead rv">Красиву мову не купиш. Її можна тільки виховати: читанням, увагою до слова й повагою до співрозмовника.</p>
-    <div class="flat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="quiet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="hand" aria-hidden="true">тсс…</span>
   </div>
 </section>
 </main>
